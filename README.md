@@ -75,10 +75,10 @@ Wayland Window System. Wayland support is currently not fully supported yet, use
 `cmake -A x64 -DCMAKE_BUILD_TYPE=Release --preset=default /path/to/source`
 
 ### Compiling
-`cmake --build build --config Release`
+`cmake --build /path/to/build --config Release`
 
 ### Installing
-`cmake --install build --prefix "C:/Program Files/EHS"`
+`cmake --install /path/to/build --prefix "C:/Program Files/EHS"`
 
 This will require the terminal to be running in administrator mode.
 
