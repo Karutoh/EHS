@@ -22,6 +22,7 @@ jobs:
           cmake -A x64 -DCMAKE_BUILD_TYPE=Release --preset=default .
           cd build
           cmake --build . --config Release
+          cmake --install .
 
       - name: Creating Appropriate Directories
         run: |

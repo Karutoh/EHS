@@ -220,7 +220,12 @@ add_executable(StrToHash src/StrToHash.cpp)
 
 target_include_directories(EHS PUBLIC ${PROJECT_SOURCE_DIR}/include)
 
-set(CMAKE_INSTALL_PREFIX "${USER_HOME_DIRECTORY}/.local")
+if (IS_OS_LINUX)
+    set(CMAKE_INSTALL_PREFIX "${USER_HOME_DIRECTORY}/.local")
+elseif (IS_OS_WINDOWS)
+    set(CMAKE_INSTALL_PREFIX "${USER_HOME_DIRECTORY}/EHS")
+endif ()
+
 install(TARGETS EHS DESTINATION lib)
 
 install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/ DESTINATION include)
