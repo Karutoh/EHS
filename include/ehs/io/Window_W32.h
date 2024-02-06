@@ -26,7 +26,7 @@ namespace ehs
         static LRESULT CALLBACK WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 
     public:
-		virtual ~Window() override;
+        ~Window() override;
 
         Window();
 
@@ -34,22 +34,22 @@ namespace ehs
 
         Window& operator=(const Window &win);
 
-        virtual bool Poll() override;
+        bool Poll() override;
 
         ///Creates the native window.
-        void Create_32(const Str_32& title, const Vec2_s32& pos, const Vec2_u32 scale) override;
+        void Create_32(const Str_32& title, const Vec2_s32& pos, Vec2_u32 scale) override;
 
         ///Creates the native window.
-        void Create_16(const Str_16& title, const Vec2_s32& pos, const Vec2_u32 scale) override;
+        void Create_16(const Str_16& title, const Vec2_s32& pos, Vec2_u32 scale) override;
 
         ///Creates the native window.
-        void Create_8(const Str_8& title, const Vec2_s32& pos, const Vec2_u32 scale) override;
+        void Create_8(const Str_8& title, const Vec2_s32& pos, Vec2_u32 scale) override;
 
         ///Uses an already existing window to render an overlay.
         void Use(HWND windowHdl);
 
         ///Closes the window.
-        virtual void Close() override;
+        void Close() override;
 
         ///Shows the window.
         void Show() override;
@@ -59,15 +59,15 @@ namespace ehs
 
         void SetTitle_32(const Str_32& title) override;
 
-        Str_32 GetTitle_32();
+        Str_32 GetTitle_32() const override;
 
         void SetTitle_16(const Str_16& title) override;
 
-        Str_16 GetTitle_16();
+        Str_16 GetTitle_16() const override;
 
         void SetTitle_8(const Str_8& title) override;
 
-        Str_8 GetTitle_8();
+        Str_8 GetTitle_8() const override;
 
 		void SetIcon(const Str_8& filePath);
 
@@ -99,29 +99,35 @@ namespace ehs
         /// Sets the windows position on the desktop.
         /// @param [in] x The x axis in pixels.
         /// @param [in] y The y axis in pixels.
-        void SetPos(int x, int y);
+        void SetPos(const Vec2_s32& newPos) override;
 
         /// Gets the windows current position on the desktop.
         /// @returns The current value.
-        Vec2<Int_32> GetPos();
+        Vec2_s32 GetPos() const override;
 
         virtual void OnResized(const Vec2<UInt_32>& newSize);
 
         /// Sets the windows scale which includes the border.
         /// @param [in] w The width in pixels.
         /// @param [in] h The height in pixels.
-        void SetSize(int w, int h);
+        void SetScale(const Vec2_u32& newScale) override;
 
         /// Gets the windows current scale.
         /// @returns The current value.
-        Vec2<Int_32> GetSize();
+        Vec2_u32 GetScale() const override;
 
 		void ShowCursor(bool toggle) override;
 
-		void ConstrainCursor(const bool toggle) override;
+		void ConstrainCursor(bool toggle) override;
+
+        Serializer<UInt_64> GetClipboard() override;
+
+        void SetClipboard(Serializer<UInt_64> data) override;
+
+        void SetCursorImg(CursorImg img) override;
 
     protected:
-        void SendMsg(const UINT msg, const WPARAM wParam, const LPARAM lParam);
+        void SendMsg(UINT msg, WPARAM wParam, LPARAM lParam);
 
     };
 }
