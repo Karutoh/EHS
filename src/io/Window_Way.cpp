@@ -1,4 +1,4 @@
-#include "io/Window_Way.h"
+#include "ehs/io/Window_Way.h"
 
 namespace ehs
 {
