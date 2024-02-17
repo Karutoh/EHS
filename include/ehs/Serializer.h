@@ -405,7 +405,9 @@ namespace ehs
 					inSize++;
 
 			N bSize = sizeof(T) * inSize;
-			N bSizeN = sizeof(T) * (inSize + 1);
+			N bSizeN = bSize;
+			if (!sizeKnown)
+				bSizeN += sizeof(T);
 
 			if (bSizeN > size - offset)
 			{
