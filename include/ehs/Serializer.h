@@ -927,7 +927,7 @@ namespace ehs
 
 				delete[] data;
 				data = r;
-				size += remainder;
+				this->size += remainder;
 			}
 
 			Util::Zero(&data[offset], size);
