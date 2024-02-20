@@ -194,7 +194,7 @@ namespace ehs
 
                 Byte* r = new Byte[this->size + remainder];
 
-				Util::Copy(r, data, size);
+				Util::Copy(r, data, this->size);
 
                 delete[] data;
                 data = r;

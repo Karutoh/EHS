@@ -40,8 +40,8 @@ namespace ehs
 			glyphs[i] = Glyph(fData);
 
 		resolution = fData.ReadVec2<UInt_64>();
-		size = resolution.x * resolution.y;
-		atlas = new Byte[size];
+		atlas = new Byte[resolution.x * resolution.y];
+		size = 0;
 		fData.ReadArray(atlas, &size);
 	}
 
