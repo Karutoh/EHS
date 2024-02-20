@@ -330,7 +330,7 @@ namespace ehs
 		else if (colorType == 6)
 			channels = 4;
 
-		*out = Img(out->GetId(), bitDepth, channels, {width, height});
+		*out = Img(out->GetId(), bitDepth / 8, channels, {width, height});
 
 		UInt_8 compression = ihdrData->Read<UInt_8>();
 		if (compression)
@@ -555,7 +555,7 @@ namespace ehs
 
 		UInt_64 size = width * channels * height;
 
-		*out = Img(out->GetId(), bitDepth, channels, {width, height});
+		*out = Img(out->GetId(), bitDepth / 8, channels, {width, height});
 
 		Byte prevPixel[4] = {0, 0, 0, 255};
 

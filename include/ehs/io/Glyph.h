@@ -20,7 +20,7 @@ namespace ehs
 	public:
 		Glyph();
 
-		Glyph(Serializer<>& ser);
+		Glyph(Serializer<UInt_64>& ser);
 
 		Glyph(const Char_32 code);
 
