@@ -58,8 +58,8 @@ namespace ehs
 	}
 
 	Audio::Audio(const Str_8& filePath)
-			: Resource(File::ParseName_8(filePath)), sampleRate(0), dataType(DataType::FLOAT), byteDepth(0), channels(0),
-			  frames(0), length(0.0f), data(nullptr), peak(nullptr)
+		: Resource(File::ParseName_8(filePath)), sampleRate(0), dataType(DataType::FLOAT), byteDepth(0), channels(0),
+		frames(0), length(0.0f), data(nullptr), peak(nullptr)
 	{
 		AddType("Audio");
 
@@ -81,6 +81,8 @@ namespace ehs
 	}
 
 	Audio::Audio(const Str_8& filePath, DataType type)
+		: Resource(File::ParseName_8(filePath)), sampleRate(0), dataType(DataType::FLOAT), byteDepth(0), channels(0),
+		frames(0), length(0.0f), data(nullptr), peak(nullptr)
 	{
 		AddType("Audio");
 
@@ -2048,7 +2050,7 @@ namespace ehs
 		UInt_64 size = dChunk.GetData().Size();
 		UInt_64 frames = size / byteDepth / channels;
 
-		*out = std::move(Audio(out->GetId(), sampleRate, dataType, channels, frames));
+		*out = Audio(out->GetId(), sampleRate, dataType, channels, frames);
 
 		Serializer<> dataSer = dChunk.GetData();
 

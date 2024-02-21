@@ -1,4 +1,4 @@
-#include "ehs/io/model/KeyFrame.h"
+#include "ehs/io/mdl/KeyFrame.h"
 
 #include <algorithm>
 

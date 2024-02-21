@@ -1,4 +1,4 @@
-#include "ehs/io/model/AnimBone.h"
+#include "ehs/io/mdl/AnimBone.h"
 
 #include <algorithm>
 

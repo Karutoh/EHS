@@ -1,4 +1,4 @@
-#include "ehs/io/model/PropertyChange.h"
+#include "ehs/io/mdl/PropertyChange.h"
 
 namespace ehs
 {

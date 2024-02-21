@@ -1,4 +1,4 @@
-#include "ehs/io/model/Bone.h"
+#include "ehs/io/mdl/Bone.h"
 
 namespace ehs
 {

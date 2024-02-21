@@ -1,4 +1,4 @@
-#include "ehs/io/model/Animation.h"
+#include "ehs/io/mdl/Animation.h"
 
 namespace ehs
 {
