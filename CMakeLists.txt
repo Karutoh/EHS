@@ -144,14 +144,14 @@ set(EHS_SOURCES
         src/io/img/PNG_Chunk.cpp include/ehs/io/img/PNG_Chunk.h
         src/io/img/ImgCodec.cpp include/ehs/io/img/ImgCodec.h
 
-        include/ehs/io/model/Vertex.h
-        src/io/model/Mesh.cpp include/ehs/io/model/Mesh.h
-        src/io/model/Bone.cpp include/ehs/io/model/Bone.h
-        src/io/model/Model.cpp include/ehs/io/model/Model.h
-        src/io/model/Animation.cpp include/ehs/io/model/Animation.h
-        src/io/model/AnimBone.cpp include/ehs/io/model/AnimBone.h
-        src/io/model/KeyFrame.cpp include/ehs/io/model/KeyFrame.h
-        src/io/model/PropertyChange.cpp include/ehs/io/model/PropertyChange.h
+        include/ehs/io/mdl/Vertex.h
+        src/io/model/Mesh.cpp include/ehs/io/mdl/Mesh.h
+        src/io/model/Bone.cpp include/ehs/io/mdl/Bone.h
+        src/io/model/Mdl.cpp include/ehs/io/mdl/Mdl.h
+        src/io/model/Animation.cpp include/ehs/io/mdl/Animation.h
+        src/io/model/AnimBone.cpp include/ehs/io/mdl/AnimBone.h
+        src/io/model/KeyFrame.cpp include/ehs/io/mdl/KeyFrame.h
+        src/io/model/PropertyChange.cpp include/ehs/io/mdl/PropertyChange.h
 
         src/io/hid/ButtonState.cpp include/ehs/io/hid/ButtonState.h
         src/io/hid/Button.cpp include/ehs/io/hid/Button.h
@@ -160,6 +160,8 @@ set(EHS_SOURCES
         src/io/hid/HID.cpp include/ehs/io/hid/HID.h
         src/io/hid/InputHandler.cpp include/ehs/io/hid/InputHandler.h
         src/io/hid/Input.cpp include/ehs/io/hid/Input.h
+        src/io/model/MdlCodec.cpp
+        include/ehs/io/mdl/MdlCodec.h
 )
 
 if (IS_OS_WINDOWS)
