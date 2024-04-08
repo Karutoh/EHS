@@ -82,7 +82,7 @@ set(EHS_SOURCES
         include/ehs/ShdPtr.h
         include/ehs/WkPtr.h
 
-        src/database/DVar.cpp include/ehs/database/DVar.h
+        src/db/DbVarTmpl.cpp include/ehs/db/DbVarTmpl.h
 
         src/system/CPU.cpp include/ehs/system/CPU.h
         src/system/Thread.cpp include/ehs/system/Thread.h
@@ -162,6 +162,18 @@ set(EHS_SOURCES
         src/io/hid/Input.cpp include/ehs/io/hid/Input.h
         src/io/model/MdlCodec.cpp
         include/ehs/io/mdl/MdlCodec.h
+        include/ehs/io/UsbBase.h
+        src/io/UsbBase.cpp
+        include/ehs/io/Usb_LNX.h
+        src/io/Usb_LNX.cpp
+        include/ehs/db/DbType.h
+        src/db/DbType.cpp
+        include/ehs/db/DbTable.h
+        include/ehs/db/DbObject.h
+        include/ehs/db/DbVar.h
+        src/db/DbVar.cpp
+        include/ehs/db/Database.h
+        src/db/DbObject.cpp
 )
 
 if (IS_OS_WINDOWS)

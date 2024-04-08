@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ehs/system/OS.h"
+#include "ehs/system/Architecture.h"
 
 #define EHS_MAX_PATH 0x104
 #define EHS_UINT_8_MAX 0xFF
@@ -24,6 +25,12 @@
 #define EHS_DOUBLE_MIN 2.22507e-308
 #define EHS_LDOUBLE_MAX 1.79769e+308
 #define EHS_LDOUBLE_MIN 2.22507e-308
+
+#if defined(EHS_64_BIT)
+	#define EHS_SIZE_MAX 0xFFFFFFFFFFFFFFFF
+#elif defined(EHS_32_BIT)
+	#define EHS_SIZE_MAX 0xFFFFFFFF
+#endif
 
 #define EHS_INFINITE EHS_UINT_32_MAX
 
@@ -51,5 +58,11 @@ namespace ehs
 		typedef unsigned long UInt_64;
 		typedef signed long SInt_64;
 		typedef long Int_64;
+	#endif
+
+	#if defined(EHS_64_BIT)
+		typedef UInt_64 Size;
+	#elif defined(EHS_32_BIT)
+		typedef UInt_32 Size;
 	#endif
 }
