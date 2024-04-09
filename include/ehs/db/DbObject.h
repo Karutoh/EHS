@@ -11,14 +11,16 @@ namespace ehs
 	{
 	private:
 		friend class DbTable;
+		friend class DbVar;
 
 		UInt_64 id;
-		Array<DbVar> vars;
-		bool loaded;
 		DbTable* parent;
+		Array<DbVar> vars;
 
 	public:
 		DbObject();
+
+		DbObject(UInt_64 id);
 
 		DbObject(DbObject&& obj) noexcept;
 
@@ -28,13 +30,13 @@ namespace ehs
 
 		DbObject& operator=(const DbObject& obj);
 
-		UInt_64 GetId();
+		UInt_64 GetId() const;
 
-		bool HasVariable(UInt_64 hashId);
+		bool HasVariable(UInt_64 hashId) const;
 
 		DbVar* GetVariable(UInt_64 hashId) const;
 
-		void Save();
+		void Save() const;
 
 		void Load();
 
@@ -42,6 +44,7 @@ namespace ehs
 
 		void Free();
 
-		DbTable* GetParent() const;
+	private:
+		void CreateVariable(DbVarTmpl* master);
 	};
 }

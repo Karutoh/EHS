@@ -167,13 +167,20 @@ set(EHS_SOURCES
         include/ehs/io/Usb_LNX.h
         src/io/Usb_LNX.cpp
         include/ehs/db/DbType.h
-        src/db/DbType.cpp
         include/ehs/db/DbTable.h
         include/ehs/db/DbObject.h
         include/ehs/db/DbVar.h
         src/db/DbVar.cpp
         include/ehs/db/Database.h
         src/db/DbObject.cpp
+        src/db/Database.cpp
+        src/db/Database.cpp
+        src/db/DbTable.cpp
+        include/ehs/io/BaseDirectory.h
+        src/io/BaseDirectory.cpp
+        include/ehs/io/Directory_LNX.h
+        src/io/Directory_LNX.cpp
+        include/ehs/io/Directory.h
 )
 
 if (IS_OS_WINDOWS)
