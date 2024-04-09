@@ -32,6 +32,8 @@ namespace ehs
 
 		DbVarTmpl(Str_8 id, DbType type, const Byte* def);
 
+		DbVarTmpl(Str_8 id, DbType type);
+
 		DbVarTmpl(DbVarTmpl&& varTmpl) noexcept;
 
 		DbVarTmpl(const DbVarTmpl& varTmpl);

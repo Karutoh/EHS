@@ -26,7 +26,7 @@ namespace ehs
 
 		DbVar();
 
-		DbVar(UInt_64 hashId, DbVarTmpl *master, UInt_64 size, const Byte *data);
+		DbVar(UInt_64 hashId, DbVarTmpl *master);
 
 		DbVar(DbVar &&var) noexcept;
 

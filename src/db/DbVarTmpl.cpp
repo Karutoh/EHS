@@ -26,6 +26,11 @@ namespace ehs
 		Util::Copy(this->def, def, DbTypeToSize(type));
 	}
 
+	DbVarTmpl::DbVarTmpl(Str_8 id, DbType type)
+		: hashId(id.Hash_64()), id((Str_8&&)id), type(type), array(true), size(0), def(nullptr)
+	{
+	}
+
 	DbVarTmpl::DbVarTmpl(DbVarTmpl &&varTmpl) noexcept
 		: hashId(varTmpl.hashId), id((Str_8&&)varTmpl.id), type(varTmpl.type), array(varTmpl.array), size(varTmpl.size),
 		def(varTmpl.def)

@@ -36,6 +36,8 @@ namespace ehs
 
 		DbVar* GetVariable(UInt_64 hashId) const;
 
+		DbVar* GetVariable(const Str_8& id) const;
+
 		void Save() const;
 
 		void Load();

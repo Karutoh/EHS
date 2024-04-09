@@ -120,7 +120,22 @@ namespace ehs
 		return true;
 	}
 
-	DbObject* DbTable::CreateObject()
+	bool DbTable::CreateVariable(Str_8 id, const DbType type)
+	{
+		if (HasVariable(id))
+			return false;
+
+		varTmpls.Push(DbVarTmpl((Str_8&&)id, type));
+
+		DbVarTmpl* var = &varTmpls[varTmpls.End()];
+
+		for (UInt_64 i = 0; i < objects.Size(); ++i)
+			objects[i].CreateVariable(var);
+
+		return true;
+	}
+
+	DbObject *DbTable::CreateObject()
 	{
 		objects.Push(DbObject(objects.Size()));
 
@@ -134,7 +149,16 @@ namespace ehs
 		return obj;
 	}
 
-	DbVarTmpl* DbTable::GetVariableTemplate(UInt_64 hashId) const
+	DbObject* DbTable::GetObject(const UInt_64 id) const
+	{
+		for (UInt_64 i = 0; i < objects.Size(); ++i)
+			if (objects[i].GetId() == id)
+				return &objects[i];
+
+		return nullptr;
+	}
+
+	DbVarTmpl *DbTable::GetVariableTemplate(const UInt_64 hashId) const
 	{
 		for (UInt_64 i = 0; i < varTmpls.Size(); ++i)
 			if (varTmpls[i].GetHashId() == hashId)

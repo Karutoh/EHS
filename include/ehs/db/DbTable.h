@@ -46,10 +46,14 @@ namespace ehs
 
 		bool CreateVariable(Str_8 id, DbType type, UInt_64 size, const Byte* defaultValue);
 
+		bool CreateVariable(Str_8 id, DbType type);
+
 		DbObject *CreateObject();
 
+		DbObject *GetObject(UInt_64 id) const;
+
 	private:
-		DbVarTmpl* GetVariableTemplate(UInt_64 hashId) const;
+		DbVarTmpl *GetVariableTemplate(UInt_64 hashId) const;
 
 		void Serialize(Serializer<UInt_64>& data) const;
 
