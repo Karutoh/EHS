@@ -90,47 +90,17 @@ namespace ehs
 		return HasVariable(id.Hash_64());
 	}
 
-	bool DbTable::CreateVariable(Str_8 id, DbType type, const Byte* const defaultValue)
+	bool DbTable::CreateVariable(DbVarTmpl var)
 	{
-		if (HasVariable(id))
+		if (HasVariable(var.GetHashId()))
 			return false;
 
-		varTmpls.Push(DbVarTmpl((Str_8&&)id, type, defaultValue));
+		varTmpls.Push((DbVarTmpl&&)var);
 
-		DbVarTmpl* var = &varTmpls[varTmpls.End()];
-
-		for (UInt_64 i = 0; i < objects.Size(); ++i)
-			objects[i].CreateVariable(var);
-
-		return true;
-	}
-
-	bool DbTable::CreateVariable(Str_8 id, const DbType type, const UInt_64 size, const Byte* const defaultValue)
-	{
-		if (HasVariable(id))
-			return false;
-
-		varTmpls.Push(DbVarTmpl((Str_8&&)id, type, size, defaultValue));
-
-		DbVarTmpl* var = &varTmpls[varTmpls.End()];
+		DbVarTmpl* result = &varTmpls[varTmpls.End()];
 
 		for (UInt_64 i = 0; i < objects.Size(); ++i)
-			objects[i].CreateVariable(var);
-
-		return true;
-	}
-
-	bool DbTable::CreateVariable(Str_8 id, const DbType type)
-	{
-		if (HasVariable(id))
-			return false;
-
-		varTmpls.Push(DbVarTmpl((Str_8&&)id, type));
-
-		DbVarTmpl* var = &varTmpls[varTmpls.End()];
-
-		for (UInt_64 i = 0; i < objects.Size(); ++i)
-			objects[i].CreateVariable(var);
+			objects[i].CreateVariable(result);
 
 		return true;
 	}

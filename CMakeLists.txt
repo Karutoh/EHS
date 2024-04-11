@@ -166,7 +166,6 @@ set(EHS_SOURCES
         src/io/UsbBase.cpp
         include/ehs/io/Usb_LNX.h
         src/io/Usb_LNX.cpp
-        include/ehs/db/DbType.h
         include/ehs/db/DbTable.h
         include/ehs/db/DbObject.h
         include/ehs/db/DbVar.h

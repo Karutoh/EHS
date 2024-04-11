@@ -9,42 +9,25 @@ namespace ehs
 	}
 
 	DbVarTmpl::DbVarTmpl()
-		: hashId(0), type(DbType::SINT_64), array(false), size(0), def(nullptr)
+		: hashId(0), size(0), def(nullptr)
 	{
 	}
 
-	DbVarTmpl::DbVarTmpl(Str_8 id, const DbType type, const UInt_64 size, const Byte* const def)
-		: hashId(id.Hash_64()), id((Str_8&&)id), type(type), array(true), size(size),
-		def(new Byte[DbTypeToSize(type) * size])
-	{
-		Util::Copy(this->def, def, DbTypeToSize(type) * size);
-	}
-
-	DbVarTmpl::DbVarTmpl(Str_8 id, const DbType type, const Byte* const def)
-		: hashId(id.Hash_64()), id((Str_8&&)id), type(type), array(false), size(1), def(new Byte[DbTypeToSize(type)])
-	{
-		Util::Copy(this->def, def, DbTypeToSize(type));
-	}
-
-	DbVarTmpl::DbVarTmpl(Str_8 id, DbType type)
-		: hashId(id.Hash_64()), id((Str_8&&)id), type(type), array(true), size(0), def(nullptr)
+	DbVarTmpl::DbVarTmpl(Str_8 id)
+		: hashId(id.Hash_64()), id((Str_8&&)id), def(nullptr), size(0)
 	{
 	}
 
 	DbVarTmpl::DbVarTmpl(DbVarTmpl &&varTmpl) noexcept
-		: hashId(varTmpl.hashId), id((Str_8&&)varTmpl.id), type(varTmpl.type), array(varTmpl.array), size(varTmpl.size),
-		def(varTmpl.def)
+		: hashId(varTmpl.hashId), id((Str_8&&)varTmpl.id), def(varTmpl.def), size(varTmpl.size)
 	{
 		varTmpl.hashId = 0;
-		varTmpl.type = DbType::SINT_64;
-		varTmpl.array = false;
-		varTmpl.size = 0;
 		varTmpl.def = nullptr;
+		varTmpl.size = 0;
 	}
 
 	DbVarTmpl::DbVarTmpl(const DbVarTmpl &varTmpl)
-		: hashId(varTmpl.hashId), id(varTmpl.id), type(varTmpl.type), array(varTmpl.array), size(varTmpl.size),
-		def(varTmpl.def)
+		: hashId(varTmpl.hashId), id(varTmpl.id), def(varTmpl.def), size(varTmpl.size)
 	{
 	}
 
@@ -57,18 +40,10 @@ namespace ehs
 
 		hashId = varTmpl.hashId;
 		id = (Str_8&&)varTmpl.id;
-		type = varTmpl.type;
-		array = varTmpl.array;
 		size = varTmpl.size;
 		def = varTmpl.def;
-		slaves = (Array<DbVar*>&&)varTmpl.slaves;
-
-		for (UInt_64 i = 0; i < slaves.Size(); ++i)
-			slaves[i]->master = this;
 
 		varTmpl.hashId = 0;
-		varTmpl.type = DbType::SINT_64;
-		varTmpl.array = false;
 		varTmpl.size = 0;
 		varTmpl.def = nullptr;
 
@@ -84,18 +59,17 @@ namespace ehs
 
 		hashId = varTmpl.hashId;
 		id = varTmpl.id;
-		type = varTmpl.type;
-		array = varTmpl.array;
 		size = varTmpl.size;
-		slaves = varTmpl.slaves;
+		def = new Byte[varTmpl.size];
 
-		const UInt_64 byteSize = DbTypeToSize(varTmpl.type) * varTmpl.size;
-
-		def = new Byte[byteSize];
-
-		Util::Copy(def, varTmpl.def, byteSize);
+		Util::Copy(def, varTmpl.def, varTmpl.size);
 
 		return *this;
+	}
+
+	DbVarTmpl::operator Byte *() const
+	{
+		return def;
 	}
 
 	UInt_64 DbVarTmpl::GetHashId() const
@@ -114,63 +88,25 @@ namespace ehs
 		return id;
 	}
 
-	void DbVarTmpl::SetType(const DbType newType)
-	{
-		type = newType;
-	}
-
-	DbType DbVarTmpl::GetType() const
-	{
-		return type;
-	}
-
-	void DbVarTmpl::SetIsArray(const bool value)
-	{
-		array = value;
-	}
-
-	bool DbVarTmpl::IsArray() const
-	{
-		return array;
-	}
-
 	UInt_64 DbVarTmpl::GetSize() const
 	{
 		return size;
 	}
 
-	Byte* DbVarTmpl::GetDefault() const
-	{
-		return def;
-	}
-
-	void DbVarTmpl::UpdateSlave(const DbVar* const oldSlave, DbVar* const newSlave) const
-	{
-		for (UInt_64 i = 0; i < slaves.Size(); ++i)
-			if (slaves[i] == oldSlave)
-				slaves[i] = newSlave;
-	}
-
 	void DbVarTmpl::Serialize(Serializer<UInt_64> &data) const
 	{
 		data.WriteStr(id);
-		data.Write(type);
-		data.Write(array);
-		data.Write(size);
-		data.WriteArray(def, DbTypeToSize(type) * size);
+		data.WriteArray(def, size);
 	}
 
 	void DbVarTmpl::Deserialize(Serializer<UInt_64> &data)
 	{
 		id = data.ReadStr<Char_8, UInt_64>();
 		hashId = id.Hash_64();
-		type = data.Read<DbType>();
-		array = data.Read<bool>();
-		size = data.Read<UInt_64>();
 
-		UInt_64 byteSize = 0;
-		data.ReadArray(def, &byteSize);
-		def = new Byte[byteSize];
-		data.ReadArray(def, &byteSize);
+		size = 0;
+		data.ReadArray(def, &size);
+		def = new Byte[size];
+		data.ReadArray(def, &size);
 	}
 }
