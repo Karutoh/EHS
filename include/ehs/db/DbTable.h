@@ -46,6 +46,10 @@ namespace ehs
 
 		DbObject *CreateObject();
 
+		DbObject *GetObject(UInt_64 variableHashId, const Str_8 &value) const;
+
+		DbObject *GetObject(const Str_8 &variable, const Str_8 &value) const;
+
 		DbObject *GetObject(UInt_64 id) const;
 
 	private:
