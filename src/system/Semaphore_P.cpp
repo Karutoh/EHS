@@ -13,7 +13,7 @@ namespace ehs
 			return;
 
 		if (sem_destroy(&hdl) == -1)
-			EHS_LOG_INT("Error", 0, "Failed to release semaphore with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to release semaphore with error #" + Str_8::FromNum(errno) + ".");
 
 		valid = false;
 	}
@@ -92,14 +92,14 @@ namespace ehs
 		{
 			sem_t* result = sem_open("/" + GetName(), O_CREAT | O_EXCL, S_IRUSR | S_IWUSR, GetInitial());
 			if (!result)
-				EHS_LOG_INT("Error", 0, "Failed to create semaphore with error #" + Str_8::FromNum(errno) + ".");
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to create semaphore with error #" + Str_8::FromNum(errno) + ".");
 
 			hdl = *result;
 		}
 		else
 		{
 			if (sem_init(&hdl, 0, GetInitial()) == -1)
-				EHS_LOG_INT("Error", 0, "Failed to create semaphore with error #" + Str_8::FromNum(errno) + ".");
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to create semaphore with error #" + Str_8::FromNum(errno) + ".");
 		}
 
 		valid = true;
@@ -111,7 +111,7 @@ namespace ehs
 			return;
 
 		if (sem_destroy(&hdl) == -1)
-			EHS_LOG_INT("Error", 0, "Failed to release semaphore with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to release semaphore with error #" + Str_8::FromNum(errno) + ".");
 
 		hdl = {};
 
@@ -124,7 +124,7 @@ namespace ehs
 			return;
 
 		if (sem_post(&hdl) == -1)
-			EHS_LOG_INT("Error", 0, "Failed to signal semaphore with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to signal semaphore with error #" + Str_8::FromNum(errno) + ".");
 	}
 
 	bool Semaphore::Wait(const UInt_32 timeout)
@@ -148,7 +148,7 @@ namespace ehs
 		{
 			int code = errno;
 			if (code != ETIMEDOUT)
-				EHS_LOG_INT("Error", 0, "Failed to wait for semaphore with error #" + Str_8::FromNum(errno) + ".");
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to wait for semaphore with error #" + Str_8::FromNum(errno) + ".");
 
 			return false;
 		}

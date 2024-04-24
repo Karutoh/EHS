@@ -88,7 +88,7 @@ namespace ehs
 	{
 		if (!encoder)
 		{
-			EHS_LOG_INT("Error", 0, "Encoding is not supported for the " + id + " format.");
+			EHS_LOG_INT(LogType::ERR, 0, "Encoding is not supported for the " + id + " format.");
 			return false;
 		}
 
@@ -99,7 +99,7 @@ namespace ehs
 	{
 		if (!decoder)
 		{
-			EHS_LOG_INT("Error", 0, "Decoding is not supported for the " + id + " format.");
+			EHS_LOG_INT(LogType::ERR, 0, "Decoding is not supported for the " + id + " format.");
 			return false;
 		}
 

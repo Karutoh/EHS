@@ -11,7 +11,7 @@ namespace ehs
     {
         int code = chdir(dir);
         if (code == -1)
-            EHS_LOG_INT("Error", 0, strerror(errno));
+            EHS_LOG_INT(LogType::ERR, 0, strerror(errno));
     }
 
     Str_8 FileSystem::GetWorkingDir()
@@ -19,7 +19,7 @@ namespace ehs
         char result[EHS_MAX_PATH];
 
         if (!getcwd(result, EHS_MAX_PATH))
-            EHS_LOG_INT("Error", 0, strerror(errno));
+            EHS_LOG_INT(LogType::ERR, 0, strerror(errno));
 
         return result;
     }
@@ -27,6 +27,6 @@ namespace ehs
     void FileSystem::SetOwner(const Str_8& dir, const UInt_32 userId, const UInt_32 groupId)
     {
         if (chown(dir, userId, groupId) == -1)
-            EHS_LOG_INT("Error", 0, strerror(errno));
+            EHS_LOG_INT(LogType::ERR, 0, strerror(errno));
     }
 }

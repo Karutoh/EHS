@@ -23,7 +23,7 @@ namespace ehs
 		Array<Byte, UInt_64> seq = data.ReadArray<Byte, UInt_64>(8);
 		if (seq != pngSeq)
 		{
-			EHS_LOG_INT("Error", 0, "File at file path, \"" + filePath + "\", is not a valid PNG file.");
+			EHS_LOG_INT(LogType::ERR, 0, "File at file path, \"" + filePath + "\", is not a valid PNG file.");
 			return;
 		}
 

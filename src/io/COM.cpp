@@ -24,7 +24,7 @@ namespace ehs
                     nullptr);
         if (hdl == INVALID_HANDLE_VALUE)
         {
-            EHS_LOG_INT("Error", 0, "Failed to create handle at COM" + Str_8::FromNum(port) + " with error #" + Str_8::FromNum(GetLastError()) + ".");
+            EHS_LOG_INT(LogType::ERR, 0, "Failed to create handle at COM" + Str_8::FromNum(port) + " with error #" + Str_8::FromNum(GetLastError()) + ".");
             return;
         }
 
@@ -33,7 +33,7 @@ namespace ehs
 
         if (!GetCommState(hdl, &dcb))
         {
-            EHS_LOG_INT("Error", 1, "Failed to retrieve COM" + Str_8::FromNum(port) + " state with error #" + Str_8::FromNum(GetLastError()) + ".");
+            EHS_LOG_INT(LogType::ERR, 1, "Failed to retrieve COM" + Str_8::FromNum(port) + " state with error #" + Str_8::FromNum(GetLastError()) + ".");
             UnInitialize();
             return;
         }
@@ -46,7 +46,7 @@ namespace ehs
 
         if (!SetCommState(hdl, &dcb))
         {
-            EHS_LOG_INT("Error", 2, "Failed to set COM" + Str_8::FromNum(port) + " state with error #" + Str_8::FromNum(GetLastError()) + ".");
+            EHS_LOG_INT(LogType::ERR, 2, "Failed to set COM" + Str_8::FromNum(port) + " state with error #" + Str_8::FromNum(GetLastError()) + ".");
             UnInitialize();
             return;
         }
@@ -63,7 +63,7 @@ namespace ehs
         if (hdl)
         {
             if (!CloseHandle(hdl))
-                EHS_LOG_INT("Error", 0, "Failed to close COM" + Str_8::FromNum(port) + " handle with error #" + Str_8::FromNum(GetLastError()) + ".");
+                EHS_LOG_INT(LogType::ERR, 0, "Failed to close COM" + Str_8::FromNum(port) + " handle with error #" + Str_8::FromNum(GetLastError()) + ".");
 
             hdl = nullptr;
         }
@@ -77,7 +77,7 @@ namespace ehs
 
         if (!WaitCommEvent(hdl, (DWORD*)&event, nullptr))
         {
-            EHS_LOG_INT("Error", 0, "Failed to wait for COM" + Str_8::FromNum(port) + " event with error #" + Str_8::FromNum(GetLastError()) + ".");
+            EHS_LOG_INT(LogType::ERR, 0, "Failed to wait for COM" + Str_8::FromNum(port) + " event with error #" + Str_8::FromNum(GetLastError()) + ".");
             UnInitialize();
         }
 
@@ -91,7 +91,7 @@ namespace ehs
 
         if (!TransmitCommChar(hdl, data))
         {
-            EHS_LOG_INT("Error", 0, "Failed to transmit character to COM" + Str_8::FromNum(port) + " with error #" +
+            EHS_LOG_INT(LogType::ERR, 0, "Failed to transmit character to COM" + Str_8::FromNum(port) + " with error #" +
                                     Str_8::FromNum(GetLastError()) + ".");
             UnInitialize();
         }
@@ -103,7 +103,7 @@ namespace ehs
 
         if (!WriteFile(hdl, (void*)data, (DWORD)size, (DWORD*)&sent, nullptr))
         {
-            EHS_LOG_INT("Error", 0, "Failed to receive data from COM" + Str_8::FromNum(port) + " with error #" + Str_8::FromNum(GetLastError()) + ".");
+            EHS_LOG_INT(LogType::ERR, 0, "Failed to receive data from COM" + Str_8::FromNum(port) + " with error #" + Str_8::FromNum(GetLastError()) + ".");
             UnInitialize();
         }
 
@@ -116,7 +116,7 @@ namespace ehs
 
         if (!ReadFile(hdl, (void*)data, (DWORD)size, (DWORD*)&received, nullptr))
         {
-            EHS_LOG_INT("Error", 0, "Failed to receive data from COM" + Str_8::FromNum(port) + " with error #" + Str_8::FromNum(GetLastError()) + ".");
+            EHS_LOG_INT(LogType::ERR, 0, "Failed to receive data from COM" + Str_8::FromNum(port) + " with error #" + Str_8::FromNum(GetLastError()) + ".");
             UnInitialize();
         }
 
@@ -127,7 +127,7 @@ namespace ehs
     {
         if (!FlushFileBuffers(hdl))
         {
-            EHS_LOG_INT("Error", 0, "Failed to flush data for COM" + Str_8::FromNum(port) + " with error #" + Str_8::FromNum(GetLastError()) + ".");
+            EHS_LOG_INT(LogType::ERR, 0, "Failed to flush data for COM" + Str_8::FromNum(port) + " with error #" + Str_8::FromNum(GetLastError()) + ".");
             UnInitialize();
         }
     }

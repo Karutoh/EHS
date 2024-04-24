@@ -27,7 +27,7 @@ namespace ehs
 		Version ver = fData.ReadVersion();
 		if (ver != Version(1, 0, 0))
 		{
-			EHS_LOG_INT("Error", 2, "The Event Horizon Font file, \"" + filePath + "\", must be version 1.0.0, but was version " +
+			EHS_LOG_INT(LogType::ERR, 2, "The Event Horizon Font file, \"" + filePath + "\", must be version 1.0.0, but was version " +
 									Str_8::FromNum(ver.major) + "." + Str_8::FromNum(ver.minor) + "." +
 									Str_8::FromNum(ver.patch) + ".");
 			return;

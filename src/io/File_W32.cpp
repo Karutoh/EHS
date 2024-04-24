@@ -5,13 +5,13 @@ namespace ehs
 	File::~File()
 	{
 		if (view && !UnmapViewOfFile(view))
-			EHS_LOG_INT("Error", 0, "Failed to unmap view with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to unmap view with error #" + Str_8::FromNum(GetLastError()) + ".");
 
 		if (map != INVALID_HANDLE_VALUE && !CloseHandle(map))
-			EHS_LOG_INT("Error", 0, "Failed to unmap with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to unmap with error #" + Str_8::FromNum(GetLastError()) + ".");
 
 		if (hdl != INVALID_HANDLE_VALUE && !CloseHandle(hdl))
-			EHS_LOG_INT("Error", 0, "Failed to close file handle with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to close file handle with error #" + Str_8::FromNum(GetLastError()) + ".");
 	}
 
 	File::File()
@@ -62,12 +62,14 @@ namespace ehs
 		{
 			DWORD code = GetLastError();
 			if (code == ERROR_FILE_NOT_FOUND)
-				EHS_LOG_INT("Error", 1, "File not found at path, \"" + path + "\".");
+				EHS_LOG_INT(LogType::ERR, 0, "File not found at path, \"" + path + "\".");
 			else if (code != ERROR_SUCCESS)
-				EHS_LOG_INT("Error", 2, "Failed to create handle for file, \"" + path + "\", with error #" + Str_8::FromNum(code) + ".");
+				EHS_LOG_INT(LogType::ERR, 1, "Failed to create handle for file, \"" + path + "\", with error #" + Str_8::FromNum(code) + ".");
 
 			return;
 		}
+
+		EHS_LOG_SUCCESS();
 	}
 
 	File::File(File&& file) noexcept
@@ -132,16 +134,16 @@ namespace ehs
 	void File::Release()
 	{
 		if (view && !UnmapViewOfFile(view))
-			EHS_LOG_INT("Error", 0, "Failed to unmap view with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to unmap view with error #" + Str_8::FromNum(GetLastError()) + ".");
 		view = nullptr;
 		viewSize = 0;
 
 		if (IsMapped() && !CloseHandle(map))
-			EHS_LOG_INT("Error", 0, "Failed to unmap with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to unmap with error #" + Str_8::FromNum(GetLastError()) + ".");
 		map = INVALID_HANDLE_VALUE;
 
 		if (IsValid() && !CloseHandle(hdl))
-			EHS_LOG_INT("Error", 0, "Failed to close file handle with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to close file handle with error #" + Str_8::FromNum(GetLastError()) + ".");
 		hdl = INVALID_HANDLE_VALUE;
 	}
 
@@ -177,7 +179,7 @@ namespace ehs
 		map = CreateFileMappingW(hdl, nullptr, winMode, 0, 0, nullptr);
 		if (!map)
 		{
-			EHS_LOG_INT("Error", 0, "Failed to create map handle with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to create map handle with error #" + Str_8::FromNum(GetLastError()) + ".");
 			return;
 		}
 
@@ -197,10 +199,10 @@ namespace ehs
 		view = (Byte*)MapViewOfFile(map, winMode, ((DWORD*)&offset)[1], (DWORD)offset, size);
 		if (!view)
 		{
-			EHS_LOG_INT("Error", 0, "Failed to map view with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to map view with error #" + Str_8::FromNum(GetLastError()) + ".");
 
 			if (!CloseHandle(map))
-				EHS_LOG_INT("Error", 0, "Failed to unmap with error #" + Str_8::FromNum(GetLastError()) + ".");
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to unmap with error #" + Str_8::FromNum(GetLastError()) + ".");
 			map = INVALID_HANDLE_VALUE;
 		}
 
@@ -213,12 +215,12 @@ namespace ehs
 			return;
 
 		if (!UnmapViewOfFile(view))
-			EHS_LOG_INT("Error", 0, "Failed to unmap view with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to unmap view with error #" + Str_8::FromNum(GetLastError()) + ".");
 		view = nullptr;
 		viewSize = 0;
 
 		if (!CloseHandle(map))
-			EHS_LOG_INT("Error", 0, "Failed to unmap with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to unmap with error #" + Str_8::FromNum(GetLastError()) + ".");
 		map = INVALID_HANDLE_VALUE;
 	}
 
@@ -228,7 +230,7 @@ namespace ehs
 			return;
 
 		if (!FlushViewOfFile(view, viewSize))
-			EHS_LOG_INT("Error", 0, "Failed to flush view with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to flush view with error #" + Str_8::FromNum(GetLastError()) + ".");
 	}
 
 	UInt_64 File::Write(const Byte *const data, const UInt_64 size)
@@ -239,7 +241,7 @@ namespace ehs
 		SInt_64 written = 0;
 
 		if (!WriteFile(hdl, data, (DWORD)size, (DWORD*)&written, nullptr))
-			EHS_LOG_INT("Error", 0, "Failed to write to file, \"" + path + "\", with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to write to file, \"" + path + "\", with error #" + Str_8::FromNum(GetLastError()) + ".");
 
 		return (UInt_64)written;
 	}
@@ -252,7 +254,7 @@ namespace ehs
 		SInt_64 read = 0;
 
 		if (!ReadFile(hdl, data, (DWORD)size, (DWORD*)&read, nullptr))
-			EHS_LOG_INT("Error", 0, "Failed to read from file, \"" + path + "\", with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to read from file, \"" + path + "\", with error #" + Str_8::FromNum(GetLastError()) + ".");
 
 		return (UInt_64)read;
 	}
@@ -263,7 +265,7 @@ namespace ehs
 			return;
 
 		if (SetFilePointer(hdl, (LONG)index, (PLONG)&((UInt_32*)&index)[1], FILE_BEGIN) == INVALID_SET_FILE_POINTER)
-			EHS_LOG_INT("Error", 0, "Failed to seek with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to seek with error #" + Str_8::FromNum(GetLastError()) + ".");
 	}
 
 	void File::SeekBeginning()
@@ -272,7 +274,7 @@ namespace ehs
 			return;
 
 		if (SetFilePointer(hdl, 0, nullptr, FILE_BEGIN) == INVALID_SET_FILE_POINTER)
-			EHS_LOG_INT("Error", 0, "Failed to seek with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to seek with error #" + Str_8::FromNum(GetLastError()) + ".");
 	}
 
 	void File::SeekEnd()
@@ -281,7 +283,7 @@ namespace ehs
 			return;
 
 		if (SetFilePointer(hdl, 0, nullptr, FILE_END) == INVALID_SET_FILE_POINTER)
-			EHS_LOG_INT("Error", 0, "Failed to seek with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to seek with error #" + Str_8::FromNum(GetLastError()) + ".");
 	}
 
 	void File::Truncate(const UInt_64 size)
@@ -292,7 +294,7 @@ namespace ehs
 		Seek(size);
 
 		if (!::SetEndOfFile(hdl))
-			EHS_LOG_INT("Error", 0, "Failed to set end of file with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to set end of file with error #" + Str_8::FromNum(GetLastError()) + ".");
 
 		SeekBeginning();
 	}
@@ -305,7 +307,7 @@ namespace ehs
 		LARGE_INTEGER size = {};
 
 		if (!GetFileSizeEx(hdl, &size))
-			EHS_LOG_INT("Error", 0, "Failed to retrieve file size with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to retrieve file size with error #" + Str_8::FromNum(GetLastError()) + ".");
 
 		return (UInt_64)size.QuadPart;
 	}
@@ -329,7 +331,7 @@ namespace ehs
 			path = filePath.Sub(0, index);
 
 		if (!MoveFileW(filePath, path + newName))
-			EHS_LOG_INT("Error", 0, "Failed to rename file with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to rename file with error #" + Str_8::FromNum(GetLastError()) + ".");
 	}
 
 	void File::Rename_8(const Str_8& filePath, const Str_8& newName)

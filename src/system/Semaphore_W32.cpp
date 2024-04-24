@@ -12,7 +12,7 @@ namespace ehs
 		if (!CloseHandle(hdl))
 		{
 			DWORD code = GetLastError();
-			EHS_LOG_INT("Error", 0, Str_8("Failed to free semaphore with error #") + code + ".");
+			EHS_LOG_INT(LogType::ERR, 0, Str_8("Failed to free semaphore with error #") + code + ".");
 		}
     }
 
@@ -82,7 +82,7 @@ namespace ehs
 
 		hdl = CreateSemaphoreW(nullptr, (LONG)GetInitial(), EHS_SINT_32_MAX, UTF::To_16(GetName()));
 		if (!hdl)
-			EHS_LOG_INT("Error", 0, Str_8("Failed to create semaphore with error #") + GetLastError() + ".");
+			EHS_LOG_INT(LogType::ERR, 0, Str_8("Failed to create semaphore with error #") + GetLastError() + ".");
 	}
 
 	void Semaphore::Release()
@@ -93,7 +93,7 @@ namespace ehs
 		if (!CloseHandle(hdl))
 		{
 			DWORD code = GetLastError();
-			EHS_LOG_INT("Error", 0, Str_8("Failed to free semaphore with error #") + code + ".");
+			EHS_LOG_INT(LogType::ERR, 0, Str_8("Failed to free semaphore with error #") + code + ".");
 		}
 		hdl = nullptr;
 	}
@@ -104,7 +104,7 @@ namespace ehs
 			return;
 
         if (!ReleaseSemaphore(hdl, (LONG)inc, nullptr))
-            EHS_LOG_INT("Error", 0, Str_8("Failed to release semaphore with error #") + GetLastError() + ".");
+            EHS_LOG_INT(LogType::ERR, 0, Str_8("Failed to release semaphore with error #") + GetLastError() + ".");
     }
 
     bool Semaphore::Wait(const UInt_32 timeout)
@@ -115,12 +115,12 @@ namespace ehs
         DWORD result = WaitForSingleObject(hdl, timeout);
         if (result == WAIT_ABANDONED)
         {
-            EHS_LOG_INT("Error", 0, "Wait abandoned.");
+            EHS_LOG_INT(LogType::ERR, 0, "Wait abandoned.");
             return false;
         }
         else if (result == WAIT_FAILED)
         {
-            EHS_LOG_INT("Error", 1, Str_8("Wait failed with error #") + GetLastError() + ".");
+            EHS_LOG_INT(LogType::ERR, 1, Str_8("Wait failed with error #") + GetLastError() + ".");
             return false;
         }
         else if (result == WAIT_TIMEOUT)

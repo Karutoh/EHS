@@ -12,13 +12,14 @@ namespace ehs
 		Str_8 id;
 		Version version;
 		Array<DbTable> tables;
+		Str_8 dir;
 
 	public:
 		Database();
 
 		Database(Str_8 id, const Version& version);
 
-		Database(const Str_8& filePath);
+		Database(Str_8 filePath);
 
 		Database(Database&& db) noexcept;
 
@@ -48,6 +49,8 @@ namespace ehs
 
 		DbTable* GetTable(const Str_8& id) const;
 
-		void Save(const Str_8& directory) const;
+		Str_8 GetDirectory() const;
+
+		void Save(Str_8 directory);
 	};
 }

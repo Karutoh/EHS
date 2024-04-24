@@ -13,10 +13,10 @@ namespace ehs
 
 		Int_32 code = closesocket(hdl);
 		if (code == SOCKET_ERROR)
-			EHS_LOG_INT("Error", 0, "Failed to close socket with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to close socket with error #" + Str_8::FromNum(GetLastError()) + ".");
 
 		if (WSACleanup() == SOCKET_ERROR)
-			EHS_LOG_INT("Error", 1, "Failed to shutdown WSA with error #" + Str_8::FromNum(WSAGetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 1, "Failed to shutdown WSA with error #" + Str_8::FromNum(WSAGetLastError()) + ".");
 	}
 
 	UDP::UDP()
@@ -32,7 +32,7 @@ namespace ehs
 		int code = WSAStartup(MAKEWORD(2, 2), &data);
 		if (code)
 		{
-			EHS_LOG_INT("Error", 0, "WSAStartup failed with the error #" + Str_8::FromNum(code) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "WSAStartup failed with the error #" + Str_8::FromNum(code) + ".");
 			return;
 		}
 
@@ -47,10 +47,10 @@ namespace ehs
 		{
 			UInt_32 code = WSAGetLastError();
 
-			EHS_LOG_INT("Error", 1, "Failed to create socket with error #" + Str_8::FromNum(code) + ".");
+			EHS_LOG_INT(LogType::ERR, 1, "Failed to create socket with error #" + Str_8::FromNum(code) + ".");
 
 			if (WSACleanup() == SOCKET_ERROR)
-				EHS_LOG_INT("Error", 2, "Failed to shutdown WSA with error #" + Str_8::FromNum(WSAGetLastError()) + ".");
+				EHS_LOG_INT(LogType::ERR, 2, "Failed to shutdown WSA with error #" + Str_8::FromNum(WSAGetLastError()) + ".");
 
 			return;
 		}
@@ -100,12 +100,12 @@ namespace ehs
 
 		Int_32 code = closesocket(hdl);
 		if (code == SOCKET_ERROR)
-			EHS_LOG_INT("Error", 0, "Failed to close socket with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to close socket with error #" + Str_8::FromNum(GetLastError()) + ".");
 
 		hdl = EHS_INVALID_SOCKET;
 
 		if (WSACleanup() == SOCKET_ERROR)
-			EHS_LOG_INT("Error", 1, "Failed to shutdown WSA with error #" + Str_8::FromNum(WSAGetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 1, "Failed to shutdown WSA with error #" + Str_8::FromNum(WSAGetLastError()) + ".");
 
 		bound = false;
 	}
@@ -140,7 +140,7 @@ namespace ehs
 	{
 		if (!IsValid())
 		{
-			EHS_LOG_INT("Error", 0, "Attempted to receive while socket is not initialized.");
+			EHS_LOG_INT(LogType::ERR, 0, "Attempted to receive while socket is not initialized.");
 			return 0;
 		}
 
@@ -155,7 +155,7 @@ namespace ehs
 			{
 				Release();
 
-				EHS_LOG_INT("Error", 1, "Failed to receive with error #" + Str_8::FromNum(code) + ".");
+				EHS_LOG_INT(LogType::ERR, 1, "Failed to receive with error #" + Str_8::FromNum(code) + ".");
 			}
 
 			return 0;
@@ -169,7 +169,7 @@ namespace ehs
 			{
 				Int_32 code = WSAGetLastError();
 
-				EHS_LOG_INT("Error", 2, "Failed to convert IPv6 address with error #" + Str_8::FromNum(code) + ".");
+				EHS_LOG_INT(LogType::ERR, 2, "Failed to convert IPv6 address with error #" + Str_8::FromNum(code) + ".");
 
 				return received;
 			}
@@ -186,7 +186,7 @@ namespace ehs
 			{
 				Int_32 code = WSAGetLastError();
 
-				EHS_LOG_INT("Error", 2, "Failed to convert IPv4 address with error #" + Str_8::FromNum(code) + ".");
+				EHS_LOG_INT(LogType::ERR, 2, "Failed to convert IPv4 address with error #" + Str_8::FromNum(code) + ".");
 
 				return received;
 			}
@@ -203,7 +203,7 @@ namespace ehs
 	{
 		if (!IsValid())
 		{
-			EHS_LOG_INT("Error", 0, "Attempted to toggle blocking while socket is not initialized.");
+			EHS_LOG_INT(LogType::ERR, 0, "Attempted to toggle blocking while socket is not initialized.");
 			return;
 		}
 
@@ -211,14 +211,14 @@ namespace ehs
 
 		int result = ioctlsocket(hdl, FIONBIO, &r);
 		if (result != NO_ERROR)
-			EHS_LOG_INT("Error", 1, "Failed to toggle non-blocking mode with error #" + Str_8::FromNum(result) + ".");
+			EHS_LOG_INT(LogType::ERR, 1, "Failed to toggle non-blocking mode with error #" + Str_8::FromNum(result) + ".");
 	}
 
 	bool UDP::IsBlocking() const
 	{
 		u_long r = 0;
 		if (ioctlsocket(hdl, FIONREAD, &r) == SOCKET_ERROR)
-			EHS_LOG_INT("Error", 0, "Failed to retrieve socket info.");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to retrieve socket info.");
 
 		return (bool)r;
 	}
@@ -239,14 +239,14 @@ namespace ehs
 			Int_32 code = inet_pton(AF_INET6, address, &result.sin6_addr);
 			if (!code)
 			{
-				EHS_LOG_INT("Error", 0, "The given address, \"" + address + "\" is not valid.");
+				EHS_LOG_INT(LogType::ERR, 0, "The given address, \"" + address + "\" is not valid.");
 				return;
 			}
 			else if (code == -1)
 			{
 				Int_32 dCode = WSAGetLastError();
 
-				EHS_LOG_INT("Error", 1, "Failed to convert address with error #" + Str_8::FromNum(dCode) + ".");
+				EHS_LOG_INT(LogType::ERR, 1, "Failed to convert address with error #" + Str_8::FromNum(dCode) + ".");
 				return;
 			}
 		}
@@ -258,7 +258,7 @@ namespace ehs
 		int code = bind(hdl, (sockaddr*)&result, sizeof(sockaddr_in6));
 		if (code == SOCKET_ERROR)
 		{
-			EHS_LOG_INT("Error", 2, "Failed to bind socket with error #" + Str_8::FromNum(WSAGetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 2, "Failed to bind socket with error #" + Str_8::FromNum(WSAGetLastError()) + ".");
 			return;
 		}
 	}
@@ -274,14 +274,14 @@ namespace ehs
 			int code = inet_pton(AF_INET, address, &result.sin_addr);
 			if (!code)
 			{
-				EHS_LOG_INT("Error", 0, "The given address, \"" + address + "\" is not valid.");
+				EHS_LOG_INT(LogType::ERR, 0, "The given address, \"" + address + "\" is not valid.");
 				return;
 			}
 			else if (code == -1)
 			{
 				Int_32 dCode = WSAGetLastError();
 
-				EHS_LOG_INT("Error", 1, "Failed to convert address with error #" + Str_8::FromNum(dCode) + ".");
+				EHS_LOG_INT(LogType::ERR, 1, "Failed to convert address with error #" + Str_8::FromNum(dCode) + ".");
 				return;
 			}
 		}
@@ -293,7 +293,7 @@ namespace ehs
 		int code = bind(hdl, (sockaddr*)&result, sizeof(sockaddr_in));
 		if (code == SOCKET_ERROR)
 		{
-			EHS_LOG_INT("Error", 2, "Failed to bind socket with error #" + Str_8::FromNum(WSAGetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 2, "Failed to bind socket with error #" + Str_8::FromNum(WSAGetLastError()) + ".");
 			return;
 		}
 	}
@@ -302,7 +302,7 @@ namespace ehs
 	{
 		if (!IsValid())
 		{
-			EHS_LOG_INT("Info", 0, "Attempted to send while socket is not initialized.");
+			EHS_LOG_INT(LogType::INFO, 0, "Attempted to send while socket is not initialized.");
 			return 0;
 		}
 
@@ -313,14 +313,14 @@ namespace ehs
 		Int_32 code = inet_pton(AF_INET6, addr, &result.sin6_addr);
 		if (!code)
 		{
-			EHS_LOG_INT("Error", 1, "The given address, \"" + address + "\" is not valid.");
+			EHS_LOG_INT(LogType::ERR, 1, "The given address, \"" + address + "\" is not valid.");
 			return 0;
 		}
 		else if (code == -1)
 		{
 			Int_32 dCode = WSAGetLastError();
 
-			EHS_LOG_INT("Error", 1, "Failed to convert address with error #" + Str_8::FromNum(dCode) + ".");
+			EHS_LOG_INT(LogType::ERR, 1, "Failed to convert address with error #" + Str_8::FromNum(dCode) + ".");
 			return 0;
 		}
 
@@ -329,7 +329,7 @@ namespace ehs
 		{
 			Int_32 dCode = WSAGetLastError();
 
-			EHS_LOG_INT("Error", 3, "Failed to send with error #" + Str_8::FromNum(dCode) + ".");
+			EHS_LOG_INT(LogType::ERR, 3, "Failed to send with error #" + Str_8::FromNum(dCode) + ".");
 
 			Release();
 
@@ -343,7 +343,7 @@ namespace ehs
 	{
 		if (!IsValid())
 		{
-			EHS_LOG_INT("Info", 0, "Attempted to send while socket is not initialized.");
+			EHS_LOG_INT(LogType::INFO, 0, "Attempted to send while socket is not initialized.");
 			return 0;
 		}
 
@@ -354,14 +354,14 @@ namespace ehs
 		int code = inet_pton(AF_INET, addr, &result.sin_addr);
 		if (!code)
 		{
-			EHS_LOG_INT("Error", 1, "The given address, \"" + address + "\" is not valid.");
+			EHS_LOG_INT(LogType::ERR, 1, "The given address, \"" + address + "\" is not valid.");
 			return 0;
 		}
 		else if (code == -1)
 		{
 			Int_32 dCode = WSAGetLastError();
 
-			EHS_LOG_INT("Error", 1, "Failed to convert address with error #" + Str_8::FromNum(dCode) + ".");
+			EHS_LOG_INT(LogType::ERR, 1, "Failed to convert address with error #" + Str_8::FromNum(dCode) + ".");
 			return 0;
 		}
 
@@ -370,7 +370,7 @@ namespace ehs
 		{
 			Int_32 dCode = WSAGetLastError();
 
-			EHS_LOG_INT("Error", 3, "Failed to send with error #" + Str_8::FromNum(dCode) + ".");
+			EHS_LOG_INT(LogType::ERR, 3, "Failed to send with error #" + Str_8::FromNum(dCode) + ".");
 
 			Release();
 

@@ -97,29 +97,9 @@ namespace ehs
 	}
 }
 
-void LogRaised(const ehs::Log& log)
-{
-	ehs::Array<ehs::Str_8> tags = log.GetTags();
-
-	ehs::Str_8 result = "{";
-
-	for (ehs::UInt_32 i = 0; i < tags.Size(); ++i)
-	{
-		result += tags[i];
-		if (i != tags.Size() - 1)
-			result += ", ";
-	}
-
-	result += "} (" + ehs::Str_8::FromNum(log.GetCode()) + "): " + log.GetMsg();
-
-	ehs::Console::Write_8(result);
-}
-
 int main()
 {
 	ehs::Console::Attach();
-
-	ehs::Log::SetCallback(LogRaised);
 
 	ehs::Audio::AddCodec({
 		"Waveform Audio",
@@ -165,9 +145,11 @@ int main()
 
 	const ehs::SInt_32 code = Main(&ehs::appName, &ehs::appVerId, &ehs::appVer);
 	if (code)
-		EHS_LOG("Warning", 0, "Executable exited with code #" + ehs::Str_8::FromNum(code) + ".");
+		EHS_LOG_INT(ehs::LogType::WARN, 0, "Executable exited with code #" + ehs::Str_8::FromNum(code) + ".");
 
 	ehs::GarbageCollector::Stop();
+
+	ehs::Log::OnExit();
 
 	return code;
 }

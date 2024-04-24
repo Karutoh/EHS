@@ -10,7 +10,7 @@ namespace ehs
 			return;
 
 		if (!CloseHandle(hdl))
-			EHS_LOG_INT("Error", 0, "Failed to uninitialize mutex with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to uninitialize mutex with error #" + Str_8::FromNum(GetLastError()) + ".");
 	}
 
 	Mutex::Mutex()
@@ -43,7 +43,7 @@ namespace ehs
 		hdl = CreateMutexW(nullptr, FALSE, nullptr);
 		if (!hdl)
 		{
-			EHS_LOG_INT("Error", 0, "Failed to create mutex with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to create mutex with error #" + Str_8::FromNum(GetLastError()) + ".");
 			return;
 		}
 
@@ -56,7 +56,7 @@ namespace ehs
 			return;
 
 		if (!CloseHandle(hdl))
-			EHS_LOG_INT("Error", 0, "Failed to uninitialize mutex with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to uninitialize mutex with error #" + Str_8::FromNum(GetLastError()) + ".");
 
 		initialized = false;
 	}
@@ -68,7 +68,7 @@ namespace ehs
 
 		if (WaitForSingleObject(hdl, EHS_INFINITE) == WAIT_FAILED)
 		{
-			EHS_LOG_INT("Error", 0, "Failed to lock mutex with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to lock mutex with error #" + Str_8::FromNum(GetLastError()) + ".");
 			return;
 		}
 
@@ -81,7 +81,7 @@ namespace ehs
 			return;
 
 		if (!ReleaseMutex(hdl))
-			EHS_LOG_INT("Error", 0, "Failed to unlock mutex with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to unlock mutex with error #" + Str_8::FromNum(GetLastError()) + ".");
 
 		locked = false;
 	}

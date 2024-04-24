@@ -1,28 +1,30 @@
 #include "ehs/db/DbTable.h"
+#include "ehs/db/Database.h"
 #include "ehs/io/Directory.h"
 #include "ehs/io/File_UNX.h"
 
 namespace ehs
 {
 	DbTable::DbTable()
-		: hashId(0)
+		: parent(nullptr), hashId(0)
 	{
 	}
 
 	DbTable::DbTable(Str_8 id)
-		: hashId(id.Hash_64()), id((Str_8&&)id)
+		: parent(nullptr), hashId(id.Hash_64()), id((Str_8&&)id)
 	{
 	}
 
 	DbTable::DbTable(DbTable&& table) noexcept
-		: hashId(table.hashId), id((Str_8&&)table.id), varTmpls((Array<DbVarTmpl>&&)table.varTmpls),
+		: parent(table.parent), hashId(table.hashId), id((Str_8&&)table.id), varTmpls((Array<DbVarTmpl>&&)table.varTmpls),
 		objects((Array<DbObject>&&)table.objects)
 	{
+		table.parent = nullptr;
 		table.hashId = 0;
 	}
 
 	DbTable::DbTable(const DbTable& table)
-		: hashId(table.hashId), id(table.id), varTmpls(table.varTmpls), objects(table.objects)
+		: parent(nullptr), hashId(table.hashId), id(table.id), varTmpls(table.varTmpls), objects(table.objects)
 	{
 	}
 
@@ -31,14 +33,16 @@ namespace ehs
 		if (this == &table)
 			return *this;
 
+		parent = table.parent;
 		hashId = table.hashId;
 		id = (Str_8&&)table.id;
 		varTmpls = (Array<DbVarTmpl>&&)table.varTmpls;
-		objects = (Array<DbObject>&&)table.objects;
 
+		objects = (Array<DbObject>&&)table.objects;
 		for (UInt_64 i = 0; i < objects.Size(); ++i)
 			objects[i].parent = this;
 
+		table.parent = nullptr;
 		table.hashId = 0;
 
 		return *this;
@@ -49,11 +53,12 @@ namespace ehs
 		if (this == &table)
 			return *this;
 
+		parent = nullptr;
 		hashId = table.hashId;
 		id = table.id;
 		varTmpls = table.varTmpls;
-		objects = table.objects;
 
+		objects = table.objects;
 		for (UInt_64 i = 0; i < objects.Size(); ++i)
 			objects[i].parent = this;
 
@@ -158,7 +163,7 @@ namespace ehs
 		return nullptr;
 	}
 
-	void DbTable::Serialize(Serializer<UInt_64>& data) const
+	void DbTable::Serialize(const Str_8 &dir, Serializer<UInt_64>& data) const
 	{
 		data.WriteStr(id);
 		data.Write(varTmpls.Size());
@@ -166,11 +171,14 @@ namespace ehs
 		for (UInt_64 i = 0; i < varTmpls.Size(); ++i)
 			varTmpls[i].Serialize(data);
 
+		if (objects.Size())
+			Directory::Create(dir + "/" + id);
+
 		for (UInt_64 i = 0; i < objects.Size(); ++i)
 			objects[i].Save();
 	}
 
-	void DbTable::Deserialize(Serializer<UInt_64>& data)
+	void DbTable::Deserialize(const Str_8 &dir, Serializer<UInt_64>& data)
 	{
 		id = data.ReadStr<Char_8, UInt_64>();
 		hashId = id.Hash_64();
@@ -180,7 +188,7 @@ namespace ehs
 		for (UInt_64 i = 0; i < varTmpls.Size(); ++i)
 			varTmpls[i].Deserialize(data);
 
-		Array<Str_8> files = Directory::GetAllFiles(id);
+		Array<Str_8> files = Directory::GetAllFiles(dir + "/" + id);
 		for (UInt_64 i = 0; i < files.Size(); ++i)
 		{
 			if (File::ParseExt_8(files[i]) != "eho")

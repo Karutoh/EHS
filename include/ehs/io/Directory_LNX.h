@@ -7,6 +7,10 @@ namespace ehs
 	class Directory : public BaseDirectory
 	{
 	public:
-		static Array<Str_8> GetAllFiles(const Str_8& dir);
+		static Array<Str_8> GetAllFiles(const Str_8 &dir);
+
+		static void CreateRecursive(Str_8 dir);
+
+		static void Create(const Str_8 &dir);
 	};
 }

@@ -189,7 +189,7 @@ namespace ehs
 	{
 		if (working)
 		{
-			EHS_LOG_INT("Warning", 0, "Attempted to give work while task is still working.");
+			EHS_LOG_INT(LogType::WARN, 0, "Attempted to give work while task is still working.");
 			return;
 		}
 

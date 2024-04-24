@@ -41,7 +41,7 @@ namespace ehs
 			{
 				//DWORD code = WaitForSingleObject(hdlIn, 15000);
 				//if (code == WAIT_FAILED || code == WAIT_TIMEOUT || code == WAIT_ABANDONED)
-				//	EHS_LOG_INT("Error", 0, "Failed to wait for console input.");
+				//	EHS_LOG_INT(LogType::ERR, 0, "Failed to wait for console input.");
 
 				isConsole = true;
 			}
@@ -63,10 +63,10 @@ namespace ehs
             hdlOut = GetStdHandle(STD_OUTPUT_HANDLE);
 
 			if (WaitForSingleObject(hdlIn, EHS_INFINITE) == WAIT_FAILED)
-				EHS_LOG_INT("Error", 2, "Failed to wait for console input.");
+				EHS_LOG_INT(LogType::ERR, 2, "Failed to wait for console input.");
 
             //if (!SetConsoleActiveScreenBuffer(hdlOut))
-            //    EHS_LOG_INT("Error", 3, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
+            //    EHS_LOG_INT(LogType::ERR, 3, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
 
 			isConsole = true;
 		#endif
@@ -78,15 +78,15 @@ namespace ehs
     {
         #if defined(EHS_OS_WINDOWS)
             if (!FreeConsole())
-                EHS_LOG_INT("Error", 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
+                EHS_LOG_INT(LogType::ERR, 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
         #elif defined(EHS_OS_LINUX)
             int code = close(hdlOut);
             if (code == -1)
-                EHS_LOG_INT("Error", 0, "Failed to free the console output with error #" + Str_8::FromNum(errno) + ".");
+                EHS_LOG_INT(LogType::ERR, 0, "Failed to free the console output with error #" + Str_8::FromNum(errno) + ".");
 
             code = close(hdlIn);
             if (code == -1)
-                EHS_LOG_INT("Error", 0, "Failed to free the console input with error #" + Str_8::FromNum(errno) + ".");
+                EHS_LOG_INT(LogType::ERR, 0, "Failed to free the console input with error #" + Str_8::FromNum(errno) + ".");
         #endif
 
         hdlOut = 0;
@@ -118,7 +118,7 @@ namespace ehs
                 {
                     DWORD written = 0;
                     if (!WriteConsoleW(hdlOut, &r[offset], (DWORD)r.Size() - offset, &written, nullptr))
-                        EHS_LOG_INT("Error", 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
+                        EHS_LOG_INT(LogType::ERR, 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
 
                     offset += written;
                 }
@@ -136,7 +136,7 @@ namespace ehs
                 {
                     DWORD written = 0;
                     if (!WriteFile(hdlOut, &((Char_8*)r)[offset], (DWORD)r.Size(true) - offset, &written, nullptr))
-                        EHS_LOG_INT("Error", 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
+                        EHS_LOG_INT(LogType::ERR, 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
 
 					offset += written;
                 }
@@ -152,7 +152,7 @@ namespace ehs
                 ssize_t written = write(hdlOut, result, result.Size(true));
                 if (written == -1)
                 {
-                    EHS_LOG_INT("Error", 0, "Failed to write to console with error #" + Str_8::FromNum(errno) + ".");
+                    EHS_LOG_INT(LogType::ERR, 0, "Failed to write to console with error #" + Str_8::FromNum(errno) + ".");
                     return;
                 }
                 offset += written;
@@ -178,7 +178,7 @@ namespace ehs
                 {
                     DWORD written = 0;
                     if (!WriteConsoleW(hdlOut, &r[offset], (DWORD)r.Size() - offset, &written, nullptr))
-                        EHS_LOG_INT("Error", 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
+                        EHS_LOG_INT(LogType::ERR, 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
 
                     offset += written;
                 }
@@ -196,7 +196,7 @@ namespace ehs
                 {
                     DWORD written = 0;
                     if (!WriteFile(hdlOut, &((Char_8*)r)[offset], (DWORD)r.Size(true) - offset, &written, nullptr))
-                        EHS_LOG_INT("Error", 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
+                        EHS_LOG_INT(LogType::ERR, 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
 
                     offset += written;
                 }
@@ -212,7 +212,7 @@ namespace ehs
                 ssize_t written = write(hdlOut, result, result.Size(true));
                 if (written == -1)
                 {
-                    EHS_LOG_INT("Error", 0, "Failed to write to console with error #" + Str_8::FromNum(errno) + ".");
+                    EHS_LOG_INT(LogType::ERR, 0, "Failed to write to console with error #" + Str_8::FromNum(errno) + ".");
                     return;
                 }
                 offset += written;
@@ -236,7 +236,7 @@ namespace ehs
                 {
                     DWORD written = 0;
                     if (!WriteConsoleW(hdlOut, &r[offset], (DWORD)r.Size() - offset, &written, nullptr))
-                        EHS_LOG_INT("Error", 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
+                        EHS_LOG_INT(LogType::ERR, 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
 
                     offset += written;
                 }
@@ -254,7 +254,7 @@ namespace ehs
                 {
                     DWORD written = 0;
                     if (!WriteFile(hdlOut, &r[offset], (DWORD)r.Size() - offset, &written, nullptr))
-                        EHS_LOG_INT("Error", 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
+                        EHS_LOG_INT(LogType::ERR, 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
 
 					offset += written;
                 }
@@ -270,7 +270,7 @@ namespace ehs
                 ssize_t written = write(hdlOut, result, result.Size());
                 if (written == -1)
                 {
-                    EHS_LOG_INT("Error", 0, "Failed to write to console with error #" + Str_8::FromNum(errno) + ".");
+                    EHS_LOG_INT(LogType::ERR, 0, "Failed to write to console with error #" + Str_8::FromNum(errno) + ".");
                     return;
                 }
                 offset += written;
@@ -299,7 +299,7 @@ namespace ehs
 
                     if (!ReadConsoleW(hdlIn, &result[offset], (DWORD)bufferSize, &read, nullptr))
                     {
-                        EHS_LOG_INT("Error", 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
+                        EHS_LOG_INT(LogType::ERR, 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
 
                         return U"";
                     }
@@ -329,7 +329,7 @@ namespace ehs
 
                     if (!ReadFile(hdlIn, &result[offset], (DWORD)bufferSize, &read, nullptr))
                     {
-                        EHS_LOG_INT("Error", 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
+                        EHS_LOG_INT(LogType::ERR, 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
 
                         return U"";
                     }
@@ -355,7 +355,7 @@ namespace ehs
                 read = ::read(hdlIn, input, bufferSize);
                 if (read == -1)
                 {
-                    EHS_LOG_INT("Error", 0, "Failed to read from console with error #" + Str_8::FromNum(errno) + ".");
+                    EHS_LOG_INT(LogType::ERR, 0, "Failed to read from console with error #" + Str_8::FromNum(errno) + ".");
                     return result;
                 }
                 result.Push(input, read);
@@ -388,7 +388,7 @@ namespace ehs
 
                     if (!ReadConsoleW(hdlIn, &result[offset], (DWORD)bufferSize, &read, nullptr))
                     {
-                        EHS_LOG_INT("Error", 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
+                        EHS_LOG_INT(LogType::ERR, 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
 
                         return L"";
                     }
@@ -418,7 +418,7 @@ namespace ehs
 
                     if (!ReadFile(hdlIn, &result[offset], (DWORD)bufferSize, &read, nullptr))
                     {
-                        EHS_LOG_INT("Error", 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
+                        EHS_LOG_INT(LogType::ERR, 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
 
                         return L"";
                     }
@@ -444,7 +444,7 @@ namespace ehs
                 read = ::read(hdlIn, input, bufferSize);
                 if (read == -1)
                 {
-                    EHS_LOG_INT("Error", 0, "Failed to read from console with error #" + Str_8::FromNum(errno) + ".");
+                    EHS_LOG_INT(LogType::ERR, 0, "Failed to read from console with error #" + Str_8::FromNum(errno) + ".");
                     return result;
                 }
                 result.Push(input, read);
@@ -477,7 +477,7 @@ namespace ehs
 
                 if (!ReadConsoleW(hdlIn, &result[offset], (DWORD)bufferSize, &read, nullptr))
                 {
-                    EHS_LOG_INT("Error", 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
+                    EHS_LOG_INT(LogType::ERR, 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
 
                     return "";
                 }
@@ -507,7 +507,7 @@ namespace ehs
 
                 if (!ReadFile(hdlIn, &result[offset], (DWORD)bufferSize, &read, nullptr))
                 {
-                    EHS_LOG_INT("Error", 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
+                    EHS_LOG_INT(LogType::ERR, 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
 
                     return "";
                 }
@@ -533,7 +533,7 @@ namespace ehs
                 read = ::read(hdlIn, input, bufferSize);
                 if (read == -1)
                 {
-                    EHS_LOG_INT("Error", 0, "Failed to read from console with error #" + Str_8::FromNum(errno) + ".");
+                    EHS_LOG_INT(LogType::ERR, 0, "Failed to read from console with error #" + Str_8::FromNum(errno) + ".");
                     return result;
                 }
                 result.Push(input, read);
@@ -573,7 +573,7 @@ namespace ehs
                 ssize_t written = write(hdlOut, code, sizeof(code));
                 if (written == -1)
                 {
-                    EHS_LOG_INT("Error", 0, "Failed to clear console with error #" + Str_8::FromNum(errno) + ".");
+                    EHS_LOG_INT(LogType::ERR, 0, "Failed to clear console with error #" + Str_8::FromNum(errno) + ".");
                     return;
                 }
                 offset += written;
@@ -586,7 +586,7 @@ namespace ehs
     {
         #if defined(EHS_OS_WINDOWS)
             if (!SetConsoleTitleW(UTF::To_16(title)))
-                EHS_LOG_INT("Error", 0, "Failed to set console title with error #" + Str_8::FromNum(GetLastError()) + ".");
+                EHS_LOG_INT(LogType::ERR, 0, "Failed to set console title with error #" + Str_8::FromNum(GetLastError()) + ".");
         #elif defined(EHS_OS_LINUX)
             Str_32 code = U"\033]0;" + title + U"\007";
 			UInt_64 offset = 0;
@@ -594,7 +594,7 @@ namespace ehs
                 ssize_t written = write(hdlOut, code, code.Size(true));
                 if (written == -1)
                 {
-                    EHS_LOG_INT("Error", 0, "Failed to set console title with error #" + Str_8::FromNum(errno) + ".");
+                    EHS_LOG_INT(LogType::ERR, 0, "Failed to set console title with error #" + Str_8::FromNum(errno) + ".");
                     return;
                 }
                 offset += written;
@@ -607,7 +607,7 @@ namespace ehs
     {
         #if defined(EHS_OS_WINDOWS)
             if (!SetConsoleTitleW(title))
-                EHS_LOG_INT("Error", 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
+                EHS_LOG_INT(LogType::ERR, 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
         #elif defined(EHS_OS_LINUX)
             Str_16 code = L"\033]0;" + title + L"\007";
 			UInt_64 offset = 0;
@@ -615,7 +615,7 @@ namespace ehs
                 ssize_t written = write(hdlOut, code, code.Size(true));
                 if (written == -1)
                 {
-                    EHS_LOG_INT("Error", 0, "Failed to set console title with error #" + Str_8::FromNum(errno) + ".");
+                    EHS_LOG_INT(LogType::ERR, 0, "Failed to set console title with error #" + Str_8::FromNum(errno) + ".");
                     return;
                 }
                 offset += written;
@@ -628,7 +628,7 @@ namespace ehs
     {
         #if defined(EHS_OS_WINDOWS)
             if (!SetConsoleTitleW(UTF::To_16(title)))
-                EHS_LOG_INT("Error", 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
+                EHS_LOG_INT(LogType::ERR, 0, "Failed with error #" + Str_8::FromNum(GetLastError()) + ".");
         #elif defined(EHS_OS_LINUX)
             Str_8 code = "\033]0;" + title + "\007";
 			UInt_64 offset = 0;
@@ -636,7 +636,7 @@ namespace ehs
                 ssize_t written = write(hdlOut, code, code.Size());
                 if (written == -1)
                 {
-                    EHS_LOG_INT("Error", 0, "Failed to set console title with error #" + Str_8::FromNum(errno) + ".");
+                    EHS_LOG_INT(LogType::ERR, 0, "Failed to set console title with error #" + Str_8::FromNum(errno) + ".");
                     return;
                 }
                 offset += written;
@@ -788,7 +788,7 @@ namespace ehs
         #if defined(EHS_OS_WINDOWS)
             void* hdl = FindWindowW(nullptr, GetTitle_16());
             if (hdl == nullptr)
-                EHS_LOG_INT("Error", 0, "Failed to retrieve native handle with error #" + Str_8::FromNum(GetLastError()) + ".");
+                EHS_LOG_INT(LogType::ERR, 0, "Failed to retrieve native handle with error #" + Str_8::FromNum(GetLastError()) + ".");
 
             return hdl;
         #else

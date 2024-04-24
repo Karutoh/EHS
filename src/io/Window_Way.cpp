@@ -66,7 +66,7 @@ namespace ehs
 		display = wl_display_connect(nullptr);
 		if (!display)
 		{
-			EHS_LOG_INT("Error", 0, "Failed to connect to display server.");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to connect to display server.");
 			return;
 		}
 
@@ -87,7 +87,7 @@ namespace ehs
 
 		if (!compositor || !xdgShell)
 		{
-			EHS_LOG_INT("Error", 1, "Can't find required interfaces.");
+			EHS_LOG_INT(LogType::ERR, 1, "Can't find required interfaces.");
 			return;
 		}
 
@@ -98,7 +98,7 @@ namespace ehs
 		surface = wl_compositor_create_surface(compositor);
 		if (!surface)
 		{
-			EHS_LOG_INT("Error", 2, "Can't create surface.");
+			EHS_LOG_INT(LogType::ERR, 2, "Can't create surface.");
 			return;
 		}
 

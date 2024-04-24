@@ -13,10 +13,10 @@ namespace ehs
 	File::~File()
 	{
 		if (map != MAP_FAILED && munmap(map, mapSize) == -1)
-			EHS_LOG_INT("Error", 0, "Failed to unmap with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to unmap with error #" + Str_8::FromNum(errno) + ".");
 
 		if (hdl >= 0 && close(hdl) == -1)
-			EHS_LOG_INT("Error", 0, "Failed to close file handle with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to close file handle with error #" + Str_8::FromNum(errno) + ".");
 	}
 
 	File::File()
@@ -64,21 +64,29 @@ namespace ehs
 		hdl = open64(path, linuxMode | linuxDisp, S_IRUSR | S_IWUSR);
 		if (hdl == -1)
 		{
-			SInt_32 code = errno;
+			const SInt_32 code = errno;
 			if (code == EEXIST && (disposition == Disposition::CREATE_PERSISTENT || disposition == Disposition::OPEN_PERSISTENT))
 			{
 				hdl = open64(path, linuxMode, S_IRUSR | S_IWUSR);
 				if (hdl == -1)
-					EHS_LOG_INT("Error", 0, strerror(errno));
+				{
+					EHS_LOG_INT(LogType::ERR, 1, strerror(errno));
+
+					return;
+				}
 			}
 			else
 			{
 				if (code == ENOENT)
-					EHS_LOG_INT("Error", 0, "File at filepath, \"" + filePath + "\" not found.");
+					EHS_LOG_INT(LogType::ERR, 0, "File at filepath, \"" + filePath + "\" not found.");
 				else
-					EHS_LOG_INT("Error", 0, strerror(code));
+					EHS_LOG_INT(LogType::ERR, 1, strerror(code));
+
+				return;
 			}
 		}
+
+		EHS_LOG_SUCCESS();
 	}
 
 	File::File(File&& file) noexcept
@@ -137,12 +145,12 @@ namespace ehs
 	void File::Release()
 	{
 		if (IsMapped() && munmap(map, mapSize) == -1)
-			EHS_LOG_INT("Error", 0, "Failed to unmap with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to unmap with error #" + Str_8::FromNum(errno) + ".");
 		map = MAP_FAILED;
 		mapSize = 0;
 
 		if (IsValid() && close(hdl) == -1)
-			EHS_LOG_INT("Error", 0, "Failed to close file handle with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to close file handle with error #" + Str_8::FromNum(errno) + ".");
 		hdl = -1;
 	}
 
@@ -178,7 +186,7 @@ namespace ehs
 		map = mmap64(nullptr, size, linuxMode, MAP_SHARED, hdl, (off64_t)offset);
 		if (map == MAP_FAILED)
 		{
-			EHS_LOG_INT("Error", 0, "Failed to map with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to map with error #" + Str_8::FromNum(errno) + ".");
 			return;
 		}
 
@@ -191,7 +199,7 @@ namespace ehs
 			return;
 
 		if (munmap(map, mapSize) == -1)
-			EHS_LOG_INT("Error", 0, "Failed to unmap with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to unmap with error #" + Str_8::FromNum(errno) + ".");
 
 		map = MAP_FAILED;
 		mapSize = 0;
@@ -203,7 +211,7 @@ namespace ehs
 			return;
 
 		if (msync((void*)map, mapSize, MS_SYNC) == -1)
-			EHS_LOG_INT("Error", 0, "Failed to flush view with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to flush view with error #" + Str_8::FromNum(errno) + ".");
 	}
 
 	UInt_64 File::Write(const Byte *const data, const UInt_64 size)
@@ -214,7 +222,7 @@ namespace ehs
 		SInt_64 written = 0;
 		written = write(hdl, data, size);
 		if (written == -1)
-			EHS_LOG_INT("Error", 0, "Failed to write to file, \"" + path + "\", with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to write to file, \"" + path + "\", with error #" + Str_8::FromNum(errno) + ".");
 
 		return (UInt_64)written;
 	}
@@ -227,7 +235,7 @@ namespace ehs
 		SInt_64 read = 0;
 		read = ::read(hdl, data, (size_t)size);
 		if (read == -1)
-			EHS_LOG_INT("Error", 0, "Failed to read from file, \"" + path + "\", with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to read from file, \"" + path + "\", with error #" + Str_8::FromNum(errno) + ".");
 
 		return (UInt_64)read;
 	}
@@ -238,7 +246,7 @@ namespace ehs
 			return;
 
 		if (lseek64(hdl, (off64_t)index, SEEK_SET) == -1)
-			EHS_LOG_INT("Error", 0, "Failed to seek with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to seek with error #" + Str_8::FromNum(errno) + ".");
 	}
 
 	void File::SeekBeginning()
@@ -247,7 +255,7 @@ namespace ehs
 			return;
 
 		if (lseek64(hdl, 0, SEEK_SET) == -1)
-			EHS_LOG_INT("Error", 0, "Failed to seek with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to seek with error #" + Str_8::FromNum(errno) + ".");
 	}
 
 	void File::SeekEnd()
@@ -256,7 +264,7 @@ namespace ehs
 			return;
 
 		if (lseek64(hdl, 0, SEEK_END) == -1)
-			EHS_LOG_INT("Error", 0, "Failed to seek with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to seek with error #" + Str_8::FromNum(errno) + ".");
 	}
 
 	void File::Truncate(const UInt_64 size)
@@ -265,7 +273,7 @@ namespace ehs
 			return;
 
 		if (ftruncate64(hdl, (off64_t)size) == -1)
-			EHS_LOG_INT("Error", 0, "Failed to truncate with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to truncate with error #" + Str_8::FromNum(errno) + ".");
 	}
 
 	UInt_64 File::Size() const
@@ -273,7 +281,7 @@ namespace ehs
 		struct stat64 info = {};
 
 		if (fstat64(hdl, &info) == -1)
-			EHS_LOG_INT("Error", 0, "Failed to retrieve file size with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to retrieve file size with error #" + Str_8::FromNum(errno) + ".");
 
 		return info.st_size;
 	}
@@ -302,6 +310,6 @@ namespace ehs
 			path = filePath.Sub(0, index);
 
 		if (rename(filePath, path + newName) == -1)
-			EHS_LOG_INT("Error", 0, "Failed to rename file with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to rename file with error #" + Str_8::FromNum(errno) + ".");
 	}
 }

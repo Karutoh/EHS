@@ -87,7 +87,7 @@ namespace ehs
 			HRESULT r = client->Stop();
 			if (FAILED(r))
 			{
-				EHS_LOG_INT("Error", 0, "Failed to stop audio with error #" + Str_8::FromNum(r) + ".");
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to stop audio with error #" + Str_8::FromNum(r) + ".");
 				return;
 			}
 
@@ -103,7 +103,7 @@ namespace ehs
 
 		HRESULT r = hdl->Activate(__uuidof(IAudioClient), CLSCTX_ALL, nullptr, (void**)&client);
 		if (FAILED(r))
-			EHS_LOG_INT("Error", 0, "Failed to create audio client with error #" + Str_8::FromNum(r) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to create audio client with error #" + Str_8::FromNum(r) + ".");
 
 		WAVEFORMATEXTENSIBLE* format;
 		client->GetMixFormat((WAVEFORMATEX**)&format);
@@ -146,7 +146,7 @@ namespace ehs
 		{
 			if (r == AUDCLNT_E_UNSUPPORTED_FORMAT)
 			{
-				EHS_LOG_INT("Error", 1,
+				EHS_LOG_INT(LogType::ERR, 1,
 					"The audio device, \"" + GetName_8() + "\" doesn't support the format {" +
 					Str_8::FromNum(format->Format.wBitsPerSample) + "-bit, " +
 					Str_8::FromNum(format->Format.nSamplesPerSec) + "Hz, " +
@@ -154,14 +154,14 @@ namespace ehs
 				);
 			}
 			else
-				EHS_LOG_INT("Error", 2, "Failed to retrieve supported audio format with error #" + Str_8::FromNum(r) + ".");
+				EHS_LOG_INT(LogType::ERR, 2, "Failed to retrieve supported audio format with error #" + Str_8::FromNum(r) + ".");
 
 			return;
 		}
 
 		if (match)
 		{
-			EHS_LOG_INT("Error", 3,
+			EHS_LOG_INT(LogType::ERR, 3,
 				"The audio device, \"" + GetName_8() + "\" doesn't support the format {" +
 				Str_8::FromNum(format->Format.wBitsPerSample) + "-bit, " +
 				Str_8::FromNum(format->Format.nSamplesPerSec) + "Hz, " +
@@ -185,78 +185,78 @@ namespace ehs
 
 		if (r == AUDCLNT_E_ALREADY_INITIALIZED)
 		{
-			EHS_LOG_INT("Error", 5, "Audio client is already initialized.");
+			EHS_LOG_INT(LogType::ERR, 5, "Audio client is already initialized.");
 			return;
 		}
 		else if (r == AUDCLNT_E_WRONG_ENDPOINT_TYPE)
 		{
-			EHS_LOG_INT("Error", 6, "The AUDCLNT_STREAMFLAGS_LOOPBACK flag is set but the endpoint device is a capture device, not a rendering device.");
+			EHS_LOG_INT(LogType::ERR, 6, "The AUDCLNT_STREAMFLAGS_LOOPBACK flag is set but the endpoint device is a capture device, not a rendering device.");
 			return;
 		}
 		else if (r == AUDCLNT_E_BUFFER_SIZE_ERROR)
 		{
-			EHS_LOG_INT("Error", 7, "Indicates that the buffer duration value requested by an exclusive-mode client is out of range. The requested duration value for pull mode must not be greater than 5000 milliseconds; for push mode the duration value must not be greater than 2 seconds.");
+			EHS_LOG_INT(LogType::ERR, 7, "Indicates that the buffer duration value requested by an exclusive-mode client is out of range. The requested duration value for pull mode must not be greater than 5000 milliseconds; for push mode the duration value must not be greater than 2 seconds.");
 			return;
 		}
 		else if (r == AUDCLNT_E_CPUUSAGE_EXCEEDED)
 		{
-			EHS_LOG_INT("Error", 8, "The audio endpoint device has been unplugged, or the audio hardware or associated hardware resources have been reconfigured, disabled, removed, or otherwise made unavailable for use.");
+			EHS_LOG_INT(LogType::ERR, 8, "The audio endpoint device has been unplugged, or the audio hardware or associated hardware resources have been reconfigured, disabled, removed, or otherwise made unavailable for use.");
 			return;
 		}
 		else if (r == AUDCLNT_E_DEVICE_IN_USE)
 		{
-			EHS_LOG_INT("Error", 9, "The endpoint device is already in use. Either the device is being used in exclusive mode, or the device is being used in shared mode and the caller asked to use the device in exclusive mode.");
+			EHS_LOG_INT(LogType::ERR, 9, "The endpoint device is already in use. Either the device is being used in exclusive mode, or the device is being used in shared mode and the caller asked to use the device in exclusive mode.");
 			return;
 		}
 		else if (r == AUDCLNT_E_ENDPOINT_CREATE_FAILED)
 		{
-			EHS_LOG_INT("Error", 10, "The method failed to create the audio endpoint for the render or the capture device. This can occur if the audio endpoint device has been unplugged, or the audio hardware or associated hardware resources have been reconfigured, disabled, removed, or otherwise made unavailable for use.");
+			EHS_LOG_INT(LogType::ERR, 10, "The method failed to create the audio endpoint for the render or the capture device. This can occur if the audio endpoint device has been unplugged, or the audio hardware or associated hardware resources have been reconfigured, disabled, removed, or otherwise made unavailable for use.");
 			return;
 		}
 		else if (r == AUDCLNT_E_INVALID_DEVICE_PERIOD)
 		{
-			EHS_LOG_INT("Error", 11, "Indicates that the device period requested by an exclusive-mode client is greater than 5000 milliseconds.");
+			EHS_LOG_INT(LogType::ERR, 11, "Indicates that the device period requested by an exclusive-mode client is greater than 5000 milliseconds.");
 			return;
 		}
 		else if (r == AUDCLNT_E_UNSUPPORTED_FORMAT)
 		{
-			EHS_LOG_INT("Error", 12, "The audio engine (shared mode) or audio endpoint device (exclusive mode) does not support the specified format.");
+			EHS_LOG_INT(LogType::ERR, 12, "The audio engine (shared mode) or audio endpoint device (exclusive mode) does not support the specified format.");
 			return;
 		}
 		else if (r == AUDCLNT_E_EXCLUSIVE_MODE_NOT_ALLOWED)
 		{
-			EHS_LOG_INT("Error", 13, "The caller is requesting exclusive-mode use of the endpoint device, but the user has disabled exclusive-mode use of the device.");
+			EHS_LOG_INT(LogType::ERR, 13, "The caller is requesting exclusive-mode use of the endpoint device, but the user has disabled exclusive-mode use of the device.");
 			return;
 		}
 		else if (r == AUDCLNT_E_BUFDURATION_PERIOD_NOT_EQUAL)
 		{
-			EHS_LOG_INT("Error", 14, "The AUDCLNT_STREAMFLAGS_EVENTCALLBACK flag is set but parameters hnsBufferDuration and hnsPeriodicity are not equal.");
+			EHS_LOG_INT(LogType::ERR, 14, "The AUDCLNT_STREAMFLAGS_EVENTCALLBACK flag is set but parameters hnsBufferDuration and hnsPeriodicity are not equal.");
 			return;
 		}
 		else if (r == AUDCLNT_E_SERVICE_NOT_RUNNING)
 		{
-			EHS_LOG_INT("Error", 15, "The Windows audio service is not running.");
+			EHS_LOG_INT(LogType::ERR, 15, "The Windows audio service is not running.");
 			return;
 		}
 		else if (r == E_POINTER)
 		{
-			EHS_LOG_INT("Error", 16, "Parameter pFormat is NULL.");
+			EHS_LOG_INT(LogType::ERR, 16, "Parameter pFormat is NULL.");
 			return;
 		}
 		else if (r == E_INVALIDARG)
 		{
-			EHS_LOG_INT("Error", 17, "Parameter pFormat points to an invalid format description; or the AUDCLNT_STREAMFLAGS_LOOPBACK flag is set but ShareMode is not equal to AUDCLNT_SHAREMODE_SHARED; or the AUDCLNT_STREAMFLAGS_CROSSPROCESS flag is set but ShareMode is equal to AUDCLNT_SHAREMODE_EXCLUSIVE.\n"
+			EHS_LOG_INT(LogType::ERR, 17, "Parameter pFormat points to an invalid format description; or the AUDCLNT_STREAMFLAGS_LOOPBACK flag is set but ShareMode is not equal to AUDCLNT_SHAREMODE_SHARED; or the AUDCLNT_STREAMFLAGS_CROSSPROCESS flag is set but ShareMode is equal to AUDCLNT_SHAREMODE_EXCLUSIVE.\n"
 									 "A prior call to SetClientProperties was made with an invalid category for audio/render streams.");
 			return;
 		}
 		else if (r == E_OUTOFMEMORY)
 		{
-			EHS_LOG_INT("Error", 18, "Out of memory.");
+			EHS_LOG_INT(LogType::ERR, 18, "Out of memory.");
 			return;
 		}
 		else if (FAILED(r))
 		{
-			EHS_LOG_INT("Error", 19, "Failed to initialize audio stream with error #" + Str_8::FromNum(r) + ".");
+			EHS_LOG_INT(LogType::ERR, 19, "Failed to initialize audio stream with error #" + Str_8::FromNum(r) + ".");
 			return;
 		}
 
@@ -265,7 +265,7 @@ namespace ehs
 			r = client->GetService(__uuidof(IAudioRenderClient), (void**)&playbackClient);
 			if (FAILED(r))
 			{
-				EHS_LOG_INT("Error", 27, "Failed to retrieve audio render client with error #" + Str_8::FromNum(r) + ".");
+				EHS_LOG_INT(LogType::ERR, 27, "Failed to retrieve audio render client with error #" + Str_8::FromNum(r) + ".");
 				return;
 			}
 		}
@@ -274,7 +274,7 @@ namespace ehs
 			r = client->GetService(__uuidof(IAudioCaptureClient), (void**)&captureClient);
 			if (FAILED(r))
 			{
-				EHS_LOG_INT("Error", 28, "Failed to retrieve audio capture client with error #" + Str_8::FromNum(r) + ".");
+				EHS_LOG_INT(LogType::ERR, 28, "Failed to retrieve audio capture client with error #" + Str_8::FromNum(r) + ".");
 				return;
 			}
 		}
@@ -282,14 +282,14 @@ namespace ehs
 		r = client->GetBufferSize((UINT32*)&maxFrames);
 		if (FAILED(r))
 		{
-			EHS_LOG_INT("Error", 29, "Failed to retrieve buffer size with error #" + Str_8::FromNum(r) + ".");
+			EHS_LOG_INT(LogType::ERR, 29, "Failed to retrieve buffer size with error #" + Str_8::FromNum(r) + ".");
 			return;
 		}
 
 		r = client->Start();
 		if (FAILED(r))
 		{
-			EHS_LOG_INT("Error", 30, "Failed to start audio with error #" + Str_8::FromNum(r) + ".");
+			EHS_LOG_INT(LogType::ERR, 30, "Failed to start audio with error #" + Str_8::FromNum(r) + ".");
 			return;
 		}
 
@@ -318,7 +318,7 @@ namespace ehs
 			HRESULT r = client->Stop();
 			if (FAILED(r))
 			{
-				EHS_LOG_INT("Error", 0, "Failed to stop audio with error #" + Str_8::FromNum(r) + ".");
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to stop audio with error #" + Str_8::FromNum(r) + ".");
 				return;
 			}
 
@@ -340,9 +340,9 @@ namespace ehs
 		{
 			HRESULT r = client->GetCurrentPadding(&sampleSize);
 			if (r == AUDCLNT_E_DEVICE_INVALIDATED)
-				EHS_LOG_INT("Error", 0, "The audio device has been invalidated.");
+				EHS_LOG_INT(LogType::ERR, 0, "The audio device has been invalidated.");
 			else if (FAILED(r))
-				EHS_LOG_INT("Error", 1, "Failed to retrieve samples padding with error #" + Str_8::FromNum(r) + ".");
+				EHS_LOG_INT(LogType::ERR, 1, "Failed to retrieve samples padding with error #" + Str_8::FromNum(r) + ".");
 
 			sampleSize = maxFrames - sampleSize;
 		}
@@ -350,9 +350,9 @@ namespace ehs
 		{
 			HRESULT r = captureClient->GetNextPacketSize(&sampleSize);
 			if (r == AUDCLNT_E_DEVICE_INVALIDATED)
-				EHS_LOG_INT("Error", 0, "The audio device has been invalidated.");
+				EHS_LOG_INT(LogType::ERR, 0, "The audio device has been invalidated.");
 			else if (FAILED(r))
-				EHS_LOG_INT("Error", 1, "Failed to retrieve samples size with error #" + Str_8::FromNum(r) + ".");
+				EHS_LOG_INT(LogType::ERR, 1, "Failed to retrieve samples size with error #" + Str_8::FromNum(r) + ".");
 		}
 
 		return sampleSize;
@@ -367,19 +367,19 @@ namespace ehs
 
 		HRESULT r = client->GetCurrentPadding((UINT32*)&offset);
 		if (r == AUDCLNT_E_DEVICE_INVALIDATED)
-			EHS_LOG_INT("Error", 0, "The audio device has been invalidated.");
+			EHS_LOG_INT(LogType::ERR, 0, "The audio device has been invalidated.");
 		else if (FAILED(r))
-			EHS_LOG_INT("Error", 1, "Failed to retrieve samples padding with error #" + Str_8::FromNum(r) + ".");
+			EHS_LOG_INT(LogType::ERR, 1, "Failed to retrieve samples padding with error #" + Str_8::FromNum(r) + ".");
 
 		if (playbackClient)
 		{
 			r = playbackClient->GetBuffer(*frames, &buffer);
 			if (r == AUDCLNT_E_BUFFER_TOO_LARGE)
-				EHS_LOG_INT("Error", 0, "The given frame size, " + Str_8::FromNum(*frames) + ", must be less than or equal to, " + Str_8::FromNum(maxFrames - *offset) + ".");
+				EHS_LOG_INT(LogType::ERR, 0, "The given frame size, " + Str_8::FromNum(*frames) + ", must be less than or equal to, " + Str_8::FromNum(maxFrames - *offset) + ".");
 			else if (r == AUDCLNT_E_DEVICE_INVALIDATED)
-				EHS_LOG_INT("Error", 1, "The audio device has been invalidated.");
+				EHS_LOG_INT(LogType::ERR, 1, "The audio device has been invalidated.");
 			else if (FAILED(r))
-				EHS_LOG_INT("Error", 2, "Failed to retrieve buffer with error #" + Str_8::FromNum(r) + ".");
+				EHS_LOG_INT(LogType::ERR, 2, "Failed to retrieve buffer with error #" + Str_8::FromNum(r) + ".");
 		}
 		else if (captureClient)
 		{
@@ -387,9 +387,9 @@ namespace ehs
 
 			r = captureClient->GetBuffer(&buffer, (UINT32*)frames, (DWORD*)&flags, nullptr, nullptr);
 			if (r == AUDCLNT_E_DEVICE_INVALIDATED)
-				EHS_LOG_INT("Error", 1, "The audio device has been invalidated.");
+				EHS_LOG_INT(LogType::ERR, 1, "The audio device has been invalidated.");
 			else if (FAILED(r))
-				EHS_LOG_INT("Error", 2, "Failed to retrieve buffer with error #" + Str_8::FromNum(r) + ".");
+				EHS_LOG_INT(LogType::ERR, 2, "Failed to retrieve buffer with error #" + Str_8::FromNum(r) + ".");
 		}
 
 		return buffer;
@@ -404,17 +404,17 @@ namespace ehs
 		{
 			HRESULT r = playbackClient->ReleaseBuffer(frames, 0);
 			if (r == AUDCLNT_E_DEVICE_INVALIDATED)
-				EHS_LOG_INT("Error", 0, "The audio device has been invalidated.");
+				EHS_LOG_INT(LogType::ERR, 0, "The audio device has been invalidated.");
 			else if (FAILED(r))
-				EHS_LOG_INT("Error", 1, "Failed to release buffer with error #" + Str_8::FromNum(r) + ".");
+				EHS_LOG_INT(LogType::ERR, 1, "Failed to release buffer with error #" + Str_8::FromNum(r) + ".");
 		}
 		else if (captureClient)
 		{
 			HRESULT r = captureClient->ReleaseBuffer(frames);
 			if (r == AUDCLNT_E_DEVICE_INVALIDATED)
-				EHS_LOG_INT("Error", 0, "The audio device has been invalidated.");
+				EHS_LOG_INT(LogType::ERR, 0, "The audio device has been invalidated.");
 			else if (FAILED(r))
-				EHS_LOG_INT("Error", 1, "Failed to release buffer with error #" + Str_8::FromNum(r) + ".");
+				EHS_LOG_INT(LogType::ERR, 1, "Failed to release buffer with error #" + Str_8::FromNum(r) + ".");
 		}
 	}
 
@@ -429,7 +429,7 @@ namespace ehs
 		HRESULT r = hdl->OpenPropertyStore(STGM_READ, &pProps);
 		if (FAILED(r))
 		{
-			EHS_LOG_INT("Error", 0, "Failed to retrieve interface name with error #" + Str_8::FromNum(r) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to retrieve interface name with error #" + Str_8::FromNum(r) + ".");
 			return nullptr;
 		}
 
@@ -462,7 +462,7 @@ namespace ehs
 		HRESULT r = hdl->OpenPropertyStore(STGM_READ, &pProps);
 		if (FAILED(r))
 		{
-			EHS_LOG_INT("Error", 0, "Failed to retrieve name with error #" + Str_8::FromNum(r) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to retrieve name with error #" + Str_8::FromNum(r) + ".");
 			return nullptr;
 		}
 
@@ -496,7 +496,7 @@ namespace ehs
 		HRESULT r = CoInitialize(nullptr);
 		if (FAILED(r))
 		{
-			EHS_LOG_INT("Error", 0, "Failed to initialize COM with error #" + Str_8::FromNum(r) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to initialize COM with error #" + Str_8::FromNum(r) + ".");
 			return result;
 		}
 
@@ -504,7 +504,7 @@ namespace ehs
 		r = CoCreateInstance(__uuidof(MMDeviceEnumerator), nullptr, CLSCTX_ALL, __uuidof(IMMDeviceEnumerator), (void**)&enumerator);
 		if (FAILED(r))
 		{
-			EHS_LOG_INT("Error", 1, "Failed to initialize WASAPI with error #" + Str_8::FromNum(r) + ".");
+			EHS_LOG_INT(LogType::ERR, 1, "Failed to initialize WASAPI with error #" + Str_8::FromNum(r) + ".");
 			return result;
 		}
 
@@ -512,7 +512,7 @@ namespace ehs
 		r = enumerator->GetDefaultAudioEndpoint((EDataFlow)type, eConsole, &deviceHdl);
 		if (FAILED(r))
 		{
-			EHS_LOG_INT("Error", 2, "Failed to retrieve default audio output device with error #" + Str_8::FromNum(r) + ".");
+			EHS_LOG_INT(LogType::ERR, 2, "Failed to retrieve default audio output device with error #" + Str_8::FromNum(r) + ".");
 			return result;
 		}
 
@@ -531,7 +531,7 @@ namespace ehs
 		HRESULT r = CoInitialize(nullptr);
 		if (FAILED(r))
 		{
-			EHS_LOG_INT("Error", 0, "Failed to initialize COM with error #" + Str_8::FromNum(r) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to initialize COM with error #" + Str_8::FromNum(r) + ".");
 			return devices;
 		}
 
@@ -539,7 +539,7 @@ namespace ehs
 		r = CoCreateInstance(__uuidof(MMDeviceEnumerator), nullptr, CLSCTX_ALL, __uuidof(IMMDeviceEnumerator), (void**)&enumerator);
 		if (FAILED(r))
 		{
-			EHS_LOG_INT("Error", 1, "Failed to initialize WASAPI with error #" + Str_8::FromNum(r) + ".");
+			EHS_LOG_INT(LogType::ERR, 1, "Failed to initialize WASAPI with error #" + Str_8::FromNum(r) + ".");
 			return devices;
 		}
 
@@ -547,7 +547,7 @@ namespace ehs
 		r = enumerator->EnumAudioEndpoints((EDataFlow)type, (DWORD)state, &collection);
 		if (FAILED(r))
 		{
-			EHS_LOG_INT("Error", 2, "Failed to retrieve audio device collection with error #" + Str_8::FromNum(r) + ".");
+			EHS_LOG_INT(LogType::ERR, 2, "Failed to retrieve audio device collection with error #" + Str_8::FromNum(r) + ".");
 			return devices;
 		}
 
@@ -555,7 +555,7 @@ namespace ehs
 		r = collection->GetCount((UINT*)&count);
 		if (FAILED(r))
 		{
-			EHS_LOG_INT("Error", 3, "Failed to retrieve audio device count with error #" + Str_8::FromNum(r) + ".");
+			EHS_LOG_INT(LogType::ERR, 3, "Failed to retrieve audio device count with error #" + Str_8::FromNum(r) + ".");
 			return devices;
 		}
 
@@ -566,7 +566,7 @@ namespace ehs
 			r = collection->Item(i, &deviceHdl);
 			if (FAILED(r))
 			{
-				EHS_LOG_INT("Error", 4, "Failed to retrieve audio device with error #" + Str_8::FromNum(r) + ".");
+				EHS_LOG_INT(LogType::ERR, 4, "Failed to retrieve audio device with error #" + Str_8::FromNum(r) + ".");
 				return devices;
 			}
 

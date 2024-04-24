@@ -1075,7 +1075,7 @@ namespace ehs
             return result;
         }
 
-        template<typename T, typename O>
+        template<typename T = Char_8, typename O = UInt_64>
         Str<T, O> ReadStr(O size = 0)
         {
 			bool sizeKnown = size;

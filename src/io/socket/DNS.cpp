@@ -20,7 +20,7 @@ namespace ehs
             Int_32 wsaCode = WSAStartup(MAKEWORD(2, 2), &data);
             if (wsaCode)
             {
-                EHS_LOG_INT("Error", 0, "Failed to start WSA with error #" + Str_8::FromNum(wsaCode) + ".");
+                EHS_LOG_INT(LogType::ERR, 0, "Failed to start WSA with error #" + Str_8::FromNum(wsaCode) + ".");
                 return {};
             }
         #endif
@@ -30,14 +30,14 @@ namespace ehs
         Int_32 code = getaddrinfo(hostname, nullptr, nullptr, &result);
         if (code)
         {
-            EHS_LOG_INT("Error", 1, "Failed to resolve host with error #" + Str_8::FromNum(code) + ".");
+            EHS_LOG_INT(LogType::ERR, 1, "Failed to resolve host with error #" + Str_8::FromNum(code) + ".");
             return {};
         }
 
         #if defined(EHS_OS_WINDOWS)
             if (WSACleanup() == SOCKET_ERROR)
             {
-                EHS_LOG_INT("Error", 2, "Failed to shutdown WSA with error #" + Str_8::FromNum(WSAGetLastError()) + ".");
+                EHS_LOG_INT(LogType::ERR, 2, "Failed to shutdown WSA with error #" + Str_8::FromNum(WSAGetLastError()) + ".");
                 return {};
             }
         #endif

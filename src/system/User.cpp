@@ -10,7 +10,7 @@ namespace ehs
     void User::GetId(UInt_32* const real, UInt_32* const effective, UInt_32* const saved)
     {
         if (getresuid(real, effective, saved) == -1)
-            EHS_LOG_INT("Error", 0, strerror(errno));
+            EHS_LOG_INT(LogType::ERR, 0, strerror(errno));
     }
 
     Str_8 User::GetName()
@@ -18,7 +18,7 @@ namespace ehs
         SInt_64 max = sysconf(_SC_LOGIN_NAME_MAX);
         if (max == -1)
         {
-            EHS_LOG_INT("Error", 0, strerror(errno));
+            EHS_LOG_INT(LogType::ERR, 0, strerror(errno));
             return {};
         }
 
@@ -27,7 +27,7 @@ namespace ehs
         if (getlogin_r(name, max) == -1)
         {
             delete[] name;
-            EHS_LOG_INT("Error", 1, strerror(errno));
+            EHS_LOG_INT(LogType::ERR, 1, strerror(errno));
             return {};
         }
 

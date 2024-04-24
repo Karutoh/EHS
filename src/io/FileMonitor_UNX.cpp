@@ -83,14 +83,14 @@ namespace ehs
 		hdl = inotify_init();
 		if (hdl < 0)
 		{
-			EHS_LOG_INT("Error", 0, "Failed to initialize inotify.");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to initialize inotify.");
 			return;
 		}
 
 		int flags = fcntl(hdl, F_GETFL, 0);
 		if (flags == -1)
 		{
-			EHS_LOG_INT("Error", 1, "Failed to retrieve flags with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 1, "Failed to retrieve flags with error #" + Str_8::FromNum(errno) + ".");
 			return;
 		}
 
@@ -98,14 +98,14 @@ namespace ehs
 
 		if (fcntl(hdl, F_SETFL, flags) == -1)
 		{
-			EHS_LOG_INT("Error", 2, "Failed to set flags with error #" + Str_8::FromNum(errno) + ".");
+			EHS_LOG_INT(LogType::ERR, 2, "Failed to set flags with error #" + Str_8::FromNum(errno) + ".");
 			return;
 		}
 
 		wd = inotify_add_watch( hdl, filePath, IN_MODIFY | IN_DELETE_SELF | IN_MOVE_SELF | IN_ACCESS);
 		if (wd < 0)
 		{
-			EHS_LOG_INT("Error", 3, "Failed to add watch.");
+			EHS_LOG_INT(LogType::ERR, 3, "Failed to add watch.");
 			close(hdl);
 			hdl = -1;
 			return;
@@ -137,7 +137,7 @@ namespace ehs
 		{
 			UInt_8 code = errno;
 			if (code != EWOULDBLOCK)
-				EHS_LOG_INT("Error", 0, "Failed to read with error #" + Str_8::FromNum(code) + ".");
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to read with error #" + Str_8::FromNum(code) + ".");
 
 			return mask;
 		}

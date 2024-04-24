@@ -12,7 +12,7 @@ namespace ehs
 		Str_8 riffId = data.ReadStr<Char_8, UInt_64>(4);
 		if (riffId != "RIFF")
 		{
-			EHS_LOG_INT("Error", 0, "File at file path, \"" + filePath + "\", is not a valid RIFF file.");
+			EHS_LOG_INT(LogType::ERR, 0, "File at file path, \"" + filePath + "\", is not a valid RIFF file.");
 			return;
 		}
 
@@ -36,7 +36,7 @@ namespace ehs
 		Str_8 riffId = data.ReadStr<Char_8, UInt_64>(4);
 		if (riffId != "RIFF")
 		{
-			EHS_LOG_INT("Error", 0, "Data is not in RIFF format.");
+			EHS_LOG_INT(LogType::ERR, 0, "Data is not in RIFF format.");
 			return;
 		}
 

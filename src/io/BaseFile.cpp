@@ -52,7 +52,7 @@ namespace ehs
 			UInt_64 written = Write(&((Byte*)str)[total], size - total);
 			if (!written)
 			{
-				EHS_LOG_INT("Error", 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
 							Str_8::FromNum(size) + ").");
 				break;
 			}
@@ -74,7 +74,7 @@ namespace ehs
 			UInt_64 written = Write(&str.ToBytes()[total], str.Size(true) - total);
 			if (!written)
 			{
-				EHS_LOG_INT("Error", 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
 							Str_8::FromNum(str.Size()) + ").");
 				break;
 			}
@@ -96,7 +96,7 @@ namespace ehs
 			UInt_64 written = Write(&((Byte*)str)[total], size - total);
 			if (!written)
 			{
-				EHS_LOG_INT("Error", 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
 							Str_8::FromNum(size) + ").");
 				break;
 			}
@@ -118,7 +118,7 @@ namespace ehs
 			UInt_64 written = Write(&str.ToBytes()[total], str.Size(true) - total);
 			if (!written)
 			{
-				EHS_LOG_INT("Error", 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
 							Str_8::FromNum(str.Size()) + ").");
 				break;
 			}
@@ -140,7 +140,7 @@ namespace ehs
 			UInt_64 written = Write(&((Byte*)str)[total], size - total);
 			if (!written)
 			{
-				EHS_LOG_INT("Error", 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
 							Str_8::FromNum(size) + ").");
 				break;
 			}
@@ -162,7 +162,7 @@ namespace ehs
 			UInt_64 written = Write(&str.ToBytes()[total], str.Size(true) - total);
 			if (!written)
 			{
-				EHS_LOG_INT("Error", 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
 							Str_8::FromNum(str.Size()) + ").");
 				break;
 			}
@@ -184,7 +184,7 @@ namespace ehs
 			UInt_64 written = Write(&vec[total], vec.Size() - total);
 			if (!written)
 			{
-				EHS_LOG_INT("Error", 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
 							Str_8::FromNum(vec.Size()) + ").");
 				break;
 			}
@@ -206,7 +206,7 @@ namespace ehs
 			UInt_64 written = Write(&arr[total], arr.Size() - total);
 			if (!written)
 			{
-				EHS_LOG_INT("Error", 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
 							Str_8::FromNum(arr.Size()) + ").");
 				break;
 			}
@@ -228,7 +228,7 @@ namespace ehs
 			UInt_64 written = Write(&ser[total], ser.Size() - total);
 			if (!written)
 			{
-				EHS_LOG_INT("Error", 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
 							Str_8::FromNum(ser.Size()) + ").");
 				break;
 			}
@@ -250,7 +250,7 @@ namespace ehs
 			UInt_64 written = Write(&ser[total], ser.Size() - total);
 			if (!written)
 			{
-				EHS_LOG_INT("Error", 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to write all data (" + Str_8::FromNum(total) + "/" +
 							Str_8::FromNum(ser.Size()) + ").");
 				break;
 			}

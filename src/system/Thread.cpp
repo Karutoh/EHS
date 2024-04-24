@@ -60,7 +60,7 @@ namespace ehs
 		#if defined(EHS_OS_WINDOWS)
 			hdl = CreateThread(nullptr, stackSize, (LPTHREAD_START_ROUTINE)cb, args, 0, (DWORD*)&id);
 			if (!hdl)
-				EHS_LOG_INT("Error", 0, "Failed to start thread with error #" + Str_8::FromNum(GetLastError()) + ".");
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to start thread with error #" + Str_8::FromNum(GetLastError()) + ".");
         #elif defined(EHS_OS_LINUX)
 			UInt_64* rArgs = new UInt_64[sizeof(UInt_64) * 2];
             rArgs[0] = (UInt_64)cb;
@@ -79,7 +79,7 @@ namespace ehs
 			unsigned int r = WaitForSingleObject(hdl, timeout);
 			if (r == WAIT_ABANDONED)
 			{
-				EHS_LOG_INT("Error", 0, "Abandoned wait because a mutex was not released.");
+				EHS_LOG_INT(LogType::ERR, 0, "Abandoned wait because a mutex was not released.");
 				return false;
 			}
 			else if (r == WAIT_TIMEOUT)
@@ -88,7 +88,7 @@ namespace ehs
 			}
 			else if (r == WAIT_FAILED)
 			{
-				EHS_LOG_INT("Error", 1, "Failed to wait for thread with error #" + Str_8::FromNum(GetLastError()) + ".");
+				EHS_LOG_INT(LogType::ERR, 1, "Failed to wait for thread with error #" + Str_8::FromNum(GetLastError()) + ".");
 				return false;
 			}
 
@@ -96,7 +96,7 @@ namespace ehs
         #elif defined(EHS_OS_LINUX)
 			int code = pthread_join((pthread_t)hdl, nullptr);
 			if (code != 0)
-				EHS_LOG_INT("Error", 1, "Failed to wait for thread with error #" + Str_8::FromNum(code) + ".");
+				EHS_LOG_INT(LogType::ERR, 1, "Failed to wait for thread with error #" + Str_8::FromNum(code) + ".");
 
             hdl = EHS_INVALID_THREAD;
 		#endif
@@ -112,7 +112,7 @@ namespace ehs
 		#if defined(EHS_OS_WINDOWS)
             if (!CloseHandle(hdl))
             {
-                EHS_LOG_INT("Error", 0, "Failed to detach thread with error #" + Str_8::FromNum(GetLastError()) + ".");
+                EHS_LOG_INT(LogType::ERR, 0, "Failed to detach thread with error #" + Str_8::FromNum(GetLastError()) + ".");
                 return;
             }
 		#elif defined(EHS_OS_LINUX)
@@ -155,7 +155,7 @@ namespace ehs
 
 		taskHdl = AvSetMmThreadCharacteristicsW(UTF::To_16(task), (LPDWORD)&taskIndex);
 		if (!taskHdl)
-			EHS_LOG_INT("Error", 0, "Failed to set the thread's characteristics with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to set the thread's characteristics with error #" + Str_8::FromNum(GetLastError()) + ".");
 	}
 
 	void Thread::SetTaskType_16(const Str_16& task)
@@ -165,7 +165,7 @@ namespace ehs
 
 		taskHdl = AvSetMmThreadCharacteristicsW(task, (LPDWORD)&taskIndex);
 		if (!taskHdl)
-			EHS_LOG_INT("Error", 0, "Failed to set the thread's characteristics with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to set the thread's characteristics with error #" + Str_8::FromNum(GetLastError()) + ".");
 	}
 
 	void Thread::SetTaskType_8(const Str_8& task)
@@ -175,7 +175,7 @@ namespace ehs
 
 		taskHdl = AvSetMmThreadCharacteristicsW(UTF::To_16(task), (LPDWORD)&taskIndex);
 		if (!taskHdl)
-			EHS_LOG_INT("Error", 0, "Failed to set the thread's characteristics with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to set the thread's characteristics with error #" + Str_8::FromNum(GetLastError()) + ".");
 	}
 
 	void Thread::RevertTaskType()
@@ -184,7 +184,7 @@ namespace ehs
 			return;
 
 		if (!AvRevertMmThreadCharacteristics(taskHdl))
-			EHS_LOG_INT("Error", 0, "Failed to revert the thread's characteristics with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to revert the thread's characteristics with error #" + Str_8::FromNum(GetLastError()) + ".");
 
 		taskIndex = 0;
 	}
@@ -212,7 +212,7 @@ namespace ehs
 
 		mainTaskHdl = AvSetMmThreadCharacteristicsW(UTF::To_16(task), (LPDWORD)&mainTaskIndex);
 		if (!mainTaskHdl)
-			EHS_LOG_INT("Error", 0, "Failed to set the main thread's characteristics with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to set the main thread's characteristics with error #" + Str_8::FromNum(GetLastError()) + ".");
 	}
 
 	void Thread::SetMainTaskType_16(const Str_16& task)
@@ -222,7 +222,7 @@ namespace ehs
 
 		mainTaskHdl = AvSetMmThreadCharacteristicsW(task, (LPDWORD)&mainTaskIndex);
 		if (!mainTaskHdl)
-			EHS_LOG_INT("Error", 0, "Failed to set the main thread's characteristics with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to set the main thread's characteristics with error #" + Str_8::FromNum(GetLastError()) + ".");
 	}
 
 	void Thread::SetMainTaskType_8(const Str_8& task)
@@ -232,7 +232,7 @@ namespace ehs
 
 		mainTaskHdl = AvSetMmThreadCharacteristicsW(UTF::To_16(task), (LPDWORD)&mainTaskIndex);
 		if (!mainTaskHdl)
-			EHS_LOG_INT("Error", 0, "Failed to set the main thread's characteristics with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to set the main thread's characteristics with error #" + Str_8::FromNum(GetLastError()) + ".");
 	}
 
 	void Thread::RevertMainTaskType()
@@ -241,7 +241,7 @@ namespace ehs
 			return;
 
 		if (!AvRevertMmThreadCharacteristics(mainTaskHdl))
-			EHS_LOG_INT("Error", 0, "Failed to revert the main thread's characteristics with error #" + Str_8::FromNum(GetLastError()) + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to revert the main thread's characteristics with error #" + Str_8::FromNum(GetLastError()) + ".");
 
 		mainTaskIndex = 0;
 	}

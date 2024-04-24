@@ -12,7 +12,7 @@ namespace ehs
 			return;
 
 		if (!CloseHandle(hdl))
-			EHS_LOG_INT("Error", 0, "Failed to close file at file path, \"" + filePath + "\", with error #" + GetLastError() + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to close file at file path, \"" + filePath + "\", with error #" + GetLastError() + ".");
 	}
 
 	FileMonitor::FileMonitor()
@@ -82,7 +82,7 @@ namespace ehs
 		hdl = CreateFileW(UTF::To_16(filePath), GENERIC_READ, FILE_SHARE_READ,
 			nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
 		if (hdl == INVALID_HANDLE_VALUE)
-			EHS_LOG_INT("Error", 0, "Failed to open file at file path, \"" + filePath + "\", with error #" + GetLastError() + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to open file at file path, \"" + filePath + "\", with error #" + GetLastError() + ".");
 	}
 
 	void FileMonitor::Release()
@@ -91,7 +91,7 @@ namespace ehs
 			return;
 
 		if (!CloseHandle(hdl))
-			EHS_LOG_INT("Error", 0, "Failed to close file at file path, \"" + filePath + "\", with error #" + GetLastError() + ".");
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to close file at file path, \"" + filePath + "\", with error #" + GetLastError() + ".");
 
 		hdl = nullptr;
 	}

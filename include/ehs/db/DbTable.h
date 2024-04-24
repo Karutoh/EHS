@@ -8,12 +8,16 @@
 
 namespace ehs
 {
+	class Database;
+
 	class DbTable
 	{
 	private:
 		friend class Database;
 		friend class DbVar;
+		friend class DbObject;
 
+		Database *parent;
 		UInt_64 hashId;
 		Str_8 id;
 		Array<DbVarTmpl> varTmpls;
@@ -55,8 +59,8 @@ namespace ehs
 	private:
 		DbVarTmpl *GetVariableTemplate(UInt_64 hashId) const;
 
-		void Serialize(Serializer<UInt_64>& data) const;
+		void Serialize(const Str_8 &dir, Serializer<UInt_64>& data) const;
 
-		void Deserialize(Serializer<UInt_64>& data);
+		void Deserialize(const Str_8 &dir, Serializer<UInt_64>& data);
 	};
 }

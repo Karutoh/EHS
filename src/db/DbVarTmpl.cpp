@@ -9,7 +9,7 @@ namespace ehs
 	}
 
 	DbVarTmpl::DbVarTmpl()
-		: hashId(0), size(0), def(nullptr)
+		: hashId(0), def(nullptr), size(0)
 	{
 	}
 
@@ -40,12 +40,12 @@ namespace ehs
 
 		hashId = varTmpl.hashId;
 		id = (Str_8&&)varTmpl.id;
-		size = varTmpl.size;
 		def = varTmpl.def;
+		size = varTmpl.size;
 
 		varTmpl.hashId = 0;
-		varTmpl.size = 0;
 		varTmpl.def = nullptr;
+		varTmpl.size = 0;
 
 		return *this;
 	}
@@ -59,8 +59,8 @@ namespace ehs
 
 		hashId = varTmpl.hashId;
 		id = varTmpl.id;
-		size = varTmpl.size;
 		def = new Byte[varTmpl.size];
+		size = varTmpl.size;
 
 		Util::Copy(def, varTmpl.def, varTmpl.size);
 
@@ -106,6 +106,14 @@ namespace ehs
 
 		size = 0;
 		data.ReadArray(def, &size);
+		delete[] def;
+
+		if (!size)
+		{
+			def = nullptr;
+			return;
+		}
+
 		def = new Byte[size];
 		data.ReadArray(def, &size);
 	}
