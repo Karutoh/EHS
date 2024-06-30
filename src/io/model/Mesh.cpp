@@ -29,7 +29,7 @@ namespace ehs
 	}
 
 	Mesh::Mesh(const Mesh& mesh)
-		: BaseObj((BaseObj&&)mesh), hashId(mesh.hashId), id(mesh.id), vertices(mesh.vertices), indices(mesh.indices)
+		: BaseObj(mesh), hashId(mesh.hashId), id(mesh.id), vertices(mesh.vertices), indices(mesh.indices)
 	{
 	}
 

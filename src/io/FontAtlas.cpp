@@ -43,6 +43,7 @@ namespace ehs
 		atlas = new Byte[resolution.x * resolution.y];
 		size = 0;
 		fData.ReadArray(atlas, &size);
+		fData.ReadArray(atlas, &size);
 	}
 
 	FontAtlas::FontAtlas(FontAtlas&& fa) noexcept

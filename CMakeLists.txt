@@ -42,7 +42,7 @@ set(EHS_SOURCES
         src/EHS.cpp include/ehs/EHS.h
         src/Type.cpp include/ehs/Type.h
         src/BaseObj.cpp include/ehs/BaseObj.h
-        src/GarbageCollector.cpp include/ehs/GarbageCollector.h
+        src/GC.cpp include/ehs/GC.h
         src/Log.cpp include/ehs/Log.h
         src/URI.cpp include/ehs/URI.h
         src/Math.cpp include/ehs/Math.h

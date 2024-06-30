@@ -1,6 +1,7 @@
 #include "ehs/io/audio/AudioDevice_ALSA.h"
 #include "ehs/EHS.h"
 #include "ehs/Log.h"
+#include "ehs/io/Console.h"
 
 namespace ehs
 {
@@ -366,12 +367,20 @@ namespace ehs
 		}
 		else
 		{
-			EHS_LOG_INT(LogType::ERR, 0, "Wrong value for the audio device type.");
+			EHS_LOG_INT(LogType::ERR, 1, "Wrong value for the audio device type.");
 			return {};
 		}
 
-		snd_pcm_open(&result.hdl, "default", rType, SND_PCM_NONBLOCK);
+		int err = snd_pcm_open(&result.hdl, "default", rType, SND_PCM_NONBLOCK);
+		if (err < 0)
+		{
+			EHS_LOG_INT(LogType::ERR, 2, "Failed to retrieve default audio device with error #" + Str_8::FromNum(err) + ".");
+			return {};
+		}
+
 		result.type = AudioDeviceType::OUTPUT;
+
+		EHS_LOG_SUCCESS();
 
 		return result;
 	}

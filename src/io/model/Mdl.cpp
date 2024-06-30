@@ -275,7 +275,6 @@ namespace ehs
 
 			meshes[i].SetIndices(data.ReadArray<UInt_32, UInt_64>());
 
-			/*
 			Bone& skeleton = mdl->GetSkeleton();
 			UInt_8 boneCount = data.Read<UInt_8>();
 			for (UInt_8 b = 0; b < boneCount; ++b)
@@ -329,7 +328,6 @@ namespace ehs
 					}
 				}
 			}
-			*/
 		}
 
 		return true;
