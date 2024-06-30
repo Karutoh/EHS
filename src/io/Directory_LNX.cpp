@@ -13,14 +13,14 @@ namespace ehs
 
 		if (!dir.Size())
 		{
-			EHS_LOG_INT(LogType::WARN, 2, "The given directory was empty.");
+			EHS_LOG_INT(LogType::WARN, 1, "The given directory was empty.");
 			return result;
 		}
 
 		DIR* hdl = opendir(dir);
 		if (!hdl)
 		{
-			EHS_LOG_INT(LogType::ERR, 3, "Failed to open directory, \"" + dir + "\".");
+			EHS_LOG_INT(LogType::ERR, 2, "Failed to open directory, \"" + dir + "\".");
 			return result;
 		}
 
@@ -31,7 +31,7 @@ namespace ehs
 
 		if (closedir(hdl) == -1)
 		{
-			EHS_LOG_INT(LogType::ERR, 4, "Failed to close directory, \"" + dir + "\".");
+			EHS_LOG_INT(LogType::ERR, 3, "Failed to close directory, \"" + dir + "\".");
 			return result;
 		}
 

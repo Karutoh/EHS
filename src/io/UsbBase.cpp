@@ -1,8 +1,6 @@
 #include "ehs/io/UsbBase.h"
 #include "ehs/Util.h"
 
-#include <unistd.h>
-
 namespace ehs
 {
     UsbBase::UsbBase()

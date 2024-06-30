@@ -164,8 +164,6 @@ set(EHS_SOURCES
         include/ehs/io/mdl/MdlCodec.h
         include/ehs/io/UsbBase.h
         src/io/UsbBase.cpp
-        include/ehs/io/Usb_LNX.h
-        src/io/Usb_LNX.cpp
         include/ehs/db/DbTable.h
         include/ehs/db/DbObject.h
         include/ehs/db/DbVar.h
@@ -177,8 +175,6 @@ set(EHS_SOURCES
         src/db/DbTable.cpp
         include/ehs/io/BaseDirectory.h
         src/io/BaseDirectory.cpp
-        include/ehs/io/Directory_LNX.h
-        src/io/Directory_LNX.cpp
         include/ehs/io/Directory.h
 )
 
@@ -196,6 +192,7 @@ if (IS_OS_WINDOWS)
             src/io/Window_W32.cpp include/ehs/io/Window_W32.h
             src/io/COM.cpp include/ehs/io/COM.h
             src/system/CPU_MSVC_AMD64.asm src/HRNG_MSVC.asm src/Math_MSVC_AMD64.asm
+            src/io/Directory_W32.cpp include/ehs/io/Directory_W32.h
     )
 elseif (IS_OS_LINUX)
     list(APPEND EHS_SOURCES
@@ -210,6 +207,8 @@ elseif (IS_OS_LINUX)
             src/io/audio/AudioDevice_ALSA.cpp include/ehs/io/audio/AudioDevice_ALSA.h
             src/system/FileSystem.cpp include/ehs/system/FileSystem.h
             src/system/User.cpp include/ehs/system/User.h
+            src/io/Directory_LNX.cpp include/ehs/io/Directory_LNX.h
+            src/io/Usb_LNX.cpp include/ehs/io/Usb_LNX.h
     )
 
     set(LINUX_WINDOW_SYSTEM "Wayland" CACHE STRING "Linux Window System")
