@@ -1888,11 +1888,7 @@ namespace ehs
             if (aSize != bSize)
                 return false;
 
-            for (UInt_64 i = 0; i < aSize; ++i)
-                if (a[i] != b[i])
-                    return false;
-
-            return true;
+        	return Util::Compare(a, b, aSize);
         }
 	};
 

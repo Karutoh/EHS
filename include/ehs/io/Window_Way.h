@@ -4,19 +4,28 @@
 
 #include <wayland-client.h>
 #include "xdg-shell-client-protocol.h"
+#include "xdg-decoration.h"
 
 namespace ehs
 {
 	class Window : public BaseWindow
 	{
-	private:
-		wl_display* display;
+	protected:
+		wl_display *display;
 		wl_registry *registry;
-		wl_compositor* compositor;
-		wl_surface* surface;
+		wl_compositor *compositor;
+		wl_surface *wlSurface;
 		xdg_wm_base *xdgShell;
 		xdg_surface *xdgSurface;
 		xdg_toplevel *xdgToplevel;
+		wl_shm *shm;
+		wl_buffer *buffer;
+		zxdg_decoration_manager_v1 *decManager;
+		zxdg_toplevel_decoration_v1 *dec;
+
+		static Int_32 CreateShmFile(Size size);
+
+		void CreateBuffer(Vec2_u32 scale);
 
 		static void SurfaceConfigure(void *data, xdg_surface *xdg_surface, UInt_32 serial);
 
@@ -26,10 +35,20 @@ namespace ehs
 
 		static void RegistryRemoved(void *data, wl_registry *registry, UInt_32 id);
 
+		static void Resolution(void *data, struct xdg_toplevel *xdg_toplevel, Int_32 width, Int_32 height, wl_array *states);
+
 	public:
 		~Window() override;
 
 		Window();
+
+		Window(Window &&win) noexcept;
+
+		Window(const Window &win);
+
+		Window &operator=(Window &&win) noexcept;
+
+		Window &operator=(const Window &win);
 
 		void Create_32(const Str_32& title, const Vec2_s32& pos, const Vec2_u32 scale) override;
 
