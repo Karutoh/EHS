@@ -120,6 +120,10 @@ namespace ehs
 
 	Window::~Window()
 	{
+		zxdg_toplevel_decoration_v1_destroy(dec);
+		zxdg_decoration_manager_v1_destroy(decManager);
+		wl_buffer_destroy(buffer);
+		wl_shm_destroy(shm);
 		xdg_toplevel_destroy(xdgToplevel);
 		xdg_surface_destroy(xdgSurface);
 		xdg_wm_base_destroy(xdgShell);
@@ -292,6 +296,9 @@ namespace ehs
 		zxdg_toplevel_decoration_v1_set_mode(dec, ZXDG_TOPLEVEL_DECORATION_V1_MODE_SERVER_SIDE);
 
 		wl_surface_attach(wlSurface, buffer, 0, 0);
+
+		wl_display_roundtrip(display);
+
 		wl_surface_commit(wlSurface);
 
 		wl_display_roundtrip(display);
