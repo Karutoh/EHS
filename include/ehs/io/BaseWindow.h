@@ -1,9 +1,7 @@
 #pragma once
 
-#include "ehs/EHS.h"
 #include "ehs/Str.h"
 #include "ehs/Vec2.h"
-#include "ehs/Rect.h"
 #include "ehs/io/hid/Input.h"
 
 namespace ehs
@@ -59,10 +57,6 @@ namespace ehs
 		virtual bool Poll();
 
 		bool HasFocus() const;
-
-    	void EnableResizing(bool enable);
-
-    	bool IsResizable() const;
 
 		/// Gets the cursors position on the desktop in pixels.
 		/// @param [in] relative Whether the position should be relative to the windows client.
