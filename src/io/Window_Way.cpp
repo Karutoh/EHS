@@ -12,9 +12,9 @@ namespace ehs
 	{
 		xdg_surface_ack_configure(xdg_surface, serial);
 
-		Window* win = (Window *)data;
+		//Window* win = (Window *)data;
 
-		wl_surface_commit(win->wlSurface);
+		//wl_surface_commit(win->wlSurface);
 	}
 
 	void Window::ShellPing(void* data, xdg_wm_base* shell, UInt_32 serial)
@@ -225,6 +225,8 @@ namespace ehs
 
 		xdg_wm_base_add_listener(xdgShell, &xdg_shell_listener, nullptr);
 
+		wl_display_roundtrip(display);
+
 		wlSurface = wl_compositor_create_surface(compositor);
 		if (!wlSurface)
 		{
@@ -240,6 +242,8 @@ namespace ehs
 
 		xdg_surface_add_listener(xdgSurface, &surfaceListener, this);
 
+		wl_display_roundtrip(display);
+
 		xdgToplevel = xdg_surface_get_toplevel(xdgSurface);
 
 		static constexpr xdg_toplevel_listener topLevelListener = {
@@ -249,11 +253,17 @@ namespace ehs
 
 		xdg_toplevel_add_listener(xdgToplevel, &topLevelListener, this);
 
+		wl_display_roundtrip(display);
+
 		xdg_toplevel_set_title(xdgToplevel, title);
 		xdg_toplevel_set_app_id(xdgToplevel, title);
 
+		wl_display_roundtrip(display);
+
 		dec = zxdg_decoration_manager_v1_get_toplevel_decoration(decManager, xdgToplevel);
 		zxdg_toplevel_decoration_v1_set_mode(dec, ZXDG_TOPLEVEL_DECORATION_V1_MODE_SERVER_SIDE);
+
+		wl_display_roundtrip(display);
 
 		static constexpr wl_seat_listener seat_listener = {
 			.capabilities = SeatCapabilitiesEvent

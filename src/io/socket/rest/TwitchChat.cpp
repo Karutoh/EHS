@@ -1,5 +1,5 @@
 #include "ehs/io/socket/rest/TwitchChat.h"
-#include "ehs/io/socket/DNS.h"
+#include "ehs/io/socket/DNS_LNX.h"
 #include "ehs/io/Console.h"
 
 namespace ehs

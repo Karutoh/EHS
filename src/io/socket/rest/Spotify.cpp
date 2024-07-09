@@ -1,5 +1,5 @@
 #include "ehs/io/socket/rest/Spotify.h"
-#include "ehs/io/socket/DNS.h"
+#include "ehs/io/socket/DNS_LNX.h"
 #include "ehs/system/System.h"
 #include "ehs/URI.h"
 
@@ -42,7 +42,7 @@ namespace ehs
 
 		TCP server(AddrType::IPV4);
 		server.Initialize();
-		server.Bind(DNS::Resolve("localhost"), 65534);
+		server.Bind("", 65534);
 		server.Listen();
 
 		System::OpenURI(uri);

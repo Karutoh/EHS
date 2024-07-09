@@ -122,7 +122,7 @@ set(EHS_SOURCES
 
         src/io/socket/Request.cpp include/ehs/io/socket/Request.h
         src/io/socket/Response.cpp include/ehs/io/socket/Response.h
-        src/io/socket/DNS.cpp include/ehs/io/socket/DNS.h
+        src/io/socket/DNS_LNX.cpp include/ehs/io/socket/DNS_LNX.h
         src/io/socket/BaseUDP.cpp include/ehs/io/socket/BaseUDP.h
         src/io/socket/BaseTCP.cpp include/ehs/io/socket/BaseTCP.h
         src/io/socket/SSL.cpp include/ehs/io/socket/SSL.h
@@ -176,12 +176,16 @@ set(EHS_SOURCES
         include/ehs/io/BaseDirectory.h
         src/io/BaseDirectory.cpp
         include/ehs/io/Directory.h
+        include/ehs/io/socket/BaseDNS.h
+        src/io/socket/BaseDNS.cpp
+        include/ehs/io/socket/DNS.h
 )
 
 if (IS_OS_WINDOWS)
     list(APPEND EHS_SOURCES
             src/io/socket/UDP_W32.cpp include/ehs/io/socket/UDP_W32.h
             src/io/socket/TCP_W32.cpp include/ehs/io/socket/TCP_W32.h
+            src/io/socket/DNS_W32.cpp include/ehs/io/socket/DNS_W32.h
             src/system/Semaphore_W32.cpp include/ehs/system/Semaphore_W32.h
             src/system/System_W32.cpp include/ehs/system/System_W32.h
             src/system/Mutex_W32.cpp include/ehs/system/Mutex_W32.h
@@ -198,6 +202,7 @@ elseif (IS_OS_LINUX)
     list(APPEND EHS_SOURCES
             src/io/socket/UDP_BSD.cpp include/ehs/io/socket/UDP_BSD.h
             src/io/socket/TCP_BSD.cpp include/ehs/io/socket/TCP_BSD.h
+            src/io/socket/DNS_LNX.cpp include/ehs/io/socket/DNS_LNX.h
             src/system/Semaphore_P.cpp include/ehs/system/Semaphore_P.h
             src/system/System_LNX.cpp include/ehs/system/System_LNX.h
             src/system/Open_UNX.cpp include/ehs/system/Open_UNX.h

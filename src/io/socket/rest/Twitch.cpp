@@ -1,5 +1,5 @@
 #include "ehs/io/socket/rest/Twitch.h"
-#include "ehs/io/socket/DNS.h"
+#include "ehs/io/socket/DNS_LNX.h"
 #include "ehs/system/System.h"
 #include "ehs/URI.h"
 
@@ -39,7 +39,7 @@ namespace ehs
 						 scopesFinal;
 
 		TCP server(AddrType::IPV4);
-		server.Bind(DNS::Resolve("localhost"), 65535);
+		server.Bind("", 65535);
 		server.Listen();
 
 		System::OpenURI(uri);
