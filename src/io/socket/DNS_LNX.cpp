@@ -1,14 +1,9 @@
 #include "ehs/io/socket/DNS_LNX.h"
 #include "ehs/Log.h"
 
-#if defined(EHS_OS_WINDOWS)
-    #include <WinSock2.h>
-    #include <WS2tcpip.h>
-#elif defined(EHS_OS_LINUX)
-    #include <netinet/in.h>
-    #include <arpa/inet.h>
-    #include <netdb.h>
-#endif
+#include <netinet/in.h>
+#include <arpa/inet.h>
+#include <netdb.h>
 
 namespace ehs
 {

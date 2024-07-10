@@ -122,7 +122,7 @@ set(EHS_SOURCES
 
         src/io/socket/Request.cpp include/ehs/io/socket/Request.h
         src/io/socket/Response.cpp include/ehs/io/socket/Response.h
-        src/io/socket/DNS_LNX.cpp include/ehs/io/socket/DNS_LNX.h
+        src/io/socket/BaseDNS.cpp include/ehs/io/socket/BaseDNS.h
         src/io/socket/BaseUDP.cpp include/ehs/io/socket/BaseUDP.h
         src/io/socket/BaseTCP.cpp include/ehs/io/socket/BaseTCP.h
         src/io/socket/SSL.cpp include/ehs/io/socket/SSL.h
@@ -133,6 +133,7 @@ set(EHS_SOURCES
         include/ehs/io/socket/Socket.h
         include/ehs/io/socket/TCP.h
         include/ehs/io/socket/UDP.h
+        include/ehs/io/socket/DNS.h
 
         src/io/audio/Audio.cpp include/ehs/io/audio/Audio.h
         src/io/audio/BaseAudioDevice.cpp include/ehs/io/audio/BaseAudioDevice.h
@@ -176,9 +177,6 @@ set(EHS_SOURCES
         include/ehs/io/BaseDirectory.h
         src/io/BaseDirectory.cpp
         include/ehs/io/Directory.h
-        include/ehs/io/socket/BaseDNS.h
-        src/io/socket/BaseDNS.cpp
-        include/ehs/io/socket/DNS.h
 )
 
 if (IS_OS_WINDOWS)
