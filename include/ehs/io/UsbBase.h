@@ -4,7 +4,7 @@
 
 namespace ehs
 {
-    class UsbBase
+    class EHS_LIB_IO UsbBase
     {
     private:
         UInt_32 bus;

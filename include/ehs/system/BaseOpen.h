@@ -4,7 +4,7 @@
 
 namespace ehs
 {
-	class BaseOpen
+	class EHS_LIB_IO BaseOpen
 	{
 	protected:
 		Str_8 filePath;

@@ -11,7 +11,7 @@ namespace ehs
 	class JsonNum;
 	class JsonStr;
 
-	class JsonArray : public JsonBase
+	class EHS_LIB_IO JsonArray : public JsonBase
 	{
 	private:
 		UInt_64 size;

@@ -12,7 +12,7 @@
 
 namespace ehs
 {
-	class Json
+	class EHS_LIB_IO Json
 	{
     private:
         JsonBase* value;

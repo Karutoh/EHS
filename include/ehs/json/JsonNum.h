@@ -7,7 +7,7 @@
 
 namespace ehs
 {
-	class JsonNum : public JsonBase
+	class EHS_LIB_IO JsonNum : public JsonBase
 	{
 	public:
 		float value;

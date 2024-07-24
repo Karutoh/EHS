@@ -25,7 +25,7 @@ namespace ehs
 	/// A helper class for holding error information and handling them.
 	/// @tparam T The character data type to use.
 	/// @tparam N The number data type to use.
-	class Log
+	class EHS_LIB_IO Log
 	{
 	private:
 		static void DefaultRaisedCb(const Log &log);

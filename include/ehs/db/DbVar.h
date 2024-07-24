@@ -8,7 +8,7 @@ namespace ehs
 	class DbVarTmpl;
 	class DbObject;
 
-	class DbVar
+	class EHS_LIB_IO DbVar
 	{
 	private:
 		friend class DbObject;

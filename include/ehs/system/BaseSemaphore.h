@@ -5,7 +5,7 @@
 
 namespace ehs
 {
-	class BaseSemaphore
+	class EHS_LIB_IO BaseSemaphore
 	{
 	private:
 		Str_8 name;

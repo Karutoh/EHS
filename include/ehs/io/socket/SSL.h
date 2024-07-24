@@ -12,7 +12,7 @@ typedef struct ssl_st SSL;
 namespace ehs
 {
     /// A class for handling the HTTP(S) TCP socket layer.
-	class SSL : public TCP
+	class EHS_LIB_IO SSL : public TCP
     {
     private:
         SSL_CTX* ctx;

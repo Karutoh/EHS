@@ -5,7 +5,7 @@
 
 namespace ehs
 {
-    class FileSystem
+    class EHS_LIB_IO FileSystem
     {
     public:
         static void SetWorkingDir(const Str_8& dir);

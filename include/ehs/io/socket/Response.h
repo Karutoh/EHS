@@ -8,7 +8,7 @@
 
 namespace ehs
 {
-	class Response
+	class EHS_LIB_IO Response
 	{
 	private:
 		UInt_32 code;

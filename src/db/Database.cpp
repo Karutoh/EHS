@@ -1,6 +1,6 @@
 #include "ehs/db/Database.h"
 
-#include "ehs/io/Directory_LNX.h"
+#include "ehs/io/Directory.h"
 #include "ehs/io/File.h"
 
 namespace ehs

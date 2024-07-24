@@ -5,7 +5,7 @@
 
 namespace ehs
 {
-	class BaseSystem
+	class EHS_LIB_IO BaseSystem
 	{
 	public:
 		static void OpenURI(const Str_8& uri);

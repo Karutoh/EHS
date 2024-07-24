@@ -6,7 +6,7 @@
 
 namespace ehs
 {
-	class TwitchChat
+	class EHS_LIB_IO TwitchChat
 	{
 	private:
 		TCP client;

@@ -9,7 +9,7 @@ namespace ehs
 {
 	class JsonVar;
 
-	class JsonObj : public JsonBase
+	class EHS_LIB_IO JsonObj : public JsonBase
 	{
 	protected:
 		UInt_64 size;

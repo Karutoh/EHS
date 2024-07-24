@@ -12,7 +12,7 @@ namespace ehs
 	typedef bool (*EncodeImgCb)(const ImgCodec* const, Serializer<UInt_64>&, const Img*);
 	typedef bool (*DecodeImgCb)(const ImgCodec* const, Serializer<UInt_64>&, Img*);
 
-	class ImgCodec
+	class EHS_LIB_IO ImgCodec
 	{
 	private:
 		Str_8 id;

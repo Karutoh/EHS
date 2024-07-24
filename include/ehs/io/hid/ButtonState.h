@@ -13,7 +13,7 @@ namespace ehs
 		TOUCHED
 	};
 
-	class ButtonState
+	class EHS_LIB_IO ButtonState
 	{
 	private:
 		Button button;

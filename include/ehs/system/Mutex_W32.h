@@ -5,7 +5,7 @@
 
 namespace ehs
 {
-	class Mutex : public BaseMutex
+	class EHS_LIB_IO Mutex : public BaseMutex
 	{
 	private:
 		HANDLE hdl;

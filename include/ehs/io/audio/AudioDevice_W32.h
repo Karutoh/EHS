@@ -12,7 +12,7 @@ struct IMMDevice;
 
 namespace ehs
 {
-	class AudioDevice : public BaseAudioDevice
+	class EHS_LIB_IO AudioDevice : public BaseAudioDevice
 	{
 	private:
 		IMMDevice* hdl;

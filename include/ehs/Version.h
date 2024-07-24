@@ -5,7 +5,7 @@
 namespace ehs
 {
     /// A helper class for storing version major, minor and patch.
-	class Version
+	class EHS_LIB_IO Version
 	{
 	public:
 		UInt_32 major;

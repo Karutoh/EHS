@@ -11,7 +11,7 @@
 
 namespace ehs
 {
-    class Audio : public Resource
+    class EHS_LIB_IO Audio : public Resource
     {
 	private:
 		static Array<AudioCodec> codecs;

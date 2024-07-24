@@ -4,7 +4,7 @@
 
 namespace ehs
 {
-	class Open : public BaseOpen
+	class EHS_LIB_IO Open : public BaseOpen
 	{
 	private:
 		void* hdl;

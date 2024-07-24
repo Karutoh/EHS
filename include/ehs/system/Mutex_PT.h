@@ -7,7 +7,7 @@
 
 namespace ehs
 {
-    class Mutex : public BaseMutex
+    class EHS_LIB_IO Mutex : public BaseMutex
     {
     private:
         pthread_mutex_t hdl;

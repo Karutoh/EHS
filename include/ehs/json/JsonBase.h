@@ -15,7 +15,7 @@ namespace ehs
 		STR
 	};
 
-	class JsonBase
+	class EHS_LIB_IO JsonBase
 	{
 	private:
 		JsonType type;

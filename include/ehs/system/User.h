@@ -5,7 +5,7 @@
 
 namespace ehs
 {
-    class User
+    class EHS_LIB_IO User
     {
     public:
         static void GetId(UInt_32* const real, UInt_32* const effective, UInt_32* const saved);

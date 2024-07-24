@@ -10,7 +10,7 @@ namespace ehs
 {
 	class Database;
 
-	class DbTable
+	class EHS_LIB_IO DbTable
 	{
 	private:
 		friend class Database;

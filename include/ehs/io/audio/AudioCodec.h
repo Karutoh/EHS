@@ -8,7 +8,7 @@ namespace ehs
 {
 	class Audio;
 
-	class AudioCodec
+	class EHS_LIB_IO AudioCodec
 	{
 	private:
 		Str_8 id;

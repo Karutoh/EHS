@@ -5,7 +5,7 @@
 
 namespace ehs
 {
-    class Data
+    class EHS_LIB_IO Data
     {
     public:
         template<typename T>

@@ -5,7 +5,7 @@
 
 namespace ehs
 {
-    class Type
+    class EHS_LIB_IO Type
     {
     private:
 		friend class BaseObj;

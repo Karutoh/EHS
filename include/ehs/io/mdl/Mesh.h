@@ -7,7 +7,7 @@
 
 namespace ehs
 {
-    class Mesh final : public BaseObj
+    class EHS_LIB_IO Mesh final : public BaseObj
     {
     protected:
 		UInt_64 hashId;

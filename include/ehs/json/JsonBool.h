@@ -7,7 +7,7 @@
 
 namespace ehs
 {
-	class JsonBool : public JsonBase
+	class EHS_LIB_IO JsonBool : public JsonBase
 	{
 	public:
 		bool value;

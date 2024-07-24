@@ -25,7 +25,7 @@ namespace ehs
 	};
 
 	/// A cross-platform wrapper class that handles native file input/output.
-	class BaseFile
+	class EHS_LIB_IO BaseFile
 	{
 	protected:
 		Str_8 path;

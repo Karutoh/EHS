@@ -21,7 +21,7 @@ namespace ehs
 		Str_8 id;
 	};
 
-	class Spotify final
+	class EHS_LIB_IO Spotify final
 	{
 	private:
 		SSL client;

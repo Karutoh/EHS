@@ -31,6 +31,64 @@ namespace ehs
 	Str_8 appVerId;
 	Version appVer;
 
+	void Initialize(Str_8 appName, Str_8 appVerId, const Version &appVer)
+	{
+		ehs::appName = (Str_8 &&)appName;
+		ehs::appVerId = (Str_8 &&)appVerId;
+		ehs::appVer = appVer;
+
+		ehs::Console::Attach();
+
+		ehs::Audio::AddCodec({
+			"Waveform Audio",
+			"wav",
+			ehs::Endianness::LE,
+			nullptr,
+			ehs::DecodeWAV
+		});
+
+		ehs::Audio::AddCodec({
+			"Event Horizon Audio",
+			"eha",
+			ehs::Endianness::LE,
+			ehs::EncodeEHA,
+			ehs::DecodeEHA
+		});
+
+		ehs::Img::AddCodec({
+			"Portable Network Graphic",
+			"png",
+			ehs::Endianness::BE,
+			nullptr,
+			ehs::DecodePNG
+		});
+
+		ehs::Img::AddCodec({
+			"Quite OK Image",
+			"qoi",
+			ehs::Endianness::BE,
+			ehs::EncodeQOI,
+			ehs::DecodeQOI
+		});
+
+		ehs::Mdl::AddCodec({
+		   "Event Horizon Model",
+		   "ehm",
+		   ehs::Endianness::LE,
+		   ehs::EncodeEHM,
+		   ehs::DecodeEHM
+		});
+
+		ehs::GC::Start();
+	}
+
+	void Uninitialize()
+	{
+		ehs::GC::Stop();
+
+		ehs::Log::OnExit();
+	}
+
     const Char_32* GetName_32()
     {
         return name_32;
@@ -95,61 +153,4 @@ namespace ehs
 	{
 		return appVer;
 	}
-}
-
-int main()
-{
-	ehs::Console::Attach();
-
-	ehs::Audio::AddCodec({
-		"Waveform Audio",
-		"wav",
-		ehs::Endianness::LE,
-		nullptr,
-		ehs::DecodeWAV
-	});
-
-	ehs::Audio::AddCodec({
-		"Event Horizon Audio",
-		"eha",
-		ehs::Endianness::LE,
-		ehs::EncodeEHA,
-		ehs::DecodeEHA
-	});
-
-	ehs::Img::AddCodec({
-		"Portable Network Graphic",
-		"png",
-		ehs::Endianness::BE,
-		nullptr,
-		ehs::DecodePNG
-	});
-
-	ehs::Img::AddCodec({
-		"Quite OK Image",
-		"qoi",
-		ehs::Endianness::BE,
-		ehs::EncodeQOI,
-		ehs::DecodeQOI
-	});
-
-	ehs::Mdl::AddCodec({
-		"Event Horizon Model",
-		"ehm",
-		ehs::Endianness::LE,
-		ehs::EncodeEHM,
-		ehs::DecodeEHM
-	});
-
-	ehs::GC::Start();
-
-	const ehs::SInt_32 code = Main(&ehs::appName, &ehs::appVerId, &ehs::appVer);
-	if (code)
-		EHS_LOG_INT(ehs::LogType::WARN, 0, "Executable exited with code #" + ehs::Str_8::FromNum(code) + ".");
-
-	ehs::GC::Stop();
-
-	ehs::Log::OnExit();
-
-	return code;
 }

@@ -12,7 +12,7 @@ namespace ehs
         typedef int ConsoleHdl;
     #endif
 
-	class Console
+	class EHS_LIB_IO Console
 	{
 	private:
 		static ConsoleHdl hdlOut;

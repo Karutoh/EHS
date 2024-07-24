@@ -18,7 +18,7 @@ namespace ehs
 		I_BEAM
 	};
 
-    class BaseWindow
+    class EHS_LIB_IO BaseWindow
     {
 	protected:
 		bool created;
