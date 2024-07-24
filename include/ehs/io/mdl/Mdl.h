@@ -15,7 +15,7 @@ namespace ehs
 		EHM
 	};
 
-	class Mdl : public BaseObj
+	class EHS_LIB_IO Mdl : public BaseObj
 	{
 	private:
 		static Array<MdlCodec> codecs;

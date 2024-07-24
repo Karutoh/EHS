@@ -5,7 +5,7 @@
 
 namespace ehs
 {
-	class Button
+	class EHS_LIB_IO Button
 	{
 	private:
 		Str_8 name;

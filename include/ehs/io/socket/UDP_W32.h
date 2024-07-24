@@ -7,7 +7,7 @@
 namespace ehs
 {
 	/// A wrapper class for the user datagram protocol socket.
-	class UDP : public BaseUDP
+	class EHS_LIB_IO UDP : public BaseUDP
 	{
 	private:
 		Socket hdl;

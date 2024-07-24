@@ -5,7 +5,7 @@
 
 namespace ehs
 {
-    class BaseObj
+    class EHS_LIB_IO BaseObj
     {
     private:
 		Type* hierarchy;

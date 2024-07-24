@@ -9,7 +9,7 @@ namespace ehs
 {
 	typedef bool (*GcLogic)(BaseObj*);
 
-	class GC
+	class EHS_LIB_IO GC
 	{
 	private:
 		static Array<GcLogic> logic;

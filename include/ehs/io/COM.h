@@ -20,7 +20,7 @@ namespace ehs
         TWO
     };
 
-    class COM
+    class EHS_LIB_IO COM
     {
     private:
         UInt_8 port;

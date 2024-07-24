@@ -8,7 +8,7 @@
 
 namespace ehs
 {
-	class Window : public BaseWindow
+	class EHS_LIB_IO Window : public BaseWindow
 	{
 	protected:
 		wl_display *display;

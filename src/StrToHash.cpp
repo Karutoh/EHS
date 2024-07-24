@@ -2,11 +2,9 @@
 #include <ehs/Str.h>
 #include <ehs/io/Console.h>
 
-ehs::Int_32 Main(ehs::Str_8* appName, ehs::Str_8* appVerId, ehs::Version* appVer)
+int main()
 {
-	*appName = "StrToHash";
-	*appVerId = "Release";
-	*appVer = {1, 0, 0};
+	ehs::Initialize("StrToHash", "Release", {1, 0, 0});
 
     ehs::Vector<ehs::Str_8> args = ehs::Console::GetArgs_8();
 
@@ -25,6 +23,8 @@ ehs::Int_32 Main(ehs::Str_8* appName, ehs::Str_8* appVerId, ehs::Version* appVer
     }
 
     ehs::Console::Free();
+
+	ehs::Uninitialize();
 
     return 0;
 }

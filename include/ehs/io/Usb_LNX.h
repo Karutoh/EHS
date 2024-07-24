@@ -5,7 +5,7 @@
 
 namespace ehs
 {
-    class Usb final : public UsbBase
+    class EHS_LIB_IO Usb final : public UsbBase
     {
     private:
         int hdl;

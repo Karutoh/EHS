@@ -4,7 +4,7 @@
 
 namespace ehs
 {
-    Array<Str_8> GetAllFiles(const Str_8 &dir)
+    Array<Str_8> Directory::GetAllFiles(const Str_8 &dir)
     {
         Array<Str_8> result;
 
@@ -44,7 +44,7 @@ namespace ehs
         return result;
     }
 
-    void CreateRecursive(Str_8 dir)
+    void Directory::CreateRecursive(Str_8 dir)
     {
         dir = dir.ReplaceAll("\\", "/");
 
@@ -71,7 +71,7 @@ namespace ehs
         EHS_LOG_SUCCESS();
     }
 
-    void Create(const Str_8 &dir)
+    void Directory::Create(const Str_8 &dir)
     {
 		if (!CreateDirectoryW(UTF::To_16(dir), nullptr))
 		{

@@ -7,7 +7,7 @@
 
 namespace ehs
 {
-	class AudioDevice : public BaseAudioDevice
+	class EHS_LIB_IO AudioDevice : public BaseAudioDevice
 	{
 	private:
 		snd_pcm_t* hdl;

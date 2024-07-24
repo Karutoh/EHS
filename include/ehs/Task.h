@@ -9,7 +9,7 @@ namespace ehs
 {
 	typedef void (*TaskCb)(Serializer<UInt_64>*);
 
-	class Task
+	class EHS_LIB_IO Task
 	{
 	private:
 		bool working;

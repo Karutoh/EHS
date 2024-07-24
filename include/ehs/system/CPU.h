@@ -30,7 +30,7 @@ namespace ehs
         UInt_32 lowCount = 0;
     };
 
-	class CPU
+	class EHS_LIB_IO CPU
 	{
     private:
         #ifdef EHS_OS_LINUX

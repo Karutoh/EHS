@@ -10,7 +10,7 @@
 namespace ehs
 {
 	/// A wrapper class for the transmission control protocol socket.
-	class TCP : public BaseTCP
+	class EHS_LIB_IO TCP : public BaseTCP
 	{
 	protected:
 		Socket hdl;

@@ -5,7 +5,7 @@
 
 namespace ehs
 {
-    class HRNG
+    class EHS_LIB_IO HRNG
     {
     public:
 		static UInt_64 GenerateSeed_u64();

@@ -13,7 +13,7 @@ namespace ehs
 		NEAREST_NEIGHBOR
 	};
 
-	class Img : public BaseObj
+	class EHS_LIB_IO Img : public BaseObj
 	{
 	private:
 		static Array<ImgCodec> codecs;

@@ -5,7 +5,7 @@
 
 namespace ehs
 {
-	class BaseDirectory
+	class EHS_LIB_IO BaseDirectory
 	{
 	public:
 		static Array<Str_8> GetAllFiles(const Str_8 &dir);

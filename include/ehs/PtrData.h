@@ -10,9 +10,9 @@ namespace ehs
 		void* data;
 	};
 
-	bool HasPtrData(void* data);
+	EHS_LIB_IO bool HasPtrData(void* data);
 
-	void AddPtrData(void* data);
+	EHS_LIB_IO void AddPtrData(void* data);
 
-	bool RemovePtrData(void* data);
+	EHS_LIB_IO bool RemovePtrData(void* data);
 }

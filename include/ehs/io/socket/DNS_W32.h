@@ -4,7 +4,7 @@
 
 namespace ehs
 {
-	class DNS final : public BaseDNS
+	class EHS_LIB_IO DNS final : public BaseDNS
 	{
 	public:
 		static Str_8 Resolve(AddrType type, const Str_8 &hostname);

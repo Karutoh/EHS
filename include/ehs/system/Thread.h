@@ -20,7 +20,7 @@ namespace ehs
 		typedef UInt_64 THandle;
 	#endif
 
-	class Thread
+	class EHS_LIB_IO Thread
 	{
 	private:
 		static UInt_32 mainId;

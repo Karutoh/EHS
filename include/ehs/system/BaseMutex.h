@@ -4,7 +4,7 @@
 
 namespace ehs
 {
-	class BaseMutex
+	class EHS_LIB_IO BaseMutex
 	{
 	protected:
 		bool initialized;

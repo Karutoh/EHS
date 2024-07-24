@@ -14,7 +14,7 @@
 
 namespace ehs
 {
-    class Window : public BaseWindow
+    class EHS_LIB_IO Window : public BaseWindow
     {
     private:
         UInt_32 owner;
@@ -70,13 +70,6 @@ namespace ehs
         Str_8 GetTitle_8() const override;
 
 		void SetIcon(const Str_8& filePath);
-
-        /// Sets the windows client scale.
-        /// @param [in] w The width in pixels.
-        /// @param [in] h The height in pixels.
-        void SetClientSize(const Vec2<UInt_32>& size);
-
-        Vec2<UInt_32> GetClientSize();
 
         /// Gets the windows native handle for the operating system or other native tasks.
         /// @returns The window's native handle.

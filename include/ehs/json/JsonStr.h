@@ -7,7 +7,7 @@
 
 namespace ehs
 {
-	class JsonStr : public JsonBase
+	class EHS_LIB_IO JsonStr : public JsonBase
 	{
 	public:
 		Str_8 value;

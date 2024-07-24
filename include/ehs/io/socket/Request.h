@@ -16,7 +16,7 @@ namespace ehs
 		DEL
 	};
 
-	class Request
+	class EHS_LIB_IO Request
 	{
 	private:
 		Verb verb;

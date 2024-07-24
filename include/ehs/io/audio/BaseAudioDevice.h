@@ -23,7 +23,7 @@ namespace ehs
 		UNPLUGGED = 0x8
 	};
 
-    class BaseAudioDevice
+    class EHS_LIB_IO BaseAudioDevice
     {
 	protected:
         AudioDeviceType type;

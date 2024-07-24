@@ -239,11 +239,14 @@ endif()
 #set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC")
 #message("${CMAKE_CXX_FLAGS}")
 
-add_library(EHS ${EHS_SOURCES})
-
+add_library(EHS_STC STATIC ${EHS_SOURCES})
+add_library(EHS_DYN SHARED ${EHS_SOURCES})
 add_executable(StrToHash src/StrToHash.cpp)
 
-target_include_directories(EHS PUBLIC ${PROJECT_SOURCE_DIR}/include)
+target_compile_definitions(EHS_DYN PRIVATE EHS_LIB_EXPORT)
+
+target_include_directories(EHS_STC PUBLIC ${PROJECT_SOURCE_DIR}/include)
+target_include_directories(EHS_DYN PUBLIC ${PROJECT_SOURCE_DIR}/include)
 
 if (IS_OS_LINUX)
     set(CMAKE_INSTALL_PREFIX "${USER_HOME_DIRECTORY}/.local")
@@ -251,11 +254,12 @@ elseif (IS_OS_WINDOWS)
     set(CMAKE_INSTALL_PREFIX "${USER_HOME_DIRECTORY}/EHS")
 endif ()
 
-install(TARGETS EHS DESTINATION lib)
+install(TARGETS EHS_STC DESTINATION lib)
+install(TARGETS EHS_DYN RUNTIME DESTINATION bin)
+install(TARGETS EHS_DYN LIBRARY DESTINATION lib)
+install(TARGETS StrToHash DESTINATION bin)
 
 install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/ DESTINATION include)
-
-install(TARGETS StrToHash DESTINATION bin)
 
 find_package(ZLIB REQUIRED)
 if (ZLIB_FOUND)
@@ -271,10 +275,11 @@ else ()
     message(STATUS "OpenSSL was not found.")
 endif ()
 
-target_link_libraries(EHS OpenSSL::SSL OpenSSL::Crypto ZLIB::ZLIB)
+target_link_libraries(EHS_STC OpenSSL::SSL OpenSSL::Crypto ZLIB::ZLIB)
+target_link_libraries(EHS_DYN OpenSSL::SSL OpenSSL::Crypto ZLIB::ZLIB avrt ws2_32)
 
 if (IS_OS_WINDOWS)
-    target_link_libraries(StrToHash ws2_32 avrt EHS)
+    target_link_libraries(StrToHash ws2_32 avrt EHS_STC)
 elseif (IS_OS_LINUX)
     if (LINUX_WINDOW_SYSTEM STREQUAL "Wayland")
         target_link_libraries(StrToHash wayland-client)
@@ -282,5 +287,5 @@ elseif (IS_OS_LINUX)
         target_link_libraries(StrToHash xcb xcb-cursor xcb-xfixes xcb-xinput)
     endif ()
 
-    target_link_libraries(StrToHash z asound EHS)
+    target_link_libraries(StrToHash z asound EHS_STC)
 endif ()

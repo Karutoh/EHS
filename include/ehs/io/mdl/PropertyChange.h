@@ -19,7 +19,7 @@ namespace ehs
 		INVALID
 	};
 
-	class PropertyChange
+	class EHS_LIB_IO PropertyChange
 	{
 	public:
 		ChangeType type;

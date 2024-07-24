@@ -12,7 +12,7 @@ namespace ehs
 	typedef bool (*EnocdeMdlCb)(const MdlCodec*, Serializer<UInt_64>&, const Mdl*);
 	typedef bool (*DecodeMdlCb)(const MdlCodec*, Serializer<UInt_64>&, Mdl*);
 
-	class MdlCodec
+	class EHS_LIB_IO MdlCodec
 	{
 	private:
 		Str_8 id;

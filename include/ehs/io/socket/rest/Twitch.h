@@ -6,7 +6,7 @@
 
 namespace ehs
 {
-	class Twitch
+	class EHS_LIB_IO Twitch
 	{
 	private:
 		SSL client;

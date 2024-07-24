@@ -9,7 +9,7 @@
 
 namespace ehs
 {
-	class BaseTCP
+	class EHS_LIB_IO BaseTCP
 	{
 	protected:
 		AddrType addrType;

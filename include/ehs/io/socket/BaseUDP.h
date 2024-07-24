@@ -6,7 +6,7 @@
 
 namespace ehs
 {
-	class BaseUDP
+	class EHS_LIB_IO BaseUDP
 	{
 	protected:
 		AddrType type;

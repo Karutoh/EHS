@@ -5,7 +5,7 @@
 
 namespace ehs
 {
-	class Database
+	class EHS_LIB_IO Database
 	{
 	private:
 		UInt_64 hashId;
