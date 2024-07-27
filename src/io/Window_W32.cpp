@@ -383,7 +383,7 @@ namespace ehs
 
 		rid[0].usUsagePage = HID_USAGE_PAGE_GENERIC;
 		rid[0].usUsage = HID_USAGE_GENERIC_MOUSE;
-		rid[0].dwFlags = RIDEV_INPUTSINK;
+		rid[0].dwFlags = 0;
 		rid[0].hwndTarget = hdl;
 
 		rid[1].usUsagePage = HID_USAGE_PAGE_GENERIC;
@@ -703,11 +703,118 @@ namespace ehs
 
     Serializer<UInt_64> Window::GetClipboard()
     {
-        return {};
+		if (!OpenClipboard(hdl))
+		{
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to open Clipboard with error #" + Str_8::FromNum(GetLastError()) + ".");
+			return {};
+		}
+
+		HANDLE hData = GetClipboardData(CF_TEXT);
+		if (!hData)
+		{
+			EHS_LOG_INT(LogType::ERR, 1, "Failed to get clipboard handle with error #" + Str_8::FromNum(GetLastError()) + ".");
+
+			if (!CloseClipboard())
+				EHS_LOG_INT(LogType::ERR, 4, "Failed to close clipboard with error #" + Str_8::FromNum(GetLastError()) + ".");
+
+			return {};
+		}
+
+		Char_8* text = (Char_8 *)GlobalLock(hData);
+		if (!text)
+		{
+			EHS_LOG_INT(LogType::ERR, 2, "Failed to get clipboard data with error #" + Str_8::FromNum(GetLastError()) + ".");
+			return {};
+		}
+
+		Serializer<UInt_64> data(Endianness::LE, (Byte *)text, Str_8::Len(text));
+
+		if (!GlobalUnlock(hData))
+		{
+			EHS_LOG_INT(LogType::ERR, 3, "Failed to free clipboard data with error #" + Str_8::FromNum(GetLastError()) + ".");
+
+			return data;
+		}
+
+		if (!CloseClipboard())
+		{
+			EHS_LOG_INT(LogType::ERR, 4, "Failed to close clipboard with error #" + Str_8::FromNum(GetLastError()) + ".");
+
+			return data;
+		}
+
+		EHS_LOG_SUCCESS();
+
+        return data;
     }
 
     void Window::SetClipboard(Serializer<UInt_64> data)
     {
+		if (!OpenClipboard(hdl))
+		{
+			EHS_LOG_INT(LogType::ERR, 0, "Failed to open Clipboard with error #" + Str_8::FromNum(GetLastError()) + ".");
+			return;
+		}
+
+		if (!EmptyClipboard())
+		{
+			EHS_LOG_INT(LogType::ERR, 1, "Failed to empty clipboard with error #" + Str_8::FromNum(GetLastError()) + ".");
+
+			if (!CloseClipboard())
+				EHS_LOG_INT(LogType::ERR, 6, "Failed to close clipboard with error #" + Str_8::FromNum(GetLastError()) + ".");
+
+			return;
+		}
+
+		HGLOBAL hGlob = GlobalAlloc(GMEM_MOVEABLE, data.Size());
+		if (!hGlob)
+		{
+			EHS_LOG_INT(LogType::ERR, 2, "Failed to allocate clipboard data with error #" + Str_8::FromNum(GetLastError()) + ".");
+
+			if (!CloseClipboard())
+				EHS_LOG_INT(LogType::ERR, 6, "Failed to close clipboard with error #" + Str_8::FromNum(GetLastError()) + ".");
+
+			return;
+		}
+
+		Byte* result = (Byte *)GlobalLock(hGlob);
+		if (!result)
+		{
+			EHS_LOG_INT(LogType::ERR, 3, "Failed to lock data with error #" + Str_8::FromNum(GetLastError()) + ".");
+
+			GlobalFree(hGlob);
+
+			if (!CloseClipboard())
+				EHS_LOG_INT(LogType::ERR, 6, "Failed to close clipboard with error #" + Str_8::FromNum(GetLastError()) + ".");
+
+			return;
+		}
+
+		Util::Copy(result, &data[0], data.Size());
+
+		GlobalUnlock(hGlob);
+
+		HANDLE hData = SetClipboardData(CF_TEXT, hGlob);
+		if (!hData)
+		{
+			EHS_LOG_INT(LogType::ERR, 5, "Failed to get clipboard handle with error #" + Str_8::FromNum(GetLastError()) + ".");
+
+			GlobalFree(hGlob);
+
+			if (!CloseClipboard())
+				EHS_LOG_INT(LogType::ERR, 6, "Failed to close clipboard with error #" + Str_8::FromNum(GetLastError()) + ".");
+
+			return;
+		}
+
+		if (!CloseClipboard())
+		{
+			EHS_LOG_INT(LogType::ERR, 6, "Failed to close clipboard with error #" + Str_8::FromNum(GetLastError()) + ".");
+
+			return;
+		}
+
+		EHS_LOG_SUCCESS();
     }
 
     void Window::SetCursorImg(CursorImg img)
