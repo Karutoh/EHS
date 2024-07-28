@@ -215,7 +215,7 @@ elseif (IS_OS_LINUX)
             src/io/Usb_LNX.cpp include/ehs/io/Usb_LNX.h
     )
 
-    set(LINUX_WINDOW_SYSTEM "Wayland" CACHE STRING "Linux Window System")
+    #set(LINUX_WINDOW_SYSTEM "Wayland" CACHE STRING "Linux Window System")
 
     if (LINUX_WINDOW_SYSTEM STREQUAL "Wayland")
         add_compile_definitions(EHS_WS_WAYLAND)
@@ -251,19 +251,20 @@ target_include_directories(EHS_Dyn PUBLIC ${PROJECT_SOURCE_DIR}/include)
 
 if (IS_OS_LINUX)
     set(CMAKE_INSTALL_PREFIX "${USER_HOME_DIRECTORY}/.local")
+    install(TARGETS EHS_Dyn LIBRARY DESTINATION "bin")
 elseif (IS_OS_WINDOWS)
     set(CMAKE_INSTALL_PREFIX "${USER_HOME_DIRECTORY}/EHS")
+    install(TARGETS EHS_Dyn LIBRARY DESTINATION "lib")
 endif ()
 
-install(TARGETS EHS_Stc DESTINATION LIB)
-install(TARGETS EHS_Dyn RUNTIME DESTINATION BIN)
-install(TARGETS EHS_Dyn LIBRARY DESTINATION LIB)
-install(TARGETS StrToHash DESTINATION BIN)
+install(TARGETS EHS_Stc DESTINATION "lib")
+install(TARGETS EHS_Dyn RUNTIME DESTINATION "bin")
+install(TARGETS StrToHash DESTINATION "bin")
 
 file(GLOB DLL_FILES "${CMAKE_CURRENT_BINARY_DIR}/*.dll")
-install(FILES ${DLL_FILES} DESTINATION BIN)
+install(FILES ${DLL_FILES} DESTINATION "bin")
 
-install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/include/" DESTINATION INCLUDE)
+install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/include/" DESTINATION "include")
 
 find_package(ZLIB REQUIRED)
 if (ZLIB_FOUND)
@@ -280,16 +281,20 @@ else ()
 endif ()
 
 target_link_libraries(EHS_Stc OpenSSL::SSL OpenSSL::Crypto ZLIB::ZLIB)
-target_link_libraries(EHS_Dyn OpenSSL::SSL OpenSSL::Crypto ZLIB::ZLIB avrt ws2_32)
+target_link_libraries(EHS_Dyn OpenSSL::SSL OpenSSL::Crypto ZLIB::ZLIB)
 
 if (IS_OS_WINDOWS)
+    target_link_libraries(EHS_Dyn avrt ws2_32)
     target_link_libraries(StrToHash ws2_32 avrt EHS_Stc)
 elseif (IS_OS_LINUX)
     if (LINUX_WINDOW_SYSTEM STREQUAL "Wayland")
+        target_link_libraries(EHS_Dyn wayland-client)
         target_link_libraries(StrToHash wayland-client)
     elseif (LINUX_WINDOW_SYSTEM STREQUAL "XCB")
+        target_link_libraries(EHS_Dyn xcb xcb-cursor xcb-xfixes xcb-xinput)
         target_link_libraries(StrToHash xcb xcb-cursor xcb-xfixes xcb-xinput)
     endif ()
 
+    target_link_libraries(EHS_Dyn asound)
     target_link_libraries(StrToHash z asound EHS_Stc)
 endif ()
