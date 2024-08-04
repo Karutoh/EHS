@@ -7,7 +7,7 @@ namespace ehs
 	}
 
 	Keyboard::Keyboard(Str_8 name, const UInt_64 id)
-		: HID(EHS_HID_KEYBOARD, (Str_8&&)name, id)
+		: HID(EHS_HID_KEYBOARD, (Str_8 &&)name, id)
 	{
 	}
 
@@ -26,9 +26,9 @@ namespace ehs
 		return *this;
 	}
 
-	void Keyboard::Poll()
+	void Keyboard::Poll(const float delta)
 	{
-		HID::Poll();
+		HID::Poll(delta);
 	}
 
 	Keyboard* Keyboard::Clone() const

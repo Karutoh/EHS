@@ -28,11 +28,11 @@ namespace ehs
 		return *this;
 	}
 
-	void Mouse::Poll()
+	void Mouse::Poll(const float delta)
 	{
-		delta = {};
+		this->delta = {};
 
-		HID::Poll();
+		HID::Poll(delta);
 	}
 
 	void Mouse::SetDelta(const Vec2_s32& newDelta)
