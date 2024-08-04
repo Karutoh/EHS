@@ -40,4 +40,22 @@ namespace ehs
 
 		return result;
 	}
+
+	Str_8 System::GetDirDialog(const Str_8 &dir)
+	{
+		FILE *file = popen("kdialog --getexistingdirectory " + dir, "r");
+
+		Str_8 result;
+
+		char array[128];
+		while(fgets(array, sizeof(array), file))
+			result.Push(array);
+
+		pclose(file);
+
+		if (result.Size())
+			result.Pop();
+
+		return result;
+	}
 }
