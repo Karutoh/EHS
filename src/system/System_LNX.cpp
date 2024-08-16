@@ -1,9 +1,9 @@
 #include "ehs/system/System_LNX.h"
 
+#include <cstdlib>
 #include <cstdio>
 
 #include "ehs/system/Thread.h"
-#include "ehs/Log.h"
 
 namespace ehs
 {
