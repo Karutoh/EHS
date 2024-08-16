@@ -23,25 +23,25 @@ namespace ehs
 	{
 	}
 
-	JsonVar::JsonVar(Str_8 id, const JsonBase* const value)
+	JsonVar::JsonVar(Str_8 id, const JsonBase * const value)
 		: hashId(id.Hash_64()), id(std::move(id))
 	{
 		switch (value->GetType())
 		{
 			case JsonType::OBJ:
-				this->value = (JsonBase*)new JsonObj(*(JsonObj*)value);
+				this->value = (JsonBase *)new JsonObj(*(JsonObj *)value);
 				break;
 			case JsonType::ARRAY:
-				this->value = (JsonBase*)new JsonArray(*(JsonArray*)value);
+				this->value = (JsonBase *)new JsonArray(*(JsonArray *)value);
 				break;
 			case JsonType::BOOL:
-				this->value = (JsonBase*)new JsonBool(*(JsonBool*)value);
+				this->value = (JsonBase *)new JsonBool(*(JsonBool *)value);
 				break;
 			case JsonType::NUM:
-				this->value = (JsonBase*)new JsonNum(*(JsonNum*)value);
+				this->value = (JsonBase *)new JsonNum(*(JsonNum *)value);
 				break;
 			case JsonType::STR:
-				this->value = (JsonBase*)new JsonStr(*(JsonStr*)value);
+				this->value = (JsonBase *)new JsonStr(*(JsonStr *)value);
 				break;
 			default:
 				this->value = new JsonBase(JsonType::NULLOBJ);
@@ -49,22 +49,22 @@ namespace ehs
 		}
 	}
 
-	JsonVar::JsonVar(Str_8 id, const JsonBase& value)
+	JsonVar::JsonVar(Str_8 id, const JsonBase &value)
 		: hashId(id.Hash_64()), id(std::move(id)), value(new JsonBase(value))
 	{
 	}
 
-	JsonVar::JsonVar(Str_8 id, const JsonObj& value)
+	JsonVar::JsonVar(Str_8 id, const JsonObj &value)
 		: hashId(id.Hash_64()), id(std::move(id)), value((JsonBase*)new JsonObj(value))
 	{
 	}
 
-	JsonVar::JsonVar(Str_8 id, const JsonArray& value)
+	JsonVar::JsonVar(Str_8 id, const JsonArray &value)
 		: hashId(id.Hash_64()), id(std::move(id)), value((JsonBase*)new JsonArray(value))
 	{
 	}
 
-	JsonVar::JsonVar(Str_8 id, const JsonBool& value)
+	JsonVar::JsonVar(Str_8 id, const JsonBool &value)
 		: hashId(id.Hash_64()), id(std::move(id)), value((JsonBase*)new JsonBool(value))
 	{
 	}
@@ -74,7 +74,7 @@ namespace ehs
 	{
 	}
 
-	JsonVar::JsonVar(Str_8 id, const JsonNum& value)
+	JsonVar::JsonVar(Str_8 id, const JsonNum &value)
 		: hashId(id.Hash_64()), id(std::move(id)), value((JsonBase*)new JsonNum(value))
 	{
 	}
@@ -144,14 +144,14 @@ namespace ehs
 	{
 	}
 
-	JsonVar::JsonVar(JsonVar&& var) noexcept
+	JsonVar::JsonVar(JsonVar &&var) noexcept
 		: hashId(var.hashId), id(std::move(var.id)), value(var.value)
 	{
 		var.hashId = 0;
 		var.value = nullptr;
 	}
 
-	JsonVar::JsonVar(const JsonVar& var)
+	JsonVar::JsonVar(const JsonVar &var)
 		: hashId(var.hashId), id(var.id), value(nullptr)
 	{
 		if (!var.value)
@@ -180,7 +180,7 @@ namespace ehs
 		}
 	}
 
-	JsonVar& JsonVar::operator=(JsonVar&& var) noexcept
+	JsonVar& JsonVar::operator=(JsonVar &&var) noexcept
 	{
 		if (this == &var)
 			return *this;
@@ -196,7 +196,7 @@ namespace ehs
 		return *this;
 	}
 
-	JsonVar& JsonVar::operator=(const JsonVar& var)
+	JsonVar& JsonVar::operator=(const JsonVar &var)
 	{
 		if (this == &var)
 			return *this;
@@ -212,19 +212,19 @@ namespace ehs
 		switch (var.value->GetType())
 		{
 			case JsonType::OBJ:
-				value = (JsonBase*)new JsonObj(*(JsonObj*)var.value);
+				value = (JsonBase *)new JsonObj(*(JsonObj *)var.value);
 				break;
 			case JsonType::ARRAY:
-				value = (JsonBase*)new JsonArray(*(JsonArray*)var.value);
+				value = (JsonBase *)new JsonArray(*(JsonArray *)var.value);
 				break;
 			case JsonType::BOOL:
-				value = (JsonBase*)new JsonBool(*(JsonBool*)var.value);
+				value = (JsonBase *)new JsonBool(*(JsonBool *)var.value);
 				break;
 			case JsonType::NUM:
-				value = (JsonBase*)new JsonNum(*(JsonNum*)var.value);
+				value = (JsonBase *)new JsonNum(*(JsonNum *)var.value);
 				break;
 			case JsonType::STR:
-				value = (JsonBase*)new JsonStr(*(JsonStr*)var.value);
+				value = (JsonBase *)new JsonStr(*(JsonStr *)var.value);
 				break;
 			default:
 				value = new JsonBase();
@@ -244,7 +244,7 @@ namespace ehs
 		return id;
 	}
 
-	void JsonVar::SetValue(const JsonBase* const newValue)
+	void JsonVar::SetValue(const JsonBase * const newValue)
 	{
 		if (!newValue)
 			return;
@@ -254,19 +254,19 @@ namespace ehs
 		switch (newValue->GetType())
 		{
 			case JsonType::OBJ:
-				value = (JsonBase*)new JsonObj(*(JsonObj*)newValue);
+				value = (JsonBase *)new JsonObj(*(JsonObj *)newValue);
 				break;
 			case JsonType::ARRAY:
-				value = (JsonBase*)new JsonArray(*(JsonArray*)newValue);
+				value = (JsonBase *)new JsonArray(*(JsonArray *)newValue);
 				break;
 			case JsonType::BOOL:
-				value = (JsonBase*)new JsonBool(*(JsonBool*)newValue);
+				value = (JsonBase *)new JsonBool(*(JsonBool *)newValue);
 				break;
 			case JsonType::NUM:
-				value = (JsonBase*)new JsonNum(*(JsonNum*)newValue);
+				value = (JsonBase *)new JsonNum(*(JsonNum *)newValue);
 				break;
 			case JsonType::STR:
-				value = (JsonBase*)new JsonStr(*(JsonStr*)newValue);
+				value = (JsonBase *)new JsonStr(*(JsonStr *)newValue);
 				break;
 			default:
 				value = new JsonBase();
@@ -274,72 +274,72 @@ namespace ehs
 		}
 	}
 
-	void JsonVar::SetValue(const JsonBase& newValue)
+	void JsonVar::SetValue(const JsonBase &newValue)
 	{
 		delete value;
 		value = new JsonBase(newValue);
 	}
 
-	void JsonVar::SetValue(const JsonObj& newValue)
+	void JsonVar::SetValue(const JsonObj &newValue)
 	{
 		delete value;
-		value = (JsonBase*)new JsonObj(newValue);
+		value = (JsonBase *)new JsonObj(newValue);
 	}
 
-	void JsonVar::SetValue(const JsonArray& newValue)
+	void JsonVar::SetValue(const JsonArray &newValue)
 	{
 		delete value;
-		value = (JsonBase*)new JsonArray(newValue);
+		value = (JsonBase *)new JsonArray(newValue);
 	}
 
-	void JsonVar::SetValue(const JsonBool& newValue)
+	void JsonVar::SetValue(const JsonBool &newValue)
 	{
 		delete value;
-		value = (JsonBase*)new JsonBool(newValue);
+		value = (JsonBase *)new JsonBool(newValue);
 	}
 
 	void JsonVar::SetValue(const bool newValue)
 	{
 		delete value;
-		value = (JsonBase*)new JsonBool(newValue);
+		value = (JsonBase *)new JsonBool(newValue);
 	}
 
-	void JsonVar::SetValue(const JsonNum& newValue)
+	void JsonVar::SetValue(const JsonNum &newValue)
 	{
 		delete value;
-		value = (JsonBase*)new JsonNum(newValue);
+		value = (JsonBase *)new JsonNum(newValue);
 	}
 
 	void JsonVar::SetValue(const float newValue)
 	{
 		delete value;
-		value = (JsonBase*)new JsonNum(newValue);
+		value = (JsonBase *)new JsonNum(newValue);
 	}
 
-	void JsonVar::SetValue(const JsonStr& newValue)
+	void JsonVar::SetValue(const JsonStr &newValue)
 	{
 		delete value;
-		value = (JsonBase*)new JsonStr(newValue);
+		value = (JsonBase *)new JsonStr(newValue);
 	}
 
-	void JsonVar::SetValue(const Char_8* newValue, const UInt_64 size)
+	void JsonVar::SetValue(const Char_8 *newValue, const UInt_64 size)
 	{
 		delete value;
-		value = (JsonBase*)new JsonStr(newValue, size);
+		value = (JsonBase *)new JsonStr(newValue, size);
 	}
 
-	void JsonVar::SetValue(const Str_8& newValue)
+	void JsonVar::SetValue(const Str_8 &newValue)
 	{
 		delete value;
-		value = (JsonBase*)new JsonStr(newValue);
+		value = (JsonBase *)new JsonStr(newValue);
 	}
 
-	const JsonBase* JsonVar::GetValue() const
+	const JsonBase *JsonVar::GetValue() const
 	{
 		return value;
 	}
 
-	JsonBase* JsonVar::GetValue()
+	JsonBase *JsonVar::GetValue()
 	{
 		return value;
 	}

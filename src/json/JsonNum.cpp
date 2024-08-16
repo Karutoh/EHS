@@ -71,11 +71,6 @@ namespace ehs
 		return value;
 	}
 
-	JsonNum::operator float&()
-	{
-		return value;
-	}
-
 	Str_8 JsonNum::ToStr(const UInt_64 level, const bool compact) const
 	{
 		Str_8 result;

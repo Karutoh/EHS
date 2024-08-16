@@ -13,55 +13,55 @@ namespace ehs
     {
     }
 
-    Json::Json(const JsonBase& value)
+    Json::Json(const JsonBase &value)
         : value(new JsonBase(value))
     {
     }
 
-    Json::Json(const JsonObj& value)
-        : value((JsonBase*)new JsonObj(value))
+    Json::Json(const JsonObj &value)
+        : value((JsonBase *)new JsonObj(value))
     {
     }
 
-    Json::Json(const JsonArray& value)
-        : value((JsonBase*)new JsonArray(value))
+    Json::Json(const JsonArray &value)
+        : value((JsonBase *)new JsonArray(value))
     {
     }
 
-    Json::Json(const JsonBool& value)
+    Json::Json(const JsonBool &value)
         : value((JsonBase*)new JsonBool(value))
     {
     }
 
-    Json::Json(const JsonNum& value)
-            : value((JsonBase*)new JsonNum(value))
+    Json::Json(const JsonNum &value)
+            : value((JsonBase *)new JsonNum(value))
     {
     }
 
-    Json::Json(const JsonStr& value)
-            : value((JsonBase*)new JsonStr(value))
+    Json::Json(const JsonStr &value)
+            : value((JsonBase *)new JsonStr(value))
     {
     }
 	
-	Json::Json(const char* data, const UInt_64 size, const UInt_64 extra)
+	Json::Json(const char *data, const UInt_64 size, const UInt_64 extra)
         : value(nullptr)
 	{
         Parse({data, size}, extra);
 	}
 	
-	Json::Json(const Str_8& data, const UInt_64 extra)
+	Json::Json(const Str_8 &data, const UInt_64 extra)
         : value(nullptr)
 	{
         Parse(data, extra);
 	}
 
-	Json::Json(Json&& json) noexcept
+	Json::Json(Json &&json) noexcept
 		: value(json.value)
 	{
 		json.value = nullptr;
 	}
 
-    Json::Json(const Json& json)
+    Json::Json(const Json &json)
         : value(nullptr)
     {
         if (!json.value)
@@ -70,19 +70,19 @@ namespace ehs
         switch (json.value->GetType())
         {
             case JsonType::OBJ:
-                value = (JsonBase*)new JsonObj(*(JsonObj*)json.value);
+                value = (JsonBase *)new JsonObj(*(JsonObj *)json.value);
                 break;
             case JsonType::ARRAY:
-                value = (JsonBase*)new JsonArray(*(JsonArray*)json.value);
+                value = (JsonBase *)new JsonArray(*(JsonArray *)json.value);
                 break;
             case JsonType::BOOL:
-                value = (JsonBase*)new JsonBool(*(JsonBool*)json.value);
+                value = (JsonBase *)new JsonBool(*(JsonBool *)json.value);
                 break;
             case JsonType::NUM:
-                value = (JsonBase*)new JsonNum(*(JsonNum*)json.value);
+                value = (JsonBase *)new JsonNum(*(JsonNum *)json.value);
                 break;
             case JsonType::STR:
-                value = (JsonBase*)new JsonStr(*(JsonStr*)json.value);
+                value = (JsonBase *)new JsonStr(*(JsonStr *)json.value);
                 break;
             default:
                 value = new JsonBase();
@@ -90,7 +90,7 @@ namespace ehs
         }
     }
 
-	Json& Json::operator=(Json&& json) noexcept
+	Json& Json::operator=(Json &&json) noexcept
 	{
 		if (this == &json)
 			return *this;
@@ -103,7 +103,7 @@ namespace ehs
 		return *this;
 	}
 
-    Json& Json::operator=(const Json& json)
+    Json& Json::operator=(const Json &json)
     {
         if (this == &json)
             return *this;
@@ -117,19 +117,19 @@ namespace ehs
         switch (json.value->GetType())
         {
             case JsonType::OBJ:
-                value = (JsonBase*)new JsonObj(*(JsonObj*)json.value);
+                value = (JsonBase *)new JsonObj(*(JsonObj *)json.value);
                 break;
             case JsonType::ARRAY:
-                value = (JsonBase*)new JsonArray(*(JsonArray*)json.value);
+                value = (JsonBase *)new JsonArray(*(JsonArray *)json.value);
                 break;
             case JsonType::BOOL:
-                value = (JsonBase*)new JsonBool(*(JsonBool*)json.value);
+                value = (JsonBase *)new JsonBool(*(JsonBool *)json.value);
                 break;
             case JsonType::NUM:
-                value = (JsonBase*)new JsonNum(*(JsonNum*)json.value);
+                value = (JsonBase *)new JsonNum(*(JsonNum *)json.value);
                 break;
             case JsonType::STR:
-                value = (JsonBase*)new JsonStr(*(JsonStr*)json.value);
+                value = (JsonBase *)new JsonStr(*(JsonStr *)json.value);
                 break;
             default:
                 value = new JsonBase();
@@ -139,12 +139,12 @@ namespace ehs
         return *this;
     }
 
-    JsonBase* Json::GetValue()
+    JsonBase *Json::GetValue()
     {
         return value;
     }
 
-    JsonBase* Json::RetrieveValue(const Str_8& access)
+    JsonBase *Json::RetrieveValue(const Str_8 &access)
     {
         if (!value || !access.Size())
             return nullptr;
@@ -192,8 +192,8 @@ namespace ehs
     Vector<Str_8> Json::ParseAccess(const Str_8& access)
     {
         bool isIndex = false;
-        const Char_8* start = &access[0];
-        const Char_8* end = &access[access.Size() - 1];
+        const Char_8 *start = &access[0];
+        const Char_8 *end = &access[access.Size() - 1];
 
         Vector<Str_8> levels(0, 5);
 
@@ -251,7 +251,7 @@ namespace ehs
         return levels;
     }
 
-    void Json::ParseValue(JsonVar* var, const Char_8** begin, const Char_8* end, const UInt_64 extra)
+    void Json::ParseValue(JsonVar *var, const Char_8 **begin, const Char_8 *end, const UInt_64 extra)
     {
         const Char_8* start = nullptr;
 		bool isStr = false;
@@ -263,7 +263,7 @@ namespace ehs
                 if (start)
                 {
                     if (*begin - start)
-						((JsonStr*)var->GetValue())->value = Str_8(start, *begin - start);
+						((JsonStr *)var->GetValue())->value = Str_8(start, *begin - start);
 
                     ++(*begin);
                     return;
@@ -312,11 +312,11 @@ namespace ehs
         }
     }
 
-    JsonVar Json::ParseVar(const Char_8** begin, const Char_8* end, const UInt_64 extra)
+    JsonVar Json::ParseVar(const Char_8 **begin, const Char_8 *end, const UInt_64 extra)
     {
         JsonVar var;
 
-        const Char_8* start = nullptr;
+        const Char_8 *start = nullptr;
 
         for (; *begin <= end; ++(*begin))
         {
@@ -351,7 +351,7 @@ namespace ehs
         return var;
     }
 
-    void Json::ParseObject(JsonObj* obj, const Char_8** begin, const Char_8* end, const UInt_64 extra)
+    void Json::ParseObject(JsonObj *obj, const Char_8 **begin, const Char_8 *end, const UInt_64 extra)
     {
         JsonVar var;
         do
@@ -361,9 +361,9 @@ namespace ehs
         while(obj->AddVar(var));
     }
 
-    void Json::ParseArray(JsonArray* arr, const Char_8** begin, const Char_8* end, const UInt_64 extra)
+    void Json::ParseArray(JsonArray *arr, const Char_8 **begin, const Char_8 *end, const UInt_64 extra)
     {
-        const Char_8* start = nullptr;
+        const Char_8 *start = nullptr;
 
         for (; *begin <= end; ++(*begin))
         {
@@ -423,12 +423,12 @@ namespace ehs
         }
     }
 
-    void Json::Parse(const Str_8& data, const UInt_64 extra)
+    void Json::Parse(const Str_8 &data, const UInt_64 extra)
     {
-        const Char_8* start = nullptr;
-        const Char_8* end = &data[data.Size() - 1];
+        const Char_8 *start = nullptr;
+        const Char_8 *end = &data[data.Size() - 1];
 
-        for (const Char_8* i = &data[0]; i <= end; ++i)
+        for (const Char_8 *i = &data[0]; i <= end; ++i)
         {
             if (*i == '}' || *i == ']')
             {

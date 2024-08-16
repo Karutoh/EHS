@@ -7,39 +7,37 @@
 
 namespace ehs
 {
-	class EHS_LIB_IO JsonNum : public JsonBase
+	class EHS_LIB_IO JsonNum final : public JsonBase
 	{
 	public:
 		float value;
 
 		JsonNum();
 
-		JsonNum(const SInt_64 value);
+		JsonNum(SInt_64 value);
 
-		JsonNum(const UInt_64 value);
+		JsonNum(UInt_64 value);
 
-		JsonNum(const SInt_32 value);
+		JsonNum(SInt_32 value);
 
-		JsonNum(const UInt_32 value);
+		JsonNum(UInt_32 value);
 
-		JsonNum(const SInt_16 value);
+		JsonNum(SInt_16 value);
 
-		JsonNum(const UInt_16 value);
+		JsonNum(UInt_16 value);
 
-		JsonNum(const SInt_8 value);
+		JsonNum(SInt_8 value);
 
-		JsonNum(const UInt_8 value);
+		JsonNum(UInt_8 value);
 
-		JsonNum(const double value);
+		JsonNum(double value);
 
-		JsonNum(const float value);
+		JsonNum(float value);
 
 		JsonNum(const JsonNum& jn) = default;
 
 		operator float() const;
 
-		operator float&();
-
-		Str_8 ToStr(const UInt_64 level, const bool compact) const;
+		Str_8 ToStr(UInt_64 level, bool compact) const override;
 	};
 }

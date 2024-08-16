@@ -29,7 +29,7 @@ namespace ehs
 	{
 	}
 
-	JsonArray::JsonArray(JsonArray&& ja) noexcept
+	JsonArray::JsonArray(JsonArray &&ja) noexcept
 		: JsonBase(ja), size(ja.size), extra(ja.extra), rawSize(ja.rawSize), data(ja.data)
 	{
 		ja.size = 0;
@@ -38,7 +38,7 @@ namespace ehs
 		ja.data = nullptr;
 	}
 
-	JsonArray::JsonArray(const JsonArray& ja)
+	JsonArray::JsonArray(const JsonArray &ja)
 		: JsonBase(ja), size(ja.size), extra(ja.extra), rawSize(ja.rawSize), data(new JsonBase*[ja.rawSize])
 	{
 		for (UInt_64 i = 0; i < size; ++i)
@@ -46,19 +46,19 @@ namespace ehs
 			switch (ja.data[i]->GetType())
 			{
 				case JsonType::OBJ:
-					data[i] = (JsonBase*)new JsonObj(*(JsonObj*)ja.data[i]);
+					data[i] = (JsonBase *)new JsonObj(*(JsonObj *)ja.data[i]);
 					break;
 				case JsonType::ARRAY:
-					data[i] = (JsonBase*)new JsonArray(*(JsonArray*)ja.data[i]);
+					data[i] = (JsonBase *)new JsonArray(*(JsonArray *)ja.data[i]);
 					break;
 				case JsonType::BOOL:
-					data[i] = (JsonBase*)new JsonBool(*(JsonBool*)ja.data[i]);
+					data[i] = (JsonBase *)new JsonBool(*(JsonBool *)ja.data[i]);
 					break;
 				case JsonType::NUM:
-					data[i] = (JsonBase*)new JsonNum(*(JsonNum*)ja.data[i]);
+					data[i] = (JsonBase *)new JsonNum(*(JsonNum *)ja.data[i]);
 					break;
 				case JsonType::STR:
-					data[i] = (JsonBase*)new JsonStr(*(JsonStr*)ja.data[i]);
+					data[i] = (JsonBase *)new JsonStr(*(JsonStr *)ja.data[i]);
 					break;
 				default:
 					data[i] = new JsonBase();
@@ -67,7 +67,7 @@ namespace ehs
 		}
 	}
 
-	JsonArray& JsonArray::operator=(JsonArray&& ja) noexcept
+	JsonArray &JsonArray::operator=(JsonArray &&ja) noexcept
 	{
 		if (this == &ja)
 			return *this;
@@ -88,7 +88,7 @@ namespace ehs
 		return *this;
 	}
 
-	JsonArray& JsonArray::operator=(const JsonArray& ja)
+	JsonArray &JsonArray::operator=(const JsonArray &ja)
 	{
 		if (this == &ja)
 			return *this;
@@ -134,7 +134,7 @@ namespace ehs
 		return data;
 	}
 
-	JsonArray::operator JsonBase**()
+	JsonArray::operator JsonBase **()
 	{
 		return data;
 	}
@@ -154,12 +154,12 @@ namespace ehs
 		return size;
 	}
 
-	void JsonArray::Insert(const UInt_64 index, const JsonBase* const value)
+	void JsonArray::Insert(const UInt_64 index, const JsonBase * const value)
 	{
 		if (size + 1 >= rawSize)
 			rawSize = size + extra;
 
-		JsonBase** result = new JsonBase*[rawSize];
+		JsonBase **result = new JsonBase*[rawSize];
 
 		for (UInt_64 i = 0; i < index; ++i)
 			result[i] = data[i];
@@ -195,12 +195,12 @@ namespace ehs
 		++size;
 	}
 
-	void JsonArray::Push(const JsonBase* const value)
+	void JsonArray::Push(const JsonBase * const value)
 	{
 		if (size + 1 > rawSize)
 		{
 			rawSize = size + extra + 1;
-			JsonBase** result = new JsonBase*[rawSize];
+			JsonBase **result = new JsonBase*[rawSize];
 
 			for (UInt_64 i = 0; i < size; ++i)
 				result[i] = data[i];
@@ -257,12 +257,12 @@ namespace ehs
 		}
 	}
 
-	void JsonArray::Push(const JsonBase& value)
+	void JsonArray::Push(const JsonBase &value)
 	{
 		if (size + 1 > rawSize)
 		{
 			rawSize = size + extra + 1;
-			JsonBase** result = new JsonBase*[rawSize];
+			JsonBase **result = new JsonBase*[rawSize];
 
 			for (UInt_64 i = 0; i < size; ++i)
 				result[i] = data[i];
@@ -279,17 +279,17 @@ namespace ehs
 		}
 	}
 
-	void JsonArray::Push(const JsonObj& value)
+	void JsonArray::Push(const JsonObj &value)
 	{
 		if (size + 1 > rawSize)
 		{
 			rawSize = size + extra + 1;
-			JsonBase** result = new JsonBase*[rawSize];
+			JsonBase **result = new JsonBase*[rawSize];
 
 			for (UInt_64 i = 0; i < size; ++i)
 				result[i] = data[i];
 
-			result[size++] = (JsonBase*)new JsonObj(value);
+			result[size++] = (JsonBase *)new JsonObj(value);
 
 			delete[] data;
 
@@ -297,11 +297,11 @@ namespace ehs
 		}
 		else
 		{
-			data[size++] = (JsonBase*)new JsonObj(value);
+			data[size++] = (JsonBase *)new JsonObj(value);
 		}
 	}
 
-	void JsonArray::Push(const JsonArray& value)
+	void JsonArray::Push(const JsonArray &value)
 	{
 		if (size + 1 > rawSize)
 		{
@@ -311,7 +311,7 @@ namespace ehs
 			for (UInt_64 i = 0; i < size; ++i)
 				result[i] = data[i];
 
-			result[size++] = (JsonBase*)new JsonArray(value);
+			result[size++] = (JsonBase *)new JsonArray(value);
 
 			delete[] data;
 
@@ -319,11 +319,11 @@ namespace ehs
 		}
 		else
 		{
-			data[size++] = (JsonBase*)new JsonArray(value);
+			data[size++] = (JsonBase *)new JsonArray(value);
 		}
 	}
 
-	void JsonArray::Push(const JsonBool& value)
+	void JsonArray::Push(const JsonBool &value)
 	{
 		if (size + 1 > rawSize)
 		{
@@ -333,7 +333,7 @@ namespace ehs
 			for (UInt_64 i = 0; i < size; ++i)
 				result[i] = data[i];
 
-			result[size++] = (JsonBase*)new JsonBool(value);
+			result[size++] = (JsonBase *)new JsonBool(value);
 
 			delete[] data;
 
@@ -341,7 +341,7 @@ namespace ehs
 		}
 		else
 		{
-			data[size++] = (JsonBase*)new JsonBool(value);
+			data[size++] = (JsonBase *)new JsonBool(value);
 		}
 	}
 
@@ -355,7 +355,7 @@ namespace ehs
 			for (UInt_64 i = 0; i < size; ++i)
 				result[i] = data[i];
 
-			result[size++] = (JsonBase*)new JsonBool(value);
+			result[size++] = (JsonBase *)new JsonBool(value);
 
 			delete[] data;
 
@@ -363,21 +363,21 @@ namespace ehs
 		}
 		else
 		{
-			data[size++] = (JsonBase*)new JsonBool(value);
+			data[size++] = (JsonBase *)new JsonBool(value);
 		}
 	}
 
-	void JsonArray::Push(const JsonNum& value)
+	void JsonArray::Push(const JsonNum &value)
 	{
 		if (size + 1 > rawSize)
 		{
 			rawSize = size + extra + 1;
-			JsonBase** result = new JsonBase*[rawSize];
+			JsonBase **result = new JsonBase*[rawSize];
 
 			for (UInt_64 i = 0; i < size; ++i)
 				result[i] = data[i];
 
-			result[size++] = (JsonBase*)new JsonNum(value);
+			result[size++] = (JsonBase *)new JsonNum(value);
 
 			delete[] data;
 
@@ -385,7 +385,7 @@ namespace ehs
 		}
 		else
 		{
-			data[size++] = (JsonBase*)new JsonNum(value);
+			data[size++] = (JsonBase *)new JsonNum(value);
 		}
 	}
 
@@ -394,12 +394,12 @@ namespace ehs
 		if (size + 1 > rawSize)
 		{
 			rawSize = size + extra + 1;
-			JsonBase** result = new JsonBase*[rawSize];
+			JsonBase **result = new JsonBase*[rawSize];
 
 			for (UInt_64 i = 0; i < size; ++i)
 				result[i] = data[i];
 
-			result[size++] = (JsonBase*)new JsonNum(value);
+			result[size++] = (JsonBase *)new JsonNum(value);
 
 			delete[] data;
 
@@ -407,11 +407,11 @@ namespace ehs
 		}
 		else
 		{
-			data[size++] = (JsonBase*)new JsonNum(value);
+			data[size++] = (JsonBase *)new JsonNum(value);
 		}
 	}
 
-	void JsonArray::Push(const JsonStr& value)
+	void JsonArray::Push(const JsonStr &value)
 	{
 		if (size + 1 > rawSize)
 		{
@@ -421,7 +421,7 @@ namespace ehs
 			for (UInt_64 i = 0; i < size; ++i)
 				result[i] = data[i];
 
-			result[size++] = (JsonBase*)new JsonStr(value);
+			result[size++] = (JsonBase *)new JsonStr(value);
 
 			delete[] data;
 
@@ -429,11 +429,11 @@ namespace ehs
 		}
 		else
 		{
-			data[size++] = (JsonBase*)new JsonStr(value);
+			data[size++] = (JsonBase *)new JsonStr(value);
 		}
 	}
 
-	void JsonArray::Push(const Char_8* value, const UInt_64 size)
+	void JsonArray::Push(const Char_8 *value, const UInt_64 size)
 	{
 		if (this->size + 1 > rawSize)
 		{
@@ -443,7 +443,7 @@ namespace ehs
 			for (UInt_64 i = 0; i < this->size; ++i)
 				result[i] = data[i];
 
-			result[this->size++] = (JsonBase*)new JsonStr(Str_8(value, size));
+			result[this->size++] = (JsonBase *)new JsonStr(Str_8(value, size));
 
 			delete[] data;
 
@@ -451,11 +451,11 @@ namespace ehs
 		}
 		else
 		{
-			data[this->size++] = (JsonBase*)new JsonStr(Str_8(value, size));
+			data[this->size++] = (JsonBase *)new JsonStr(Str_8(value, size));
 		}
 	}
 
-	void JsonArray::Push(const Str_8& value)
+	void JsonArray::Push(const Str_8 &value)
 	{
 		if (this->size + 1 > rawSize)
 		{
@@ -465,7 +465,7 @@ namespace ehs
 			for (UInt_64 i = 0; i < this->size; ++i)
 				result[i] = data[i];
 
-			result[this->size++] = (JsonBase*)new JsonStr(value);
+			result[this->size++] = (JsonBase *)new JsonStr(value);
 
 			delete[] data;
 
@@ -473,7 +473,7 @@ namespace ehs
 		}
 		else
 		{
-			data[this->size++] = (JsonBase*)new JsonStr(value);
+			data[this->size++] = (JsonBase *)new JsonStr(value);
 		}
 	}
 
@@ -482,7 +482,7 @@ namespace ehs
 		if (rawSize - --size >= extra * 2)
 			rawSize -= extra;
 
-		JsonBase** result = new JsonBase*[rawSize];
+		JsonBase **result = new JsonBase*[rawSize];
 		for (UInt_64 i = 0; i < size; ++i)
 			result[i] = data[i];
 

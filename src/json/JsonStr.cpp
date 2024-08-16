@@ -13,17 +13,17 @@ namespace ehs
 
 	}
 
-	JsonStr::JsonStr(const Char_8* value, const UInt_64 size)
+	JsonStr::JsonStr(const Char_8 *value, const UInt_64 size)
 			: JsonBase(JsonType::STR), value(value, size)
 	{
 	}
 
-	JsonStr::JsonStr(JsonStr&& js) noexcept
+	JsonStr::JsonStr(JsonStr &&js) noexcept
 		: JsonBase(js), value(std::move(js.value))
 	{
 	}
 
-	JsonStr& JsonStr::operator=(JsonStr&& js) noexcept
+	JsonStr& JsonStr::operator=(JsonStr &&js) noexcept
 	{
 		if (this == &js)
 			return *this;
@@ -40,7 +40,7 @@ namespace ehs
 		return value;
 	}
 
-	JsonStr::operator Str_8&()
+	JsonStr::operator Str_8 &()
 	{
 		return value;
 	}

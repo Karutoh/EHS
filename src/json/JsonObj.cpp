@@ -79,12 +79,7 @@ namespace ehs
 		return *this;
 	}
 
-	JsonObj::operator const JsonVar*() const
-	{
-		return vars;
-	}
-
-	JsonObj::operator JsonVar*()
+	JsonObj::operator JsonVar*() const
 	{
 		return vars;
 	}

@@ -21,14 +21,16 @@ namespace ehs
 		JsonType type;
 
 	public:
+		virtual ~JsonBase() = default;
+
 		JsonBase();
 
-		JsonBase(const JsonType type);
+		JsonBase(JsonType type);
 
 		JsonBase(const JsonBase& base) = default;
 
 		JsonType GetType() const;
 
-		virtual Str_8 ToStr(const UInt_64 level, const bool compact) const;
+		virtual Str_8 ToStr(UInt_64 level, bool compact) const;
 	};
 }
