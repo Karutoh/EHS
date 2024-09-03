@@ -44,6 +44,11 @@ namespace ehs
 	{
 	}
 
+	UInt_64 BaseAudioDevice::SendStream(void *data, UInt_64 size)
+	{
+		return 0;
+	}
+
 	UInt_64 BaseAudioDevice::GetAvailFrames() const
 	{
 		return 0;

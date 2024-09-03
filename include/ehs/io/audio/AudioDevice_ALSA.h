@@ -3,14 +3,32 @@
 #include "ehs/EHS.h"
 #include "BaseAudioDevice.h"
 
-#include <alsa/asoundlib.h>
+#include <spa/param/audio/format-utils.h>
+#include <pipewire/pipewire.h>
+#include <pipewire/loop.h>
+#include <pipewire/context.h>
+#include <pipewire/stream.h>
+#include <pipewire/keys.h>
 
 namespace ehs
 {
 	class EHS_LIB_IO AudioDevice : public BaseAudioDevice
 	{
 	private:
-		snd_pcm_t* hdl;
+		static Array<AudioDevice> devices;
+		static AudioDevice defOut;
+		static AudioDevice defIn;
+
+		UInt_32 id;
+		Str_8 name;
+		pw_loop *loop;
+		pw_context *context;
+		pw_core *core;
+		pw_stream *stream;
+
+		static void RegistryEventGlobal(void *user_data, UInt_32 id, UInt_32 permissions, const char *type, UInt_32 version, const spa_dict *props);
+
+		static void RegistryEventGlobalRemove(void *user_data, UInt_32 id);
 
 	public:
 		~AudioDevice() override;
@@ -31,16 +49,12 @@ namespace ehs
 
 		void CloseStream() override;
 
-		UInt_64 GetAvailFrames() const override;
-
-		Byte* Map(UInt_64* offset, UInt_64* frames) override;
-
-		void UnMap(const UInt_64 offset, const UInt_64 frames) override;
+		UInt_64 SendStream(void *data, UInt_64 size) override;
 
 		bool IsValid() const override;
 
-		static AudioDevice GetDefault(const AudioDeviceType type);
+		static AudioDevice GetDefault(AudioDeviceType type);
 
-		static Array<AudioDevice> Get(const AudioDeviceType type, const AudioDeviceState state);
+		static Array<AudioDevice> Get(AudioDeviceType type, AudioDeviceState state);
 	};
 }

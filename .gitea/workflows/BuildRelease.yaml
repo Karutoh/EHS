@@ -19,7 +19,7 @@ jobs:
       - name: Building/Compiling/Installing Project
         run: |
           cd ${{ gitea.workspace }}
-          cmake -A x64 -DCMAKE_BUILD_TYPE=Release --preset=default .
+          cmake -A x64 -DCMAKE_BUILD_TYPE=Release .
           cd build
           cmake --build . --config Release
           cmake --install .
