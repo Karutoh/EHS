@@ -3,16 +3,15 @@
 #include "ehs/EHS.h"
 #include "BaseAudioDevice.h"
 
-#include <spa/param/audio/format-utils.h>
 #include <pipewire/pipewire.h>
 #include <pipewire/loop.h>
 #include <pipewire/context.h>
 #include <pipewire/stream.h>
-#include <pipewire/keys.h>
+#include <spa/param/audio/format-utils.h>
 
 namespace ehs
 {
-	class EHS_LIB_IO AudioDevice : public BaseAudioDevice
+	class EHS_LIB_IO AudioDevice final : public BaseAudioDevice
 	{
 	private:
 		static Array<AudioDevice> devices;
@@ -24,11 +23,14 @@ namespace ehs
 		pw_loop *loop;
 		pw_context *context;
 		pw_core *core;
-		pw_stream *stream;
+		pw_stream *input;
+		pw_stream *output;
 
-		static void RegistryEventGlobal(void *user_data, UInt_32 id, UInt_32 permissions, const char *type, UInt_32 version, const spa_dict *props);
+		static void RegistryEventGlobal(void *data, UInt_32 id, UInt_32 permissions, const char *type, UInt_32 version, const spa_dict *props);
 
-		static void RegistryEventGlobalRemove(void *user_data, UInt_32 id);
+		static void RegistryEventGlobalRemove(void *data, UInt_32 id);
+
+		static void OnParamChanged(void *data, UInt_32 id, const spa_pod *param);
 
 	public:
 		~AudioDevice() override;
@@ -43,18 +45,23 @@ namespace ehs
 
 		AudioDevice& operator=(const AudioDevice& device);
 
-		void Release() override;
-
 		void OpenStream() override;
 
 		void CloseStream() override;
 
-		UInt_64 SendStream(void *data, UInt_64 size) override;
+		UInt_64 SendStream(const void *data, UInt_64 size) override;
+
+		UInt_64 ReceiveStream(void *data, UInt_64 size) override;
+
+		bool IsStreaming() const override;
 
 		bool IsValid() const override;
 
 		static AudioDevice GetDefault(AudioDeviceType type);
 
 		static Array<AudioDevice> Get(AudioDeviceType type, AudioDeviceState state);
+
+	private:
+		Str_8 GetCategory() const;
 	};
 }

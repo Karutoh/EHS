@@ -3,14 +3,14 @@
 namespace ehs
 {
 	BaseAudioDevice::BaseAudioDevice()
-		: type(AudioDeviceType::ALL), dataType(DataType::SINT_8), bitDepth(0), sampleRate(0), channels(0),
-		period(20000), latency(150000), maxFrames(0), streaming(false)
+		: type(AudioDeviceType::ALL), dataType(DataType::SINT_8), byteDepth(0), sampleRate(0), channels(0),
+		period(20000), latency(150000), maxFrames(0)
     {
     }
 
 	BaseAudioDevice::BaseAudioDevice(const BaseAudioDevice& device)
-		: type(device.type), dataType(device.dataType), bitDepth(device.bitDepth), sampleRate(device.sampleRate),
-		channels(device.channels), period(device.period), latency(device.latency), maxFrames(0), streaming(false)
+		: type(device.type), dataType(device.dataType), byteDepth(device.byteDepth), sampleRate(device.sampleRate),
+		channels(device.channels), period(device.period), latency(device.latency), maxFrames(0)
     {
     }
 
@@ -21,20 +21,15 @@ namespace ehs
 
 		type = device.type;
 		dataType = device.dataType;
-		bitDepth = device.bitDepth;
+		byteDepth = device.byteDepth;
 		sampleRate = device.sampleRate;
 		channels = device.channels;
 		period = device.period;
 		latency = device.latency;
 		maxFrames = device.maxFrames;
-		streaming = false;
 
         return *this;
     }
-
-	void BaseAudioDevice::Release()
-	{
-	}
 
 	void BaseAudioDevice::OpenStream()
 	{
@@ -44,37 +39,43 @@ namespace ehs
 	{
 	}
 
-	UInt_64 BaseAudioDevice::SendStream(void *data, UInt_64 size)
+	UInt_64 BaseAudioDevice::SendStream(const void *data, const UInt_64 size)
 	{
 		return 0;
 	}
 
-	UInt_64 BaseAudioDevice::GetAvailFrames() const
+	UInt_64 BaseAudioDevice::ReceiveStream(void *data, const UInt_64 size)
 	{
 		return 0;
 	}
 
-	Byte* BaseAudioDevice::Map(UInt_64* offset, UInt_64* frames)
+	void BaseAudioDevice::BridgeStreams(const UInt_64 bufferSize)
 	{
-		return nullptr;
+		Byte* buffer = new Byte[bufferSize];
+
+		UInt_64 result = ReceiveStream(buffer, bufferSize);
+		while (result < bufferSize)
+			result += ReceiveStream(&buffer[result], bufferSize - result);
+
+		result -= SendStream(buffer, result);
+		while (result)
+			result -= SendStream(&buffer[bufferSize - result], result);
+
+		delete[] buffer;
 	}
 
-	void BaseAudioDevice::UnMap(const UInt_64 offset, const UInt_64 frames)
-	{
-	}
-
-    AudioDeviceType BaseAudioDevice::GetType() const
+	AudioDeviceType BaseAudioDevice::GetType() const
     {
         return type;
     }
 
 	void BaseAudioDevice::SetDataType(const DataType newDataType)
 	{
-		if (streaming)
+		if (IsStreaming())
 			return;
 
 		dataType = newDataType;
-		bitDepth = ToBitDepth(newDataType);
+		byteDepth = ToByteDepth(newDataType);
 	}
 
 	DataType BaseAudioDevice::GetDataType() const
@@ -84,17 +85,17 @@ namespace ehs
 
 	UInt_8 BaseAudioDevice::GetByteDepth() const
 	{
-		return bitDepth / 8;
+		return byteDepth;
 	}
 
 	UInt_16 BaseAudioDevice::GetBitDepth() const
 	{
-		return bitDepth;
+		return byteDepth * 8;
 	}
 
 	void BaseAudioDevice::SetSampleRate(const UInt_32 newSampleRate)
 	{
-		if (streaming)
+		if (IsStreaming())
 			return;
 
 		sampleRate = newSampleRate;
@@ -107,7 +108,7 @@ namespace ehs
 
 	void BaseAudioDevice::SetChannels(const UInt_32 newChannels)
 	{
-		if (streaming)
+		if (IsStreaming())
 			return;
 
 		channels = newChannels;
@@ -120,12 +121,12 @@ namespace ehs
 
 	UInt_32 BaseAudioDevice::GetFrameSize() const
 	{
-		return bitDepth / 8 * channels;
+		return byteDepth * channels;
 	}
 
 	void BaseAudioDevice::SetPeriod(const UInt_32 newPeriod)
 	{
-		if (streaming)
+		if (IsStreaming())
 			return;
 
 		period = newPeriod;
@@ -138,7 +139,7 @@ namespace ehs
 
 	void BaseAudioDevice::SetLatency(const UInt_32 newLatency)
 	{
-		if (streaming)
+		if (IsStreaming())
 			return;
 
 		latency = newLatency;
@@ -156,7 +157,7 @@ namespace ehs
 
 	bool BaseAudioDevice::IsStreaming() const
 	{
-		return streaming;
+		return false;
 	}
 
 	bool BaseAudioDevice::IsValid() const
