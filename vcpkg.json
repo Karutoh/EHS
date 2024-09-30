@@ -1,5 +1,5 @@
 {
-  "name": "EHS",
+  "name": "ehs",
   "version": "1.0",
   "dependencies": [
     "zlib",
