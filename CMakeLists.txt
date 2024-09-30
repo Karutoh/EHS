@@ -259,11 +259,6 @@ if (IS_OS_LINUX)
     target_include_directories(EHS_Stc PRIVATE ${PIPEWIRE_INCLUDE_DIRS})
     target_include_directories(EHS_Dyn PRIVATE ${PIPEWIRE_INCLUDE_DIRS})
 elseif (IS_OS_WINDOWS)
-    if(NOT DEFINED CMAKE_TOOLCHAIN_FILE)
-        set(CMAKE_TOOLCHAIN_FILE "$ENV{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
-                CACHE STRING "Vcpkg toolchain file")
-    endif()
-
     set(CMAKE_INSTALL_PREFIX "${USER_HOME_DIRECTORY}/EHS")
     install(TARGETS EHS_Dyn LIBRARY DESTINATION "lib")
     install(TARGETS EHS_Dyn RUNTIME DESTINATION "bin")
