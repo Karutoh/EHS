@@ -20,9 +20,9 @@ jobs:
         run: |
           cd ${{ gitea.workspace }}
           vcpkg install
-          cmake -A x64 -DCMAKE_BUILD_TYPE=Release .
-          ls
+          mkdir build
           cd build
+          cmake -A x64 -DCMAKE_BUILD_TYPE=Release ..
           cmake --build . --config Release
           cmake --install .
 
