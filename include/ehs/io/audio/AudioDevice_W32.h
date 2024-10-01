@@ -33,8 +33,6 @@ namespace ehs
 
 		AudioDevice& operator=(const AudioDevice& device);
 
-		void Release() override;
-
 		void OpenStream() override;
 
 		void CloseStream() override;
@@ -56,6 +54,8 @@ namespace ehs
 		Str_16 GetName_16() const;
 
 		Str_8 GetName_8() const;
+
+        bool IsStreaming() const override;
 
 		bool IsValid() const override;
 

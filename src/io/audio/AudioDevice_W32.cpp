@@ -68,34 +68,6 @@ namespace ehs
 		return *this;
 	}
 
-	void AudioDevice::Release()
-	{
-		if (captureClient)
-		{
-			captureClient->Release();
-			captureClient = nullptr;
-		}
-
-		if (playbackClient)
-		{
-			playbackClient->Release();
-			playbackClient = nullptr;
-		}
-
-		if (hdl)
-		{
-			HRESULT r = client->Stop();
-			if (FAILED(r))
-			{
-				EHS_LOG_INT(LogType::ERR, 0, "Failed to stop audio with error #" + Str_8::FromNum(r) + ".");
-				return;
-			}
-
-			hdl->Release();
-			hdl = nullptr;
-		}
-	}
-
 	void AudioDevice::OpenStream()
 	{
 		if (streaming)
@@ -298,7 +270,7 @@ namespace ehs
 
 	void AudioDevice::CloseStream()
 	{
-		if (!streaming)
+		if (!IsStreaming())
 			return;
 
 		if (playbackClient)
@@ -324,14 +296,15 @@ namespace ehs
 
 			client->Release();
 			client = nullptr;
-		}
 
-		streaming = false;
+            hdl->Release();
+            hdl = nullptr;
+		}
 	}
 
 	UInt_64 AudioDevice::GetAvailFrames() const
 	{
-		if (!IsValid() || !streaming)
+		if (!IsValid() || !IsStreaming())
 			return 0;
 
 		UInt_32 sampleSize = 0;
@@ -482,6 +455,11 @@ namespace ehs
 	Str_8 AudioDevice::GetName_8() const
 	{
 		return UTF::To_8(GetName_16());
+	}
+
+	bool AudioDevice::IsStreaming() const
+	{
+          return hdl && client && (playbackClient || captureClient);
 	}
 
 	bool AudioDevice::IsValid() const
