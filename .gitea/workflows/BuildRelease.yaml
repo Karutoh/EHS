@@ -80,8 +80,9 @@ jobs:
 
       - name: Creating Appropriate Directories
         run: |
+          cd ${{ gitea.workspace }}
           mkdir bin
-          mv libEHS_Dyn.so
+          mv libEHS_Dyn.so bin
           mv StrToHash bin
           mkdir lib
           mv libEHS_Stc.a lib
@@ -123,8 +124,9 @@ jobs:
 
       - name: Creating Appropriate Directories
         run: |
+          cd ${{ gitea.workspace }}
           mkdir bin
-          mv libEHS_Dyn.so
+          mv libEHS_Dyn.so bin
           mv StrToHash bin
           mkdir lib
           mv libEHS_Stc.a lib
