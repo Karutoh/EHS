@@ -1,11 +1,11 @@
-#include "ehs/io/socket/ehc/NetSystem.h"
+#include "ehs/io/socket/ehc/NetSys.h"
 #include "ehs/io/socket/EHC.h"
 #include "ehs/io/socket/ehc/NetEnd.h"
 #include "ehs/io/socket/ehc/NetOp.h"
 
 namespace ehs
 {
-	NetSystem::~NetSystem()
+	NetSys::~NetSys()
 	{
 		for (UInt_64 i = 0; i < ops.Size(); ++i)
 			delete ops[i];
@@ -13,28 +13,28 @@ namespace ehs
 		ops.Clear();
 	}
 
-	NetSystem::NetSystem()
+	NetSys::NetSys()
 		: hashId(0)
 	{
 	}
 
-	NetSystem::NetSystem(Str_8 id)
+	NetSys::NetSys(Str_8 id)
 		: hashId(id.Hash_64()), id((Str_8&&)id)
 	{
 	}
 
-	NetSystem::NetSystem(NetSystem&& sys) noexcept
+	NetSys::NetSys(NetSys&& sys) noexcept
 		: hashId(sys.hashId), id((Str_8&&)sys.id), ops((Array<NetOp*>&&)sys.ops)
 	{
 		sys.hashId = 0;
 	}
 
-	NetSystem::NetSystem(const NetSystem& sys)
+	NetSys::NetSys(const NetSys& sys)
 		: hashId(sys.hashId), id(sys.id)
 	{
 	}
 
-	NetSystem& NetSystem::operator=(NetSystem&& sys) noexcept
+	NetSys& NetSys::operator=(NetSys&& sys) noexcept
 	{
 		if (this == &sys)
 			return *this;
@@ -48,7 +48,7 @@ namespace ehs
 		return *this;
 	}
 
-	NetSystem& NetSystem::operator=(const NetSystem& sys)
+	NetSys& NetSys::operator=(const NetSys& sys)
 	{
 		if (this == &sys)
 			return *this;
@@ -60,17 +60,17 @@ namespace ehs
 		return *this;
 	}
 
-	Str_8 NetSystem::GetId() const
+	Str_8 NetSys::GetId() const
 	{
 		return id;
 	}
 
-	UInt_64 NetSystem::GetHashId() const
+	UInt_64 NetSys::GetHashId() const
 	{
 		return hashId;
 	}
 
-	bool NetSystem::HasOperation(const UInt_64 hashId) const
+	bool NetSys::HasOperation(const UInt_64 hashId) const
 	{
 		for (UInt_64 i = 0; i < ops.Size(); ++i)
 			if (ops[i]->GetHashId() == hashId)
@@ -79,7 +79,7 @@ namespace ehs
 		return false;
 	}
 
-	bool NetSystem::AddOperation(NetOp* op)
+	bool NetSys::AddOperation(NetOp* op)
 	{
 		if (HasOperation(op->GetHashId()))
 			return false;
@@ -89,7 +89,7 @@ namespace ehs
 		return true;
 	}
 
-	void NetSystem::Execute(EHC *ehc, NetEnd *endpoint, const UInt_64 hashId, Serializer<UInt_64> &payload)
+	void NetSys::Execute(EHC *ehc, NetEnd *endpoint, const UInt_64 hashId, Serializer<UInt_64> &payload)
 	{
 		for (UInt_64 i = 0; i < ops.Size(); ++i)
 		{

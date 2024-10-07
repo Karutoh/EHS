@@ -1,32 +1,32 @@
-#include "ehs/io/socket/ehc/Fragments.h"
+#include "ehs/io/socket/ehc/NetFrags.h"
 
 namespace ehs
 {
-	Fragments::~Fragments()
+	NetFrags::~NetFrags()
 	{
 		delete[] data;
 	}
 
-	Fragments::Fragments()
+	NetFrags::NetFrags()
 		: data(nullptr), size(0)
 	{
 	}
 
-	Fragments::Fragments(const Header &header, const Serializer<UInt_64> &payload)
+	NetFrags::NetFrags(const Header &header, const Serializer<UInt_64> &payload)
 		: header(header), data(new Serializer<UInt_64>[header.fragments]), size(header.fragments)
 	{
         this->header.fragment = 0;
 		data[header.fragment] = payload;
 	}
 
-	Fragments::Fragments(const Header &header, const UInt_64 size)
+	NetFrags::NetFrags(const Header &header, const UInt_64 size)
 		: header(header), data(new Serializer<UInt_64>[size]), size(size)
 	{
         this->header.fragments = size;
         this->header.fragment = 0;
 	}
 
-	Fragments::Fragments(Fragments &&frags) noexcept
+	NetFrags::NetFrags(NetFrags &&frags) noexcept
 		: header(frags.header), data(frags.data), size(frags.size)
 	{
 		frags.header = {};
@@ -34,14 +34,14 @@ namespace ehs
 		frags.size = 0;
 	}
 
-	Fragments::Fragments(const Fragments &frags)
+	NetFrags::NetFrags(const NetFrags &frags)
 		: header(frags.header), data(new Serializer<UInt_64>[frags.size]), size(frags.size)
 	{
 		for (UInt_64 i = 0; i < size; ++i)
 			data[i] = frags.data[i];
 	}
 
-	Fragments &Fragments::operator=(Fragments &&frags) noexcept
+	NetFrags &NetFrags::operator=(NetFrags &&frags) noexcept
 	{
 		if (this == &frags)
 			return *this;
@@ -60,7 +60,7 @@ namespace ehs
 		return *this;
 	}
 
-	Fragments &Fragments::operator=(const Fragments &frags)
+	NetFrags &NetFrags::operator=(const NetFrags &frags)
 	{
 		if (this == &frags)
 			return *this;
@@ -75,22 +75,22 @@ namespace ehs
 		return *this;
 	}
 
-	Fragments::operator Serializer<UInt_64> *() const
+	NetFrags::operator Serializer<UInt_64> *() const
 	{
 		return data;
 	}
 
-	Header Fragments::GetHeader() const
+	Header NetFrags::GetHeader() const
 	{
 		return header;
 	}
 
-	UInt_64 Fragments::Size() const
+	UInt_64 NetFrags::Size() const
 	{
 		return size;
 	}
 
-	bool Fragments::IsComplete() const
+	bool NetFrags::IsComplete() const
 	{
 		for (UInt_64 i = 0; i < size; ++i)
 			if (!data[i].Size())
@@ -99,7 +99,7 @@ namespace ehs
 		return true;
 	}
 
-	Packet Fragments::Combine() const
+	Packet NetFrags::Combine() const
 	{
         UInt_64 rSize = 0;
         for (UInt_64 i = 0; i < size; ++i)

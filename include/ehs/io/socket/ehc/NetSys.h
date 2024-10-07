@@ -1,8 +1,8 @@
 #pragma once
 
-#include <ehs/Str.h>
-#include <ehs/Array.h>
-#include <ehs/Serializer.h>
+#include "ehs/Str.h"
+#include "ehs/Array.h"
+#include "ehs/Serializer.h"
 
 namespace ehs
 {
@@ -10,7 +10,7 @@ namespace ehs
 	class NetEnd;
 	class NetOp;
 
-	class NetSystem
+	class NetSys
 	{
 	private:
 		friend class EHC;
@@ -20,19 +20,19 @@ namespace ehs
 		Array<NetOp*> ops;
 
 	public:
-		virtual ~NetSystem();
+		virtual ~NetSys();
 
-		NetSystem();
+		NetSys();
 
-		NetSystem(Str_8 id);
+		NetSys(Str_8 id);
 
-		NetSystem(NetSystem &&sys) noexcept;
+		NetSys(NetSys &&sys) noexcept;
 
-		NetSystem(const NetSystem &sys);
+		NetSys(const NetSys &sys);
 
-		NetSystem &operator=(NetSystem &&sys) noexcept;
+		NetSys &operator=(NetSys &&sys) noexcept;
 
-		NetSystem &operator=(const NetSystem &sys);
+		NetSys &operator=(const NetSys &sys);
 
 		Str_8 GetId() const;
 

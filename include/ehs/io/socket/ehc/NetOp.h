@@ -1,18 +1,18 @@
 #pragma once
 
-#include <ehs/Str.h>
-#include <ehs/Serializer.h>
+#include "ehs/Str.h"
+#include "ehs/Serializer.h"
 
 namespace ehs
 {
 	class EHC;
-	class NetSystem;
+	class NetSys;
 	class NetEnd;
 
 	class NetOp
 	{
 	private:
-		friend class NetSystem;
+		friend class NetSys;
 
 		UInt_64 hashId;
 		Str_8 id;
@@ -37,6 +37,6 @@ namespace ehs
 		UInt_64 GetHashId() const;
 
 	private:
-		virtual void Process(EHC *ehc, NetEnd *endpoint, NetSystem *sys, Serializer<UInt_64> &payload);
+		virtual void Process(EHC *ehc, NetEnd *endpoint, NetSys *sys, Serializer<UInt_64> &payload);
 	};
 }

@@ -1,7 +1,7 @@
 #include "ehs/io/socket/ehc/NetOp.h"
 #include "ehs/io/socket/EHC.h"
 #include "ehs/io/socket/ehc/NetEnd.h"
-#include "ehs/io/socket/ehc/NetSystem.h"
+#include "ehs/io/socket/ehc/NetSys.h"
 
 namespace ehs
 {
@@ -60,7 +60,7 @@ namespace ehs
 		return hashId;
 	}
 
-	void NetOp::Process(EHC *ehc, NetEnd *endpoint, NetSystem *sys, Serializer<UInt_64> &payload)
+	void NetOp::Process(EHC *ehc, NetEnd *endpoint, NetSys *sys, Serializer<UInt_64> &payload)
 	{
 	}
 }

@@ -1,6 +1,6 @@
 #pragma once
 
-#include <ehs/Serializer.h>
+#include "ehs/Serializer.h"
 
 namespace ehs
 {
@@ -20,7 +20,7 @@ namespace ehs
 
 	struct Header
 	{
-		bool encrypted = true;
+		UInt_64 encHashId = 0;
 		UInt_64 id = 0;
 		UInt_64 fragments = 0;
 		UInt_64 fragment = 0;
@@ -45,10 +45,10 @@ namespace ehs
     };
 }
 
-#ifndef COMMS_IPV4_PAYLOAD
-	#define COMMS_IPV4_PAYLOAD (EHS_IPV4_UDP_PAYLOAD - (UInt_16)sizeof(Header))
+#ifndef EHC_IPV4_PAYLOAD
+	#define EHC_IPV4_PAYLOAD (EHS_IPV4_UDP_PAYLOAD - (UInt_16)sizeof(Header))
 #endif
 
-#ifndef COMMS_IPV6_PAYLOAD
-	#define COMMS_IPV6_PAYLOAD (EHS_IPV6_UDP_PAYLOAD - (UInt_16)sizeof(Header))
+#ifndef EHC_IPV6_PAYLOAD
+	#define EHC_IPV6_PAYLOAD (EHS_IPV6_UDP_PAYLOAD - (UInt_16)sizeof(Header))
 #endif
