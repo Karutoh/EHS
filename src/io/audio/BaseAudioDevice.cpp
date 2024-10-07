@@ -1,5 +1,5 @@
 #include "ehs/io/audio/BaseAudioDevice.h"
-#include "ehs/log.h"
+#include "ehs/Log.h"
 
 namespace ehs
 {
