@@ -52,7 +52,9 @@ namespace ehs
 
     	virtual UInt_64 ReceiveStream(void *data, UInt_64 size);
 
-    	void BridgeStreams(UInt_64 bufferSize);
+		void BridgeStreams(BaseAudioDevice *input, UInt_64 frameBufferSize);
+
+    	void BridgeStreams(UInt_64 frameBufferSize);
 
         AudioDeviceType GetType() const;
 

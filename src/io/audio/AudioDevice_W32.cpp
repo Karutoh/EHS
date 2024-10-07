@@ -341,6 +341,8 @@ namespace ehs
 			return 0;
 		}
 
+		Util::Copy(buffer, data, frameSize * byteDepth * channels);
+
 		r = playbackClient->ReleaseBuffer(frameSize, 0);
 		if (r == AUDCLNT_E_DEVICE_INVALIDATED)
 		{

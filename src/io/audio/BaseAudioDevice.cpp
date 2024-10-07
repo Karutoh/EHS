@@ -1,4 +1,5 @@
 #include "ehs/io/audio/BaseAudioDevice.h"
+#include "ehs/log.h"
 
 namespace ehs
 {
@@ -49,19 +50,48 @@ namespace ehs
 		return 0;
 	}
 
-	void BaseAudioDevice::BridgeStreams(const UInt_64 bufferSize)
+	void BaseAudioDevice::BridgeStreams(BaseAudioDevice* input, UInt_64 frameBufferSize)
 	{
-		Byte* buffer = new Byte[bufferSize];
+		if (type != AudioDeviceType::OUTPUT)
+		{
+			EHS_LOG_INT(LogType::WARN, 0, "The current audio device object is not an output device.");
+			return;
+		}
 
-		UInt_64 result = ReceiveStream(buffer, bufferSize);
-		while (result < bufferSize)
-			result += ReceiveStream(&buffer[result], bufferSize - result);
+		if (input->type != AudioDeviceType::INPUT)
+		{
+			EHS_LOG_INT(LogType::WARN, 1, "The provided audio device is not an input device.");
+			return;
+		}
 
-		result -= SendStream(buffer, result);
+		Byte* buffer = new Byte[frameBufferSize * GetFrameSize()];
+
+		UInt_64 result = 0;
+		while (result < frameBufferSize)
+			result += input->ReceiveStream(&buffer[result * GetFrameSize()], frameBufferSize - result);
+
 		while (result)
-			result -= SendStream(&buffer[bufferSize - result], result);
+			result -= SendStream(&buffer[(frameBufferSize - result) * GetFrameSize()], result);
 
 		delete[] buffer;
+
+		EHS_LOG_SUCCESS();
+	}
+
+	void BaseAudioDevice::BridgeStreams(const UInt_64 frameBufferSize)
+	{
+		Byte* buffer = new Byte[frameBufferSize * GetFrameSize()];
+
+		UInt_64 result = ReceiveStream(buffer, frameBufferSize);
+		while (result < frameBufferSize)
+			result += ReceiveStream(&buffer[result * GetFrameSize()], frameBufferSize - result);
+
+		while (result)
+			result -= SendStream(&buffer[(frameBufferSize - result) * GetFrameSize()], result);
+
+		delete[] buffer;
+
+		EHS_LOG_SUCCESS();
 	}
 
 	AudioDeviceType BaseAudioDevice::GetType() const
