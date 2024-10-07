@@ -81,9 +81,13 @@ namespace ehs
 
 		UInt_64 GetSampleCount() const;
 
+		UInt_8 GetFrameSize() const;
+
 		UInt_64 GetSize() const;
 
 		float GetLength() const;
+
+		Byte* GetFrame(UInt_64 frameIndex) const;
 
 		Array<Byte> FrameAsMono(UInt_64 frameIndex) const;
 
