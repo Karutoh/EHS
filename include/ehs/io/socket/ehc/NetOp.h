@@ -5,7 +5,7 @@
 
 namespace ehs
 {
-	class EHC;
+	class NetChannel;
 	class NetSys;
 	class NetEnd;
 
@@ -37,6 +37,6 @@ namespace ehs
 		UInt_64 GetHashId() const;
 
 	private:
-		virtual void Process(EHC *ehc, NetEnd *endpoint, NetSys *sys, Serializer<UInt_64> &payload);
+		virtual void Process(NetChannel *channel, NetEnd *endpoint, NetSys *sys, Serializer<UInt_64> &payload);
 	};
 }

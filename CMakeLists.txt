@@ -134,7 +134,7 @@ set(EHS_SOURCES
 
         include/ehs/io/socket/ehc/NetUtils.h
         src/io/socket/EHC.cpp include/ehs/io/socket/EHC.h
-        src/io/socket/ehc/NetFrags.cpp include/ehs/io/socket/ehc/NetFrags.h
+        src/io/socket/ehc/NetFrag.cpp include/ehs/io/socket/ehc/NetFrag.h
         src/io/socket/ehc/NetEnd.cpp include/ehs/io/socket/ehc/NetEnd.h
         src/io/socket/ehc/NetSys.cpp include/ehs/io/socket/ehc/NetSys.h
         src/io/socket/ehc/NetOp.cpp include/ehs/io/socket/ehc/NetOp.h
@@ -185,8 +185,15 @@ set(EHS_SOURCES
     include/ehs/io/BaseDirectory.h
     src/io/BaseDirectory.cpp
     include/ehs/io/Directory.h
-        include/ehs/io/socket/ehc/NetEnc.h
-        src/io/socket/ehc/NetEnc.cpp
+    include/ehs/io/socket/ehc/NetEnc.h
+    src/io/socket/ehc/NetEnc.cpp
+    include/ehs/io/socket/ehc/NetChannel.h
+    src/io/socket/ehc/NetChannel.cpp
+    include/ehs/io/socket/ehc/NetServerCh.h
+    include/ehs/io/socket/ehc/NetClientCh.h
+    src/io/socket/ehc/NetClientCh.cpp
+    src/io/socket/ehc/NetServerCh.cpp
+        src/io/socket/ehc/NetUtils.cpp
 )
 
 if (IS_OS_WINDOWS)
