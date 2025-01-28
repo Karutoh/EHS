@@ -17,7 +17,9 @@ namespace ehs
 	public:
 		~NetServerCh() override;
 
-		NetServerCh(UInt_64 maxEndpoints = 0);
+		NetServerCh();
+
+		NetServerCh(Str_8 name, const Version &version, UInt_64 maxEndpoints);
 
 		NetServerCh(NetServerCh &&server) noexcept;
 

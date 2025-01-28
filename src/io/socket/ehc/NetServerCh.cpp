@@ -11,20 +11,25 @@ namespace ehs
 		Shutdown();
 	}
 
-	NetServerCh::NetServerCh(const UInt_64 maxEndpoints)
-		: maxEndpoints(maxEndpoints)
+	NetServerCh::NetServerCh()
+		: maxEndpoints(0)
+	{
+	}
+
+	NetServerCh::NetServerCh(Str_8 name, const Version &version, const UInt_64 maxEndpoints)
+		: NetChannel((Str_8 &&)name, version), maxEndpoints(maxEndpoints)
 	{
 	}
 
 	NetServerCh::NetServerCh(NetServerCh &&server) noexcept
-		: endpoints((Vector<NetEnd *> &&)server.endpoints), maxEndpoints(server.maxEndpoints)
+		: NetChannel((NetChannel &&)server), endpoints((Vector<NetEnd *> &&)server.endpoints), maxEndpoints(server.maxEndpoints)
 	{
 		for (UInt_64 i = 0; i < endpoints.Size(); i++)
 			endpoints[i]->owner = this;
 	}
 
 	NetServerCh::NetServerCh(const NetServerCh &server)
-		: maxEndpoints(server.maxEndpoints)
+		: NetChannel(server), maxEndpoints(server.maxEndpoints)
 	{
 	}
 
@@ -32,6 +37,8 @@ namespace ehs
 	{
 		if (this == &server)
 			return *this;
+
+		NetChannel::operator=((NetChannel &&)server);
 
 		Shutdown();
 
@@ -50,6 +57,8 @@ namespace ehs
 	{
 		if (this == &server)
 			return *this;
+
+		NetChannel::operator=(server);
 
 		Shutdown();
 
@@ -79,6 +88,11 @@ namespace ehs
 
 	void NetServerCh::OnEndpointActive(NetEnd *endpoint)
 	{
+	}
+
+	Serializer<UInt_64> NetServerCh::OnShutdown()
+	{
+		return {};
 	}
 
 	Serializer<UInt_64> OnShutdown()
