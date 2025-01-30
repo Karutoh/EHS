@@ -37,6 +37,6 @@ namespace ehs
 		UInt_64 GetHashId() const;
 
 	private:
-		virtual void Process(NetChannel *channel, NetEnd *endpoint, NetSys *sys, Serializer<UInt_64> &payload);
+		virtual void Execute(NetChannel *channel, NetEnd *issuer, NetSys *sys, Serializer<UInt_64> &payload);
 	};
 }
