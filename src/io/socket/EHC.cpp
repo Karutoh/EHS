@@ -270,58 +270,6 @@ namespace ehs
 		return true;
 	}
 
-	bool EHC::AddServer(NetServerCh *server)
-	{
-		if (HasServer(server->GetId()))
-			return false;
-
-		server->owner = this;
-
-		servers.Push(server);
-
-		return true;
-	}
-
-	bool EHC::AddClient(NetClientCh *client)
-	{
-		if (HasServer(client->GetId()))
-			return false;
-
-		client->owner = this;
-
-		clients.Push(client);
-
-		return true;
-	}
-
-	bool EHC::HasEncryption(UInt_64 encId) const
-	{
-		for (UInt_64 i = 0; i < encryptions.Size(); ++i)
-			if (encryptions[i]->GetId() == encId)
-				return true;
-
-		return false;
-	}
-
-	bool EHC::HasEncryption(const Str_8& encName) const
-	{
-		return HasEncryption(encName.Hash_64());
-	}
-
-	NetEnc* EHC::GetEncryption(UInt_64 encId) const
-	{
-		for (UInt_64 i = 0; i < encryptions.Size(); ++i)
-			if (encryptions[i]->GetId() == encId)
-				return encryptions[i];
-
-		return nullptr;
-	}
-
-	NetEnc* EHC::GetEncryption(const Str_8& encName) const
-	{
-		return GetEncryption(encName.Hash_64());
-	}
-
 	bool EHC::HasServer(const UInt_64 serverId) const
 	{
 		for (UInt_64 i = 0; i < servers.Size(); ++i)
@@ -334,6 +282,18 @@ namespace ehs
 	bool EHC::HasServer(const Str_8 &serverName) const
 	{
 		return HasServer(serverName.Hash_64());
+	}
+
+	bool EHC::AddServer(NetServerCh *server)
+	{
+		if (HasServer(server->GetId()))
+			return false;
+
+		server->owner = this;
+
+		servers.Push(server);
+
+		return true;
 	}
 
 	NetServerCh *EHC::GetServer(const UInt_64 serverId) const
@@ -364,6 +324,18 @@ namespace ehs
 		return HasClient(clientName.Hash_64());
 	}
 
+	bool EHC::AddClient(NetClientCh *client)
+	{
+		if (HasServer(client->GetId()))
+			return false;
+
+		client->owner = this;
+
+		clients.Push(client);
+
+		return true;
+	}
+
 	NetClientCh *EHC::GetClient(const UInt_64 clientId) const
 	{
 		for (UInt_64 i = 0; i < clients.Size(); ++i)
@@ -376,5 +348,33 @@ namespace ehs
 	NetClientCh *EHC::GetClient(const Str_8 &clientName) const
 	{
 		return GetClient(clientName.Hash_64());
+	}
+
+	bool EHC::HasEncryption(UInt_64 encId) const
+	{
+		for (UInt_64 i = 0; i < encryptions.Size(); ++i)
+			if (encryptions[i]->GetId() == encId)
+				return true;
+
+		return false;
+	}
+
+	bool EHC::HasEncryption(const Str_8& encName) const
+	{
+		return HasEncryption(encName.Hash_64());
+	}
+
+	NetEnc* EHC::GetEncryption(UInt_64 encId) const
+	{
+		for (UInt_64 i = 0; i < encryptions.Size(); ++i)
+			if (encryptions[i]->GetId() == encId)
+				return encryptions[i];
+
+		return nullptr;
+	}
+
+	NetEnc* EHC::GetEncryption(const Str_8& encName) const
+	{
+		return GetEncryption(encName.Hash_64());
 	}
 }
