@@ -1,28 +1,27 @@
 #include "ehs/io/socket/ehc/NetOp.h"
 #include "ehs/io/socket/EHC.h"
 #include "ehs/io/socket/ehc/NetEnd.h"
-#include "ehs/io/socket/ehc/NetSys.h"
 
 namespace ehs
 {
 	NetOp::NetOp()
-		: hashId(0)
+		: id(0)
 	{
 	}
 
-	NetOp::NetOp(Str_8 id)
-		: hashId(id.Hash_64()), id((Str_8 &&)id)
+	NetOp::NetOp(Str_8 name)
+		: id(name.Hash_64()), name((Str_8 &&)name)
 	{
 	}
 
 	NetOp::NetOp(NetOp&& op) noexcept
-		: hashId(op.hashId), id((Str_8 &&)op.id)
+		: id(op.id), name((Str_8 &&)op.name)
 	{
-		op.hashId = 0;
+		op.id = 0;
 	}
 
 	NetOp::NetOp(const NetOp &op)
-		: hashId(op.hashId), id(op.id)
+		: id(op.id), name(op.name)
 	{
 	}
 
@@ -31,10 +30,10 @@ namespace ehs
 		if (this == &op)
 			return *this;
 
-		hashId = op.hashId;
-		id = (Str_8 &&)op.id;
+		id = op.id;
+		name = (Str_8 &&)op.name;
 
-		op.hashId = 0;
+		op.id = 0;
 
 		return *this;
 	}
@@ -44,23 +43,23 @@ namespace ehs
 		if (this == &op)
 			return *this;
 
-		hashId = op.hashId;
 		id = op.id;
+		name = op.name;
 
 		return *this;
 	}
 
-	Str_8 NetOp::GetId() const
+	UInt_64 NetOp::GetId() const
 	{
 		return id;
 	}
 
-	UInt_64 NetOp::GetHashId() const
+	Str_8 NetOp::GetName() const
 	{
-		return hashId;
+		return name;
 	}
 
-	void NetOp::Process(EHC *ehc, NetEnd *endpoint, NetSys *sys, Serializer<UInt_64> &payload)
+	void NetOp::Execute(NetChannel *channel, NetEnd *endpoint, NetSys *sys, Serializer<UInt_64> &payload)
 	{
 	}
 }

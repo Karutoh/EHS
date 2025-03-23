@@ -23,7 +23,7 @@ namespace ehs
 
         SSL();
 
-		SSL(const AddrType type);
+		SSL(const IP type);
 
 		SSL(TCP&& tcp) noexcept;
 
