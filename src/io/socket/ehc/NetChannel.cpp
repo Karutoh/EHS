@@ -7,6 +7,16 @@
 namespace ehs
 {
 	const UInt_64 NetChannel::internalSys = Str_8::Hash_64("Internal");
+	const UInt_64 NetChannel::connectOp = Str_8::Hash_64("Connect");
+	const UInt_64 NetChannel::connectedOp = Str_8::Hash_64("Connected");
+	const UInt_64 NetChannel::rejectedOp = Str_8::Hash_64("Rejected");
+	const UInt_64 NetChannel::disconnectOp = Str_8::Hash_64("Disconnect");
+	const UInt_64 NetChannel::disconnectedOp = Str_8::Hash_64("Disconnected");
+	const UInt_64 NetChannel::statusUpdateOp = Str_8::Hash_64("StatusUpdate");
+	const UInt_64 NetChannel::pingOp = Str_8::Hash_64("Ping");
+	const UInt_64 NetChannel::pongOp = Str_8::Hash_64("Pong");
+	const UInt_64 NetChannel::latencyOp = Str_8::Hash_64("Latency");
+	const UInt_64 NetChannel::receivedOp = Str_8::Hash_64("Received");
 
 	NetChannel::~NetChannel()
 	{
@@ -128,10 +138,10 @@ namespace ehs
 
 	bool NetChannel::AddSystem(NetSys *sys)
 	{
-		if (sys->GetHashId() == internalSys)
+		if (sys->GetId() == internalSys)
 			return false;
 
-		if (HasSystem(sys->GetHashId()))
+		if (HasSystem(sys->GetId()))
 			return false;
 
 		systems.Push(sys);
@@ -153,31 +163,31 @@ namespace ehs
 	{
 	}
 
-	bool NetChannel::HasSystem(const UInt_64 sysHashId) const
+	bool NetChannel::HasSystem(const UInt_64 sysId) const
 	{
 		for (UInt_64 i = 0; i < systems.Size(); ++i)
-			if (systems[i]->GetHashId() == sysHashId)
+			if (systems[i]->GetId() == sysId)
 				return true;
 
 		return false;
 	}
 
-	bool NetChannel::HasSystem(const Str_8& sysId) const
+	bool NetChannel::HasSystem(const Str_8& sysName) const
 	{
-		return HasSystem(sysId.Hash_64());
+		return HasSystem(sysName.Hash_64());
 	}
 
-	NetSys* NetChannel::GetSystem(const UInt_64 sysHashId) const
+	NetSys* NetChannel::GetSystem(const UInt_64 sysId) const
 	{
 		for (UInt_64 i = 0; i < systems.Size(); ++i)
-			if (systems[i]->GetHashId() == sysHashId)
+			if (systems[i]->GetId() == sysId)
 				return systems[i];
 
 		return nullptr;
 	}
 
-	NetSys* NetChannel::GetSystem(const Str_8& sysId) const
+	NetSys* NetChannel::GetSystem(const Str_8& sysName) const
 	{
-		return GetSystem(sysId.Hash_64());
+		return GetSystem(sysName.Hash_64());
 	}
 }
