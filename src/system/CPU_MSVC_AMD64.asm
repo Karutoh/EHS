@@ -6,6 +6,7 @@ global ?GetExtFeatureBits_1@CPU@ehs@@SAIXZ
 global ?GetExtFeatureBits_2@CPU@ehs@@SAKXZ
 global ?GetExtFeatureBits_3@CPU@ehs@@SAKXZ
 global ?GetBrand@CPU@ehs@@SAXPEAD@Z
+global ?GetCacheLineSize@CPU@ehs@@SAEXZ
 
 section .text
     ?GetManufacturer@CPU@ehs@@SAXPEAD@Z:
@@ -121,6 +122,19 @@ section .text
         MOV DWORD [R8 + 36], EBX
         MOV DWORD [R8 + 40], ECX
         MOV DWORD [R8 + 44], EDX
+
+        POP RBX
+
+        RET
+
+    ?GetCacheLineSize@CPU@ehs@@SAEXZ:
+        PUSH RBX
+
+        MOV EAX, 0x80000006
+        CPUID
+
+        XOR EAX, EAX
+        MOV AL, CL
 
         POP RBX
 
