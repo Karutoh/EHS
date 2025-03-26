@@ -193,12 +193,10 @@ set(EHS_SOURCES
     include/ehs/io/socket/ehc/NetClientCh.h
     src/io/socket/ehc/NetClientCh.cpp
     src/io/socket/ehc/NetServerCh.cpp
-        src/io/socket/ehc/NetUtils.cpp
-        src/io/socket/BaseICMP.cpp
-        include/ehs/io/socket/ICMP_LNX.h
-        src/io/socket/ICMP_LNX.cpp
-        include/ehs/io/socket/ICMP.h
-        src/io/socket/ICMP_LNX.cpp
+    src/io/socket/ehc/NetUtils.cpp
+    include/ehs/io/socket/BaseICMP.h src/io/socket/BaseICMP.cpp
+    include/ehs/io/socket/ICMP_LNX.h src/io/socket/ICMP_LNX.cpp
+    include/ehs/io/socket/ICMP.h
 )
 
 if (IS_OS_WINDOWS)
@@ -262,8 +260,7 @@ endif()
 #message("${CMAKE_CXX_FLAGS}")
 
 add_library(EHS_Stc STATIC ${EHS_SOURCES})
-add_library(EHS_Dyn SHARED ${EHS_SOURCES}
-        include/ehs/io/socket/BaseICMP.h)
+add_library(EHS_Dyn SHARED ${EHS_SOURCES})
 add_executable(StrToHash src/StrToHash.cpp)
 
 target_compile_definitions(EHS_Dyn PRIVATE EHS_LIB_EXPORT)

@@ -1,8 +1,6 @@
 #include "ehs/io/socket/BaseICMP.h"
 #include "ehs/Serializer.h"
 
-#include <netinet/ip.h>
-
 namespace ehs
 {
 
