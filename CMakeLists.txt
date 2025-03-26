@@ -217,7 +217,6 @@ if (IS_OS_WINDOWS)
         include/ehs/io/socket/ICMP_W32.h src/io/socket/ICMP_W32.cpp
     )
 
-    add_link_options(-fno-exceptions -fno-rtti)
 elseif (IS_OS_LINUX)
     list(APPEND EHS_SOURCES
         src/io/socket/UDP_BSD.cpp include/ehs/io/socket/UDP_BSD.h
@@ -236,8 +235,6 @@ elseif (IS_OS_LINUX)
         src/io/Usb_LNX.cpp include/ehs/io/Usb_LNX.h
         include/ehs/io/socket/ICMP_LNX.h src/io/socket/ICMP_LNX.cpp
     )
-
-    add_compile_options(/EHs- /GR-)
 
     #set(LINUX_WINDOW_SYSTEM "Wayland" CACHE STRING "Linux Window System")
 
