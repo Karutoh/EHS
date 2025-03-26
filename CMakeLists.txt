@@ -132,12 +132,12 @@ set(EHS_SOURCES
     include/ehs/io/socket/TCP.h
     src/io/socket/SSL.cpp include/ehs/io/socket/SSL.h
 
-        include/ehs/io/socket/ehc/NetUtils.h
-        src/io/socket/EHC.cpp include/ehs/io/socket/EHC.h
-        src/io/socket/ehc/NetFrag.cpp include/ehs/io/socket/ehc/NetFrag.h
-        src/io/socket/ehc/NetEnd.cpp include/ehs/io/socket/ehc/NetEnd.h
-        src/io/socket/ehc/NetSys.cpp include/ehs/io/socket/ehc/NetSys.h
-        src/io/socket/ehc/NetOp.cpp include/ehs/io/socket/ehc/NetOp.h
+    include/ehs/io/socket/ehc/NetUtils.h
+    src/io/socket/EHC.cpp include/ehs/io/socket/EHC.h
+    src/io/socket/ehc/NetFrag.cpp include/ehs/io/socket/ehc/NetFrag.h
+    src/io/socket/ehc/NetEnd.cpp include/ehs/io/socket/ehc/NetEnd.h
+    src/io/socket/ehc/NetSys.cpp include/ehs/io/socket/ehc/NetSys.h
+    src/io/socket/ehc/NetOp.cpp include/ehs/io/socket/ehc/NetOp.h
 
     src/io/socket/rest/Twitch.cpp include/ehs/io/socket/rest/Twitch.h
     src/io/socket/rest/TwitchChat.cpp include/ehs/io/socket/rest/TwitchChat.h
@@ -214,7 +214,10 @@ if (IS_OS_WINDOWS)
         src/io/COM.cpp include/ehs/io/COM.h
         src/system/CPU_MSVC_AMD64.asm src/HRNG_MSVC.asm src/Math_MSVC_AMD64.asm
         src/io/Directory_W32.cpp include/ehs/io/Directory_W32.h
+        include/ehs/io/socket/ICMP_W32.h src/io/socket/ICMP_W32.cpp
     )
+
+    add_link_options(-fno-exceptions -fno-rtti)
 elseif (IS_OS_LINUX)
     list(APPEND EHS_SOURCES
         src/io/socket/UDP_BSD.cpp include/ehs/io/socket/UDP_BSD.h
@@ -233,6 +236,8 @@ elseif (IS_OS_LINUX)
         src/io/Usb_LNX.cpp include/ehs/io/Usb_LNX.h
         include/ehs/io/socket/ICMP_LNX.h src/io/socket/ICMP_LNX.cpp
     )
+
+    add_compile_options(/EHs- /GR-)
 
     #set(LINUX_WINDOW_SYSTEM "Wayland" CACHE STRING "Linux Window System")
 
