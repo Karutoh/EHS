@@ -55,6 +55,7 @@ jobs:
           files: |-
             ehs-windows-amd64.zip
           api_key: '${{secrets.RELEASE_TOKEN}}'
+          pre_release: false
 
   Linux-AMD64-Build:
     runs-on: linux-x86_64
@@ -100,6 +101,7 @@ jobs:
           files: |-
             ehs-linux-amd64.zip
           api_key: '${{secrets.RELEASE_TOKEN}}'
+          pre_release: false
 
   Linux-AARCH64-Build:
     runs-on: linux-aarch64
@@ -144,3 +146,4 @@ jobs:
           files: |-
             ehs-linux-aarch64.zip
           api_key: '${{secrets.RELEASE_TOKEN}}'
+          pre_release: false
