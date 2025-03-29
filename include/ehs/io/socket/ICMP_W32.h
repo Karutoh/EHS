@@ -19,7 +19,7 @@ namespace ehs
 	class ICMP : public BaseICMP
 	{
 	private:
-		Int_32 hdl;
+		Socket hdl;
 		sockaddr_in6 src;
 
 	public:
