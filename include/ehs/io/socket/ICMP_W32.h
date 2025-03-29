@@ -9,6 +9,13 @@
 
 namespace ehs
 {
+	struct PseudoICMPv6_Header
+	{
+		sockaddr_in6 src;
+		sockaddr_in6 dst;
+		UInt_32 length;
+	};
+
 	class ICMP : public BaseICMP
 	{
 	private:
