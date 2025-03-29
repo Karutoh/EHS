@@ -1,8 +1,6 @@
 #include "ehs/io/socket/BaseICMP.h"
 #include "ehs/Serializer.h"
 
-#include <netinet/ip.h>
-
 namespace ehs
 {
 
@@ -47,14 +45,24 @@ namespace ehs
 		return *this;
 	}
 
-	UInt_64 BaseICMP::Send(const Str_8 &address, ICMP_Header header, const Byte *data, UInt_64 size)
+	void BaseICMP::Release()
 	{
-		return 0;
 	}
 
-	UInt_64 BaseICMP::Receive(Str_8 &address, ICMP_Header header, Serializer<UInt_64> &data)
+	UInt_64 BaseICMP::Send(const Str_8 &address, ICMP_Header header, const Byte *data, UInt_64 size)
 	{
-		return 0;
+		if (GetVersion() == IP::V6)
+			return SendV6(address, header, data, size);
+
+		return SendV4(address, header, data, size);
+	}
+
+	UInt_64 BaseICMP::Receive(Str_8 &address, ICMP_Header &header, Serializer<UInt_64> &data)
+	{
+		if (GetVersion() == IP::V6)
+			return ReceiveV6(address, header, data);
+
+		return ReceiveV4(address, header, data);
 	}
 
 	void BaseICMP::SendEchoRequest(const Str_8 &address, ICMP_EchoRequest er, const Byte *data, UInt_64 size)
@@ -67,7 +75,7 @@ namespace ehs
 		}
 
 		ICMP_Header header = {
-			8,
+			version == IP::V6 ? (UInt_8)128 : (UInt_8)8,
 			0,
 			0
 		};
@@ -87,12 +95,17 @@ namespace ehs
 	{
 	}
 
+	IP BaseICMP::GetVersion() const
+	{
+		return version;
+	}
+
 	bool BaseICMP::IsValid() const
 	{
 		return false;
 	}
 
-	UInt_16 BaseICMP::ComputeChecksum(UInt_16 *buffer, Size length)
+	UInt_16 BaseICMP::ComputeChecksumV4(UInt_16 *buffer, Size length)
 	{
 		Size sum = 0;
 		while (length > 1)
@@ -108,5 +121,25 @@ namespace ehs
 		sum += (sum >> 16);
 
 		return (UInt_16)~sum;
+	}
+
+	UInt_64 BaseICMP::SendV6(const Str_8 &address, ICMP_Header header, const Byte *data, UInt_64 size)
+	{
+		return 0;
+	}
+
+	UInt_64 BaseICMP::SendV4(const Str_8 &address, ICMP_Header header, const Byte *data, UInt_64 size)
+	{
+		return 0;
+	}
+
+	UInt_64 BaseICMP::ReceiveV6(Str_8 &address, ICMP_Header &header, Serializer<UInt_64> &data) const
+	{
+		return 0;
+	}
+
+	UInt_64 BaseICMP::ReceiveV4(Str_8 &address, ICMP_Header &header, Serializer<UInt_64> &data) const
+	{
+		return 0;
 	}
 }
