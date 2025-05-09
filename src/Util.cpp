@@ -1,5 +1,9 @@
 #include "ehs/Util.h"
 
+#include "ehs/system/CPU.h"
+#include "ehs/system/AVX2.h"
+#include "ehs/system/AVX512.h"
+
 namespace ehs
 {
 	bool Util::Compare(const void* const a, const void* const b, const UInt_64 size)
@@ -11,7 +15,21 @@ namespace ehs
 
 		while (i < size)
 		{
-			if (remainder >= sizeof(UInt_64))
+			if (CPU::hasAVX512F && remainder >= 64)
+			{
+				if (!AVX512::CompareUnaligned((UInt_64*)&aBytes[i], (UInt_64*)&bBytes[i]))
+					return false;
+
+				i += 64;
+			}
+			else if (CPU::hasAVX2 && remainder >= 32)
+			{
+				if (!AVX2::CompareUnaligned((UInt_64*)&aBytes[i], (UInt_64*)&bBytes[i]))
+					return false;
+
+				i += 32;
+			}
+			else if (remainder >= sizeof(UInt_64))
 			{
 				if (*(UInt_64*)&aBytes[i] != *(UInt_64*)&bBytes[i])
 					return false;
