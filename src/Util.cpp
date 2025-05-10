@@ -15,21 +15,7 @@ namespace ehs
 
 		while (i < size)
 		{
-			if (CPU::hasAVX512F && remainder >= 64)
-			{
-				if (!AVX512::CompareUnaligned((UInt_64*)&aBytes[i], (UInt_64*)&bBytes[i]))
-					return false;
-
-				i += 64;
-			}
-			else if (CPU::hasAVX2 && remainder >= 32)
-			{
-				if (!AVX2::CompareUnaligned((UInt_64*)&aBytes[i], (UInt_64*)&bBytes[i]))
-					return false;
-
-				i += 32;
-			}
-			else if (remainder >= sizeof(UInt_64))
+			if (remainder >= sizeof(UInt_64))
 			{
 				if (*(UInt_64*)&aBytes[i] != *(UInt_64*)&bBytes[i])
 					return false;

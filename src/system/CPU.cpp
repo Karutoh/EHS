@@ -744,7 +744,7 @@ namespace ehs
     bool CPU::RetrieveAVX512F()
     {
         #ifdef EHS_ARCH_X64
-	            return GetExtFeatureBits_1() & 0b00000000000000001000000000000000;
+	            return GetExtFeatureBits_1() & 0b00000000000000010000000000000000;
         #else
 	            return false;
         #endif
