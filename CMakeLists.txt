@@ -51,6 +51,7 @@ set(EHS_SOURCES
     src/Color3.cpp include/ehs/Color3.h
     src/Version.cpp include/ehs/Version.h
     src/Base64.cpp include/ehs/Base64.h
+    src/SHA256.cpp include/ehs/SHA256.h
     src/Data.cpp include/ehs/Data.h
     src/Range.cpp include/ehs/Range.h
     src/Util.cpp include/ehs/Util.h
