@@ -38,6 +38,8 @@ This project does not fully follow the C++ standard.
 - Asynchronous Task System
 - URI Parsing
 - USB (WIP)
+- Base64
+- SHA256
 
 ### Supported Architectures
 - AMD64
