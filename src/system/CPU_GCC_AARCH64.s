@@ -1,0 +1,7 @@
+.global _ZN3ehs3CPU6RDTSCPEPNS_3TSCE
+
+.section .text
+	_ZN3ehs3CPU6RDTSCPEPNS_3TSCE:
+		MRS X1, CNTVCT_EL0
+		STR X1, [X0, #4]
+		RET
