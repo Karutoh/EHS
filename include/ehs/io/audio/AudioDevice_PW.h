@@ -25,6 +25,7 @@ namespace ehs
 		pw_core *core;
 		pw_stream *input;
 		pw_stream *output;
+		spa_hook paramsHook;
 
 		static void RegistryEventGlobal(void *data, UInt_32 id, UInt_32 permissions, const char *type, UInt_32 version, const spa_dict *props);
 

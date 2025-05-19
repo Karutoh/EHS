@@ -281,6 +281,8 @@ namespace ehs
 
 		//static Str_8 ToStr();
 
+		static UInt_64 RetrieveFreq_AARCH64();
+
         static UInt_64 RetrieveTSC_Freq();
 
         static UInt_64 CalculateTSC_Freq();

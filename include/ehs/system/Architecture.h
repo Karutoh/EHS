@@ -6,7 +6,7 @@
     #define EHS_64_BIT
 #elif defined(_M_ARM64) || defined(__aarch64__)
     #define EHS_LITTLE_ENDIAN
-    #define EHS_ARCH_ARM64
+    #define EHS_ARCH_AARCH64
     #define EHS_64_BIT
 #else
     #error Unsupported architecture.

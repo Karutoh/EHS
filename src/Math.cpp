@@ -51,7 +51,7 @@ namespace ehs
 			}
 
 			return result;
-		#elif defined(EHS_ARCH_ARM64)
+		#elif defined(EHS_ARCH_AARCH64)
 			return Sqrt_VFP4(from);
 		#endif
     }
@@ -74,7 +74,7 @@ namespace ehs
 			}
 
 			return result;
-		#elif defined(EHS_ARCH_ARM64)
+		#elif defined(EHS_ARCH_AARCH64)
 			return Sqrt_VFP4(from);
 		#endif
     }
