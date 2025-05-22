@@ -29,7 +29,7 @@ namespace ehs
     {
     }
 
-	SSL::SSL(const IP type)
+	SSL::SSL(const IP &type)
 		: TCP(type), ctx(nullptr), sslHdl(nullptr)
 	{
 		SSL::Initialize();
@@ -102,9 +102,14 @@ namespace ehs
 		if (bound)
 			return;
 
-		OpenSSL_add_ssl_algorithms();
-		SSL_load_error_strings();
-		ctx = SSL_CTX_new(TLS_server_method());
+		TCP::Bind(address, port);
+	}
+
+	void SSL::Listen()
+	{
+    	OpenSSL_add_ssl_algorithms();
+    	SSL_load_error_strings();
+    	ctx = SSL_CTX_new(TLS_server_method());
 
     	SSL_CTX_set_min_proto_version(ctx, TLS1_2_VERSION);
 
@@ -118,18 +123,20 @@ namespace ehs
     		SSL_CTX_set_ecdh_auto(ctx, 1);
 		#endif
 
-		sslHdl = SSL_new(ctx);
-		SSL_set_fd(sslHdl, hdl);
+    	sslHdl = SSL_new(ctx);
+    	SSL_set_fd(sslHdl, hdl);
 
-		TCP::Bind(address, port);
+		TCP::Listen();
 	}
 
-    SSL* SSL::Accept()
+	SSL* SSL::Accept()
     {
 		if (!bound)
 			return nullptr;
 
 		TCP* tcp = TCP::Accept();
+    	if (!tcp)
+    		return nullptr;
 
         SSL* client = new SSL(std::move(*tcp));
 
@@ -151,9 +158,6 @@ namespace ehs
 
     void SSL::Connect(const Str_8& address, const UInt_16 port)
     {
-		if (bound)
-			return;
-
 		TCP::Connect(address, port);
 
 		OpenSSL_add_ssl_algorithms();
@@ -192,8 +196,12 @@ namespace ehs
 		if (written <= 0)
 		{
 			int code = SSL_get_error(sslHdl, written);
-			ERR_print_errors_fp(stderr);
-			EHS_LOG_INT(LogType::ERR, 0, "Failed to send data with error #" + Str_8::FromNum(code) + ".");
+			if (code != SSL_ERROR_WANT_WRITE)
+			{
+				ERR_print_errors_fp(stderr);
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to send data with error #" + Str_8::FromNum(code) + ".");
+			}
+
 			return 0;
 		}
 
@@ -206,8 +214,12 @@ namespace ehs
 		if (received <= 0)
 		{
 			int code = SSL_get_error(sslHdl, received);
-			ERR_print_errors_fp(stderr);
-			EHS_LOG_INT(LogType::ERR, 0, "Failed to receive data with error #" + Str_8::FromNum(code) + ".");
+			if (code != SSL_ERROR_WANT_READ)
+			{
+				ERR_print_errors_fp(stderr);
+				EHS_LOG_INT(LogType::ERR, 0, "Failed to receive data with error #" + Str_8::FromNum(code) + ".");
+			}
+
 			return 0;
 		}
 

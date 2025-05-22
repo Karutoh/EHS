@@ -150,6 +150,8 @@ namespace ehs
 
 		virtual bool IsIPv6Only() const = 0;
 
+		virtual void SetReuse(const bool &enabled) = 0;
+
 		/// Retrieves whether or not this socket was initialized.
 		/// @returns The result.
 		virtual bool IsValid() const = 0;

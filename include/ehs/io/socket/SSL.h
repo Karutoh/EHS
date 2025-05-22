@@ -23,7 +23,7 @@ namespace ehs
 
         SSL();
 
-		SSL(const IP type);
+		SSL(const IP &type);
 
 		SSL(TCP&& tcp) noexcept;
 
@@ -38,6 +38,8 @@ namespace ehs
         void Release() override;
 
 		void Bind(const Str_8& address, unsigned short port) override;
+
+		void Listen() override;
 
         SSL* Accept() override;
 
