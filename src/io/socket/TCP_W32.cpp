@@ -406,6 +406,10 @@ namespace ehs
 		return result;
 	}
 
+	void TCP::SetReuse(const bool &value)
+    {
+    }
+
 	bool TCP::IsValid() const
 	{
 		return hdl != EHS_INVALID_SOCKET;

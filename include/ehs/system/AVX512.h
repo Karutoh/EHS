@@ -4,7 +4,7 @@
 
 namespace ehs
 {
-    class AVX512
+    class EHS_LIB_IO AVX512
     {
     public:
         /// Compares two unaligned 8 element vectors using 64-bit integers.

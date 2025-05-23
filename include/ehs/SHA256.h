@@ -3,7 +3,7 @@
 
 namespace ehs
 {
-    class SHA256
+    class EHS_LIB_IO SHA256
     {
     private:
         static UInt_32 ROTR(UInt_32 x, UInt_32 n);
