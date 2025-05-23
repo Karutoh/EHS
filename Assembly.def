@@ -1,0 +1,26 @@
+LIBRARY EHS_Dyn
+EXPORTS
+    ?GenerateSeed_u64@HRNG@ehs@@SA_KXZ
+    ?Generate_u64@HRNG@ehs@@SA_K_K0@Z
+    ?Generate_u64@HRNG@ehs@@SA_KXZ
+    ?GenerateSeed_s64@HRNG@ehs@@SA_JXZ
+    ?Generate_s64@HRNG@ehs@@SA_J_J0@Z
+    ?Generate_s64@HRNG@ehs@@SA_JXZ
+    ?GenerateSeed_u32@HRNG@ehs@@SAIXZ
+    ?Generate_u32@HRNG@ehs@@SAIII@Z
+    ?Generate_u32@HRNG@ehs@@SAIXZ
+    ?GenerateSeed_s32@HRNG@ehs@@SAHXZ
+    ?Generate_s32@HRNG@ehs@@SAHHH@Z
+    ?Generate_s32@HRNG@ehs@@SAHXZ
+    ?GenerateSeed_u16@HRNG@ehs@@SAIXZ
+    ?Generate_u16@HRNG@ehs@@SAGGG@Z
+    ?Generate_u16@HRNG@ehs@@SAGXZ
+    ?GenerateSeed_s16@HRNG@ehs@@SAFXZ
+    ?Generate_s16@HRNG@ehs@@SAFFF@Z
+    ?Generate_s16@HRNG@ehs@@SAFXZ
+    ?GenerateSeed_u8@HRNG@ehs@@SAEXZ
+    ?Generate_u8@HRNG@ehs@@SAEEE@Z
+    ?Generate_u8@HRNG@ehs@@SAEXZ
+    ?GenerateSeed_s8@HRNG@ehs@@SACXZ
+    ?Generate_s8@HRNG@ehs@@SACCC@Z
+    ?Generate_s8@HRNG@ehs@@SACXZ

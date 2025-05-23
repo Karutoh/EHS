@@ -4,7 +4,7 @@
 
 namespace ehs
 {
-    class AVX2
+    class EHS_LIB_IO AVX2
     {
     public:
         /// Compares two unaligned 4 element vectors using 64-bit integers.

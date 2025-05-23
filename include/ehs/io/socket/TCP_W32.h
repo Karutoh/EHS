@@ -84,6 +84,8 @@ namespace ehs
 
 		bool IsIPv6Only() const override;
 
+		void SetReuse(const bool &value) override;
+
 		bool IsValid() const override;
 
 	private:
