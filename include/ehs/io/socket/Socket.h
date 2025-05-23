@@ -41,6 +41,7 @@ namespace ehs
         TEXT_PLAIN,
         TEXT_HTML,
         TEXT_XML,
+    	IMG_X_ICON,
         NONE
     };
 

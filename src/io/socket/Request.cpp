@@ -264,6 +264,8 @@ namespace ehs
 			return "text/html";
 		case ContentType::TEXT_XML:
 			return "text/xml";
+		case ContentType::IMG_X_ICON:
+			return "image/x-icon";
 		default:
 			return "";
 		}
@@ -287,6 +289,8 @@ namespace ehs
 			return ContentType::TEXT_HTML;
 		else if (value == "text/xml")
 			return ContentType::TEXT_XML;
+		else if (value == "image/x-icon")
+			return ContentType::IMG_X_ICON;
 		else
 			return ContentType::NONE;
 	}
