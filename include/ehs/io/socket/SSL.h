@@ -42,17 +42,15 @@ namespace ehs
 
         void Release() override;
 
-		void Bind(const Str_8& address, unsigned short port) override;
-
 		void Listen() override;
 
         SSL* Accept() override;
 
-        void Connect(const Str_8& address, const UInt_16 port) override;
+        void Connect(Str_8 address, const UInt_16 &port) override;
 
-		UInt_64 Send(const Byte* const buffer, const UInt_32 size) override;
+		UInt_64 Send(const Byte* buffer, const UInt_32 size) override;
 
-		UInt_64 Receive(Byte* const buffer, const UInt_32 size) override;
+		UInt_64 Receive(Byte* buffer, const UInt_32 size) override;
 
 		void UseCertificate(const Char_8* data, const UInt_32 &size);
 

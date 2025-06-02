@@ -201,6 +201,8 @@ set(EHS_SOURCES
     src/io/socket/ehc/NetUtils.cpp
     include/ehs/io/socket/BaseICMP.h src/io/socket/BaseICMP.cpp
     include/ehs/io/socket/ICMP.h
+    src/io/socket/QueryVar.cpp include/ehs/io/socket/QueryVar.h
+    src/io/socket/HeaderVar.cpp include/ehs/io/socket/HeaderVar.h
 )
 
 if (IS_OS_WINDOWS)

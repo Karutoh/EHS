@@ -78,7 +78,7 @@ namespace ehs
 		authReq.SetContentType(ContentType::APP_FORMURLENCODED);
 		authReq.AddToBody("client_id", clientId);
 		authReq.AddToBody("client_secret", secret);
-		authReq.AddToBody("code", cbReq.GetQuery("code"));
+		authReq.AddToBody("code", cbReq.GetQueryValue("code"));
 		authReq.AddToBody("grant_type", "authorization_code");
 		authReq.AddToBody("redirect_uri", redURI);
 

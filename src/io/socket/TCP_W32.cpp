@@ -137,7 +137,7 @@ namespace ehs
 		connected = false;
 	}
 
-	void TCP::Bind(const Str_8& address, UInt_16 port)
+	void TCP::Bind(Str_8 address, const UInt_16 &port)
 	{
 		if (!IsValid() || bound || connection)
 			return;
@@ -147,7 +147,7 @@ namespace ehs
 		else if (ip == IP::V4)
 			Bind_v4(address, port);
 
-		this->localAddr = address;
+		this->localAddr = (Str_8 &&)address;
 		this->localPort = port;
 
 		bound = true;
@@ -236,26 +236,26 @@ namespace ehs
 		return client;
 	}
 
-	void TCP::Connect(const Str_8& address, const UInt_16 port)
+	void TCP::Connect(Str_8 address, const UInt_16 &port)
 	{
 		if (connection || !IsValid() || listening)
 			return;
 
-		remoteHostName = address;
+		remoteHostName = (Str_8 &&)address;
 		remotePort = port;
 
 		if (ip == IP::V6)
 		{
 			if (IsIPv6Only())
-				remoteAddr = DNS::Resolve(IP::V6, address);
+				remoteAddr = DNS::Resolve(IP::V6, remoteHostName);
 			else
-				remoteAddr = DNS::Resolve(address);
+				remoteAddr = DNS::Resolve(remoteHostName);
 
 			Connect_v6(remoteAddr, port);
 		}
 		else if (ip == IP::V4)
 		{
-			remoteAddr = DNS::Resolve(IP::V4, address);
+			remoteAddr = DNS::Resolve(IP::V4, remoteHostName);
 
 			Connect_v4(remoteAddr, port);
 		}

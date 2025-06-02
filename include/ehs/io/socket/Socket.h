@@ -40,6 +40,7 @@ namespace ehs
         APP_XML,
         TEXT_PLAIN,
         TEXT_HTML,
+    	TEXT_CSS,
         TEXT_XML,
     	IMG_X_ICON,
         NONE

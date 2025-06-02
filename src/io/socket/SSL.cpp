@@ -147,14 +147,6 @@ namespace ehs
         }
     }
 
-	void SSL::Bind(const Str_8& address, unsigned short port)
-	{
-		if (bound)
-			return;
-
-		TCP::Bind(address, port);
-	}
-
 	void SSL::Listen()
 	{
     	sslHdl = SSL_new(ctx);
@@ -200,7 +192,7 @@ namespace ehs
         return client;
     }
 
-    void SSL::Connect(const Str_8& address, const UInt_16 port)
+    void SSL::Connect(Str_8 address, const UInt_16 &port)
     {
 		TCP::Connect(address, port);
 
