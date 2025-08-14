@@ -108,7 +108,7 @@ namespace ehs
 		if (!IsValid())
 			return;
 
-		req.AddToHeader("Host", remoteHostName);
+		req.AddHeaderVar({"Host", remoteHostName});
 
 		SendStr(req.FormResult());
 	}
@@ -124,10 +124,10 @@ namespace ehs
 
 		Response response(header);
 
-		Str_8 encoding = response.GetHeader("Transfer-Encoding");
+		Str_8 encoding = response.GetHeaderValue("Transfer-Encoding");
 		if (!encoding.Size())
 		{
-			int bodySize = response.GetHeader("content-length").ToDecimal<int>();
+			int bodySize = response.GetHeaderValue("content-length").ToDecimal<int>();
 			if (!bodySize)
 				return response;
 
@@ -163,10 +163,10 @@ namespace ehs
 		if (request.GetVerb() == Verb::GET)
 			return request;
 
-		Str_8 encoding = request.GetHeader("Transfer-Encoding");
+		Str_8 encoding = request.GetHeaderValue("Transfer-Encoding");
 		if (!encoding.Size())
 		{
-			int bodySize = request.GetHeader("Content-Length").ToDecimal<int>();
+			int bodySize = request.GetHeaderValue("Content-Length").ToDecimal<int>();
 			if (!bodySize)
 				return request;
 

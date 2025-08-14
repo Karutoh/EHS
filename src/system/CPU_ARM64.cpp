@@ -2,10 +2,6 @@
 
 namespace ehs
 {
-	void CPU::RDTSCP(TSC* tsc)
-	{
-	}
-
 	void CPU::GetManufacturer(Char_8* input)
 	{
 	}

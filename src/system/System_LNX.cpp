@@ -13,13 +13,17 @@ namespace ehs
 
 		system("xdg-open \"" + *uri + "\"");
 
+		delete uri;
+
 		return 0;
 	}
 
-	void System::OpenURI(const Str_8& uri)
+	void System::OpenURI(Str_8 uri)
 	{
+		Str_8 *arg = new Str_8((Str_8&&)uri);
+
 		Thread xdg;
-		xdg.Start(XDG_Thread, (void*)&uri);
+		xdg.Start(XDG_Thread, arg);
 		xdg.Detach();
 	}
 

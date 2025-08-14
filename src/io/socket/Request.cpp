@@ -4,38 +4,70 @@
 namespace ehs
 {
 	Request::Request()
-		: verb(Verb::GET), cType(ContentType::NONE)
+		: verb(Verb::POST), cType(ContentType::NONE)
 	{
 	}
 
-	Request::Request(const Verb verb, const Str_8& rsrc)
-		: verb(verb), rsrc(rsrc), cType(ContentType::NONE)
+	Request::Request(const Verb &verb, Str_8 rsrc)
+		: verb(verb), rsrc((Str_8 &&)rsrc), cType(ContentType::NONE)
 	{
 	}
 	
-	Request::Request(const char* data, const UInt_64 size)
+	Request::Request(const char *data, const UInt_64 &size)
 		: verb(Verb::POST), cType(ContentType::NONE)
 	{
 		ReadData(Str_8(data, size));
 	}
 
-	Request::Request(const Str_8& data)
+	Request::Request(const Str_8 &data)
 		: verb(Verb::POST), cType(ContentType::NONE)
 	{
 		ReadData(data);
 	}
-	
-	Request& Request::operator=(const Request &req)
+
+	Request::Request(Request&& other) noexcept
+		: verb(other.verb), rsrc((Str_8 &&)other.rsrc), queries((Vector<QueryVar> &&)other.queries),
+		header((Vector<HeaderVar> &&)other.header), cType(other.cType), body((Str_8 &&)other.body)
 	{
-        if (this == &req)
+		other.verb = Verb::POST;
+		other.cType = ContentType::NONE;
+	}
+
+	Request::Request(const Request& other)
+		: verb(other.verb), rsrc(other.rsrc), queries(other.queries), header(other.header), cType(other.cType),
+		body(other.body)
+	{
+	}
+
+	Request& Request::operator=(Request&& other) noexcept
+	{
+		if (this == &other)
+			return *this;
+
+		verb = other.verb;
+		rsrc = (Str_8 &&)other.rsrc;
+		queries = (Vector<QueryVar> &&)other.queries;
+		header = (Vector<HeaderVar> &&)other.header;
+		cType = other.cType;
+		body = (Str_8 &&)other.body;
+
+		other.verb = Verb::POST;
+		other.cType = ContentType::NONE;
+
+		return* this;
+	}
+
+	Request& Request::operator=(const Request &other)
+	{
+        if (this == &other)
             return *this;
 
-		verb = req.verb;
-		rsrc = req.rsrc;
-		queries = req.queries;
-		header = req.header;
-        cType = req.cType;
-		body = req.body;
+		verb = other.verb;
+		rsrc = other.rsrc;
+		queries = other.queries;
+		header = other.header;
+        cType = other.cType;
+		body = other.body;
 
 		return* this;
 	}
@@ -45,7 +77,7 @@ namespace ehs
 		return verb;
 	}
 	
-	void Request::SetContentType(const ContentType cType)
+	void Request::SetContentType(const ContentType &cType)
 	{
 		if (body.Size())
 			body.Resize(0);
@@ -58,9 +90,9 @@ namespace ehs
 		return cType;
 	}
 
-	void Request::SetResource(const Str_8& rsrc)
+	void Request::SetResource(Str_8 rsrc)
 	{
-		this->rsrc = rsrc;
+		this->rsrc = (Str_8 &&)rsrc;
 	}
 
 	Str_8 Request::GetResource() const
@@ -68,69 +100,179 @@ namespace ehs
 		return rsrc;
 	}
 
-	void Request::AddQuery(const Str_8& var, const Str_8& value)
+	bool Request::HasQueryVar(const UInt_64& id) const
 	{
-		queries.Push(var + "=" + value);
+		for (UInt_64 i = 0; i < queries.Size(); ++i)
+			if (queries[i] == id)
+				return true;
+
+		return false;
 	}
 
-	Str_8 Request::GetQuery(const Str_8& var)
+	bool Request::HasQueryVar(const Str_8& name) const
+	{
+		return HasQueryVar(name.Hash_64());
+	}
+
+	bool Request::AddQueryVar(QueryVar var)
+	{
+		if (HasQueryVar(var.GetId()))
+			return false;
+
+		queries.Push((QueryVar &&)var);
+
+		return true;
+	}
+
+	bool Request::RemoveQueryVar(const UInt_64& id)
 	{
 		for (UInt_64 i = 0; i < queries.Size(); ++i)
 		{
-			Vector<Str_8> data = queries[i].Split("=");
+			if (queries[i] != id)
+				continue;
 
-			if (data[0] == var)
-				return data[1];
+			queries.Swap(i, queries.End());
+			queries.Pop();
+
+			return true;
 		}
 
-		return "";
+		return false;
 	}
 
-	Vector<Str_8> Request::GetQueries() const
+	bool Request::RemoveQueryVar(const Str_8& name)
+	{
+		return RemoveQueryVar(name.Hash_64());
+	}
+
+	QueryVar *Request::GetQueryVar(const UInt_64& id) const
+	{
+		for (UInt_64 i = 0; i < queries.Size(); ++i)
+			if (queries[i] == id)
+				return &queries[i];
+
+		return nullptr;
+	}
+
+	QueryVar *Request::GetQueryVar(const Str_8& name) const
+	{
+		return GetQueryVar(name.Hash_64());
+	}
+
+	Str_8 Request::GetQueryValue(const UInt_64& id) const
+	{
+		for (UInt_64 i = 0; i < queries.Size(); ++i)
+			if (queries[i] == id)
+				return queries[i].GetValue();
+
+		return {};
+	}
+
+	Str_8 Request::GetQueryValue(const Str_8& name) const
+	{
+		return GetQueryValue(name.Hash_64());
+	}
+
+	Vector<QueryVar> Request::GetQueries() const
 	{
 		return queries;
 	}
 	
 	void Request::BasicAuth(const Str_8& id, const Str_8& secret)
 	{
-		AddToHeader("Authorization", Str_8("Basic ") + Base64::Encode(id + ":" + secret));
+		AddHeaderVar({"Authorization", Str_8("Basic ") + Base64::Encode(id + ":" + secret)});
 	}
 	
 	void Request::BearerAuth(const Str_8& token)
 	{
-		AddToHeader("Authorization", "Bearer " + token);
+		AddHeaderVar({"Authorization", "Bearer " + token});
 	}
 
     void Request::BearerAuth(const Str_8& token, const Str_8& clientId)
     {
-        AddToHeader("Authorization", "Bearer " + token);
-        AddToHeader("Client-Id", clientId);
+        AddHeaderVar({"Authorization", "Bearer " + token});
+        AddHeaderVar({"Client-Id", clientId});
     }
 	
 	void Request::BotAuth(const Str_8& token)
 	{
-		AddToHeader("Authorization", "Bot " + token);
-	}
-	
-	void Request::AddToHeader(const Str_8& var, const Str_8& value)
-	{
-		header.Push(var + ": " + value);
+		AddHeaderVar({"Authorization", "Bot " + token});
 	}
 
-	Str_8 Request::GetHeader(const Str_8& var) const
+	bool Request::HasHeaderVar(const UInt_64& id) const
+	{
+		for (UInt_64 i = 0; i < header.Size(); ++i)
+			if (header[i] == id)
+				return true;
+
+		return false;
+	}
+
+	bool Request::HasHeaderVar(const Str_8& name) const
+	{
+		return HasHeaderVar(name.Hash_64());
+	}
+
+	bool Request::AddHeaderVar(HeaderVar var)
+	{
+		if (HasHeaderVar(var.GetId()))
+			return false;
+
+		header.Push((HeaderVar &&)var);
+
+		return true;
+	}
+
+	bool Request::RemoveHeaderVar(const UInt_64 &id)
 	{
 		for (UInt_64 i = 0; i < header.Size(); ++i)
 		{
-			Vector<Str_8> data = header[i].Split(": ");
+			if (header[i] != id)
+				continue;
 
-			if (data[0] == var)
-				return data[1];
+			header.Swap(i, header.End());
+			header.Pop();
+
+			return true;
 		}
 
-		return "";
+		return false;
 	}
-	
-	Vector<Str_8> Request::GetHeader() const
+
+	bool Request::RemoveHeaderVar(const Str_8 &name)
+	{
+		return RemoveHeaderVar(name.Hash_64());
+	}
+
+	HeaderVar *Request::GetHeaderVar(const UInt_64 &id) const
+	{
+		for (UInt_64 i = 0; i < header.Size(); ++i)
+			if (header[i] == id)
+				return &header[i];
+
+		return nullptr;
+	}
+
+	HeaderVar *Request::GetHeaderVar(const Str_8 &name) const
+	{
+		return GetHeaderVar(name.Hash_64());
+	}
+
+	Str_8 Request::GetHeaderValue(const UInt_64 &id) const
+	{
+		for (UInt_64 i = 0; i < header.Size(); ++i)
+			if (header[i] == id)
+				return header[i].GetValue();
+
+		return {};
+	}
+
+	Str_8 Request::GetHeaderValue(const Str_8 &name) const
+	{
+		return GetHeaderValue(name.Hash_64());
+	}
+
+	Vector<HeaderVar> Request::GetHeader() const
 	{
 		return header;
 	}
@@ -200,16 +342,20 @@ namespace ehs
 		Str_8 result = VerbToStr(verb) + " " + rsrc;
 
 		if (queries.Size())
-		    result += "?" + queries[0];
+		    result += "?" + queries[0].ToStr();
 
 		for (UInt_64 i = 1; i < queries.Size(); ++i)
-			result += "&" + queries[i];
+			result += "&" + queries[i].ToStr();
 
 		result += " HTTP/1.1\r\n";
 
 		for (UInt_64 i = 0; i < header.Size(); ++i)
 		{
-			result += header[i] + "\r\n";
+			if (header[i] == 11245195881701120957ull || header[i] == 6556302699635904946ull ||
+				header[i] == 13347276190653935221ull) // Content-Length, Server, and Content-Type in order from left to right.
+				continue;
+
+			result += header[i].ToStr() + "\r\n";
 		}
 
 		result += "Content-Type: " + ContentTypeToStr(cType) + "\r\n";
@@ -227,7 +373,7 @@ namespace ehs
 		return rsrc.Size() || queries.Size() || header.Size() || body.Size();
 	}
 	
-	Str_8 Request::VerbToStr(const Verb verb)
+	Str_8 Request::VerbToStr(const Verb &verb)
 	{
 		switch (verb)
 		{
@@ -244,7 +390,7 @@ namespace ehs
 		}
 	}
 	
-	Str_8 Request::ContentTypeToStr(const ContentType cType)
+	Str_8 Request::ContentTypeToStr(const ContentType &cType)
 	{
 		switch (cType)
 		{
@@ -262,14 +408,18 @@ namespace ehs
 			return "text/plain";
 		case ContentType::TEXT_HTML:
 			return "text/html";
+		case ContentType::TEXT_CSS:
+			return "text/css";
 		case ContentType::TEXT_XML:
 			return "text/xml";
+		case ContentType::IMG_X_ICON:
+			return "image/x-icon";
 		default:
 			return "";
 		}
 	}
 
-	ContentType Request::StrToContentType(const Str_8& value)
+	ContentType Request::StrToContentType(const Str_8 &value)
 	{
 		if (value == "multipart/form-data")
 			return ContentType::APP_MULTIPART_FORMDATA;
@@ -285,13 +435,17 @@ namespace ehs
 			return ContentType::TEXT_PLAIN;
 		else if (value == "text/html")
 			return ContentType::TEXT_HTML;
+		else if (value == "text/css")
+			return ContentType::TEXT_CSS;
 		else if (value == "text/xml")
 			return ContentType::TEXT_XML;
+		else if (value == "image/x-icon")
+			return ContentType::IMG_X_ICON;
 		else
 			return ContentType::NONE;
 	}
 
-	void Request::ReadData(const Str_8& data)
+	void Request::ReadData(const Str_8 &data)
 	{
 		Vector<Str_8> lines = data.Split("\r\n");
 		Vector<Str_8> meta = lines[0].Split(" ");
@@ -308,7 +462,14 @@ namespace ehs
 		{
 			rsrc = meta[1].Sub(0, queryIndex);
 			cType = ContentType::APP_FORMURLENCODED;
-			queries = meta[1].Sub(queryIndex + 1).Split("&");
+
+			Vector<Str_8> strQueries = meta[1].Sub(queryIndex + 1).Split("&");
+			for (UInt_64 i = 0; i < strQueries.Size(); ++i)
+			{
+				const Vector<Str_8> queryVar = strQueries[i].Split("=");
+
+				queries.Push({queryVar[0], queryVar[1]});
+			}
 		}
 		else
 		{
@@ -331,7 +492,9 @@ namespace ehs
 			if (var[0] == "Content-Length")
 				continue;
 
-			header.Push(lines[i]);
+			Vector<Str_8> headerVar = lines[i].Split(": ");
+
+			header.Push({headerVar[0], headerVar[1]});
 		}
 	}
 }

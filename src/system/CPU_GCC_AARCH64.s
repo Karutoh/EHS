@@ -1,0 +1,14 @@
+.global _ZN3ehs3CPU6RDTSCPEPNS_3TSCE
+.global _ZN3ehs3CPU20RetrieveFreq_AARCH64Ev
+
+.section .text
+	_ZN3ehs3CPU6RDTSCPEPNS_3TSCE:
+		MRS X2, CNTVCT_EL0
+		EOR W1, W1, W1
+		STR W1, [X0]
+		STR X2, [X0, #4]
+		RET
+
+	_ZN3ehs3CPU20RetrieveFreq_AARCH64Ev:
+		MRS X0, CNTFRQ_EL0
+		RET

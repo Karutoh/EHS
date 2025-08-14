@@ -93,13 +93,13 @@ namespace ehs
 	}
 
 	AudioDevice::AudioDevice()
-		: id(0), loop(nullptr), context(nullptr), core(nullptr), input(nullptr), output(nullptr)
+		: id(0), loop(nullptr), context(nullptr), core(nullptr), input(nullptr), output(nullptr), paramsHook{}
 	{
 	}
 
 	AudioDevice::AudioDevice(AudioDevice&& device) noexcept
 		: BaseAudioDevice(device), id(device.id), name((Str_8 &&)device.name), loop(device.loop),
-		context(device.context), core(device.core), input(device.input), output(device.output)
+		context(device.context), core(device.core), input(device.input), output(device.output), paramsHook(device.paramsHook)
 	{
 		device.id = 0;
 		device.loop = nullptr;
@@ -107,11 +107,12 @@ namespace ehs
 		device.core = nullptr;
 		device.input = nullptr;
 		device.output = nullptr;
+		device.paramsHook = {};
 	}
 
 	AudioDevice::AudioDevice(const AudioDevice& device)
 		: BaseAudioDevice(device), id(device.id), name(device.name), loop(nullptr), context(nullptr), core(nullptr),
-		input(nullptr), output(nullptr)
+		input(nullptr), output(nullptr), paramsHook{}
 	{
 	}
 
@@ -129,6 +130,7 @@ namespace ehs
 		core = device.core;
 		input = device.input;
 		output = device.output;
+		paramsHook = device.paramsHook;
 
 		device.id = 0;
 		device.loop = nullptr;
@@ -136,6 +138,7 @@ namespace ehs
 		device.core = nullptr;
 		device.input = nullptr;
 		device.output = nullptr;
+		device.paramsHook = {};
 
 		return *this;
 	}
@@ -154,6 +157,7 @@ namespace ehs
 		core = nullptr;
 		input = nullptr;
 		output = nullptr;
+		paramsHook = {};
 
 		return *this;
 	}
@@ -206,14 +210,18 @@ namespace ehs
 				return;
 			}
 
-			pw_stream_connect(
-				output,
+			SInt_32 err = pw_stream_connect(
+				input,
 				PW_DIRECTION_INPUT,
 				id,
 				(pw_stream_flags)(PW_STREAM_FLAG_AUTOCONNECT | PW_STREAM_FLAG_MAP_BUFFERS),
 				pod,
 				1
 			);
+			if (err)
+			{
+				EHS_LOG_INT(LogType::ERR, 2, "Failed to connect input stream for audio device.");
+			}
 		}
 
 		if (GetType() == AudioDeviceType::OUTPUT || GetType() == AudioDeviceType::ALL)
@@ -225,7 +233,7 @@ namespace ehs
 				return;
 			}
 
-			pw_stream_connect(
+			SInt_32 err = pw_stream_connect(
 				output,
 				PW_DIRECTION_OUTPUT,
 				id,
@@ -233,6 +241,10 @@ namespace ehs
 				pod,
 				1
 			);
+			if (err)
+			{
+				EHS_LOG_INT(LogType::ERR, 2, "Failed to connect output stream for audio device.");
+			}
 		}
 
 		static constexpr pw_stream_events streamEvents = {
@@ -240,8 +252,17 @@ namespace ehs
 			.param_changed = OnParamChanged
 		};
 
-		spa_hook streamListener = {};
-		pw_stream_add_listener(output, &streamListener, &streamEvents, this);
+		pw_stream_add_listener(output, &paramsHook, &streamEvents, this);
+
+		while (pw_stream_get_state(output, nullptr) == PW_STREAM_STATE_CONNECTING)
+		{
+			SInt_32 err = pw_loop_iterate(loop, 0);
+			if (err < 0)
+			{
+				EHS_LOG_INT(LogType::ERR, 3, "Failed to update audio with error #" + Str_8::FromNum(err) + ".");
+				return;
+			}
+		}
 
 		EHS_LOG_SUCCESS();
 	}
@@ -283,7 +304,15 @@ namespace ehs
 			return 0;
 		}
 
-		pw_loop_iterate(loop, 0);
+		if (!data || !size)
+			return 0;
+
+		SInt_32 err = pw_loop_iterate(loop, 0);
+		if (err < 0)
+		{
+			EHS_LOG_INT(LogType::ERR, 1, "Failed to update audio with error #" + Str_8::FromNum(err) + ".");
+			return 0;
+		}
 
 		if (pw_stream_get_state(output, nullptr) != PW_STREAM_STATE_STREAMING)
 			return 0;

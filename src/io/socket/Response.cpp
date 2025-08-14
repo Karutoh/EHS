@@ -2,43 +2,73 @@
 
 namespace ehs
 {
-	Response::Response(const UInt_32 code, const Str_8& server)
-		: code(code), server(server), cType(ContentType::NONE)
-	{
-	}
-
-	Response::Response(const char* data, const UInt_64 size)
-		: code(0), cType(ContentType::NONE)
-	{
-		ReadData(Str_8(data, size));
-	}
-
-	Response::Response(const Str_8& data)
-		: code(0), cType(ContentType::NONE)
-	{
-		ReadData(data);
-	}
-
 	Response::Response()
 		: code(0), cType(ContentType::NONE)
 	{
 	}
 
-	Response& Response::operator=(const Response& res)
+	Response::Response(const UInt_32 &code, Str_8 server)
+		: code(code), server((Str_8 &&)server), cType(ContentType::NONE)
 	{
-        if (this == &res)
-            return *this;
+	}
 
-		code = res.code;
-		server = res.server;
-		cType = res.cType;
-		header = res.header;
-		body = res.body;
+	Response::Response(const char *data, const UInt_64 &size)
+		: code(0), cType(ContentType::NONE)
+	{
+		ReadData(Str_8(data, size));
+	}
+
+	Response::Response(const Str_8 &data)
+		: code(0), cType(ContentType::NONE)
+	{
+		ReadData(data);
+	}
+
+	Response::Response(Response&& other) noexcept
+		: code(other.code), server((Str_8 &&)other.server), cType(other.cType), header((Vector<HeaderVar> &&)other.header),
+		body((Str_8 &&)other.body)
+	{
+		other.code = 0;
+		other.cType = ContentType::NONE;
+	}
+
+	Response::Response(const Response &other)
+		: code(other.code), server(other.server), cType(other.cType), header(other.header), body(other.body)
+	{
+	}
+
+	Response& Response::operator=(Response&& other) noexcept
+	{
+		if (this == &other)
+			return *this;
+
+		code = other.code;
+		server = (Str_8 &&)other.server;
+		cType = other.cType;
+		header = (Vector<HeaderVar> &&)other.header;
+		body = (Str_8 &&)other.body;
+
+		other.code = 0;
+		other.cType = ContentType::NONE;
 
 		return *this;
 	}
 
-	void Response::SetCode(const UInt_32 code)
+	Response& Response::operator=(const Response& other)
+	{
+        if (this == &other)
+            return *this;
+
+		code = other.code;
+		server = other.server;
+		cType = other.cType;
+		header = other.header;
+		body = other.body;
+
+		return *this;
+	}
+
+	void Response::SetCode(const UInt_32 &code)
 	{
 		this->code = code;
 	}
@@ -48,9 +78,9 @@ namespace ehs
 		return code;
 	}
 
-	void Response::SetServer(const Str_8& server)
+	void Response::SetServer(Str_8 server)
 	{
-		this->server = server;
+		this->server = (Str_8 &&)server;
 	}
 
 	Str_8 Response::GetServer() const
@@ -58,7 +88,7 @@ namespace ehs
 		return server;
 	}
 
-	void Response::SetContentType(const ContentType cType)
+	void Response::SetContentType(const ContentType &cType)
 	{
 		this->cType = cType;
 	}
@@ -68,27 +98,80 @@ namespace ehs
 		return cType;
 	}
 
-	void Response::AddToHeader(const Str_8& var, const Str_8& value)
+	bool Response::HasHeaderVar(const UInt_64& id) const
 	{
-		header.Push(var + ": " + value);
+		for (UInt_64 i = 0; i < header.Size(); ++i)
+			if (header[i] == id)
+				return true;
+
+		return false;
 	}
 
-	Str_8 Response::GetHeader(const Str_8& var) const
+	bool Response::HasHeaderVar(const Str_8& name) const
 	{
-		Str_8 lIdentity = var.GetLower();
+		return HasHeaderVar(name.Hash_64());
+	}
 
+	bool Response::AddHeaderVar(HeaderVar var)
+	{
+		if (HasHeaderVar(var.GetId()))
+			return false;
+
+		header.Push((HeaderVar &&)var);
+
+		return true;
+	}
+
+	bool Response::RemoveHeaderVar(const UInt_64& id)
+	{
 		for (UInt_64 i = 0; i < header.Size(); ++i)
 		{
-			Vector<Str_8> data = header[i].Split(": ");
+			if (header[i] != id)
+				continue;
 
-			if (data[0].GetLower() == lIdentity)
-				return data[1];
+			header.Swap(i, header.End());
+			header.Pop();
+
+			return true;
 		}
 
-		return "";
+		return false;
 	}
 
-	Vector<Str_8> Response::GetHeader() const
+	bool Response::RemoveHeaderVar(const Str_8& name)
+	{
+		return RemoveHeaderVar(name.Hash_64());
+	}
+
+	HeaderVar* Response::GetHeaderVar(const UInt_64 &id) const
+	{
+		for (UInt_64 i = 0; i < header.Size(); ++i)
+			if (header[i] == id)
+				return &header[i];
+
+		return nullptr;
+	}
+
+	HeaderVar *Response::GetHeaderVar(const Str_8 &name) const
+	{
+		return GetHeaderVar(name.Hash_64());
+	}
+
+	Str_8 Response::GetHeaderValue(const UInt_64& id) const
+	{
+		for (UInt_64 i = 0; i < header.Size(); ++i)
+			if (header[i] == id)
+				return header[i].GetValue();
+
+		return {};
+	}
+
+	Str_8 Response::GetHeaderValue(const Str_8& name) const
+	{
+		return GetHeaderValue(name.Hash_64());
+	}
+
+	Vector<HeaderVar> Response::GetHeader() const
 	{
 		return header;
 	}
@@ -159,14 +242,11 @@ namespace ehs
 
 		for (UInt_64 i = 0; i < header.Size(); ++i)
 		{
-            if (header[i].Find("Content-Length", nullptr, SearchPattern::LEFT_RIGHT, IndexResult::ENDING))
-                continue;
-            else if (header[i].Find("Server", nullptr, SearchPattern::LEFT_RIGHT, IndexResult::ENDING))
-                continue;
-            else if (header[i].Find("Content-Type", nullptr, SearchPattern::LEFT_RIGHT, IndexResult::ENDING))
+            if (header[i] == 11245195881701120957ull || header[i] == 6556302699635904946ull ||
+            	header[i] == 13347276190653935221ull) // Content-Length, Server, and Content-Type in order from left to right.
                 continue;
 
-			result += header[i] + "\r\n";
+			result += header[i].ToStr() + "\r\n";
 		}
 
 		result += "Content-Type: " + ContentTypeToStr(cType) + "\r\nContent-Length: " + Str_8::FromNum(body.Size()) + "\r\n\r\n" + body;
@@ -179,7 +259,7 @@ namespace ehs
 		return server.Size() || header.Size() || body.Size();
 	}
 
-	Str_8 Response::CodeToStr(const UInt_32 code)
+	Str_8 Response::CodeToStr(const UInt_32 &code)
 	{
 		if (code == 100)
 			return "Continue";
@@ -323,7 +403,7 @@ namespace ehs
 			return "Unused Status Code";
 	}
 
-	Str_8 Response::ContentTypeToStr(const ContentType cType)
+	Str_8 Response::ContentTypeToStr(const ContentType &cType)
 	{
 		switch (cType)
 		{
@@ -341,14 +421,18 @@ namespace ehs
 			return "text/plain";
 		case ContentType::TEXT_HTML:
 			return "text/html";
+		case ContentType::TEXT_CSS:
+			return "text/css";
 		case ContentType::TEXT_XML:
 			return "text/xml";
+		case ContentType::IMG_X_ICON:
+			return "image/x-icon";
 		default:
 			return "";
 		}
 	}
 
-	ContentType Response::StrToContentType(const Str_8& value)
+	ContentType Response::StrToContentType(const Str_8 &value)
 	{
 		if (value == "multipart/form-data")
 			return ContentType::APP_MULTIPART_FORMDATA;
@@ -364,13 +448,17 @@ namespace ehs
 			return ContentType::TEXT_PLAIN;
 		else if (value == "text/html")
 			return ContentType::TEXT_HTML;
+		else if (value == "text/css")
+			return ContentType::TEXT_CSS;
 		else if (value == "text/xml")
 			return ContentType::TEXT_XML;
+		else if (value == "image/x-icon")
+			return ContentType::IMG_X_ICON;
 		else
 			return ContentType::NONE;
 	}
 
-	void Response::ReadData(const Str_8& data)
+	void Response::ReadData(const Str_8 &data)
 	{
 		Vector<Str_8> lines = data.Split("\r\n");
 		Vector<Str_8> meta = lines[0].Split(" ");
@@ -384,12 +472,12 @@ namespace ehs
 
 			Vector<Str_8> var = lines[i].Split(": ");
 
-			if (var[0].GetLower() == "server")
+			if (var[0] == "Server")
 			{
 				server = var[1];
 				continue;
 			}
-			else if (var[0].GetLower() == "content-type")
+			else if (var[0] == "Content-Type")
 			{
 				Vector<Str_8> ctData = var[1].Split(";");
 
@@ -397,7 +485,9 @@ namespace ehs
 				continue;
 			}
 
-			header.Push(lines[i]);
+			Vector<Str_8> headerVar = lines[i].Split(": ");
+
+			header.Push({headerVar[0], headerVar[1]});
 		}
 	}
 }

@@ -4,7 +4,7 @@
 
 namespace ehs
 {
-	void System::OpenURI(const Str_8& uri)
+	void System::OpenURI(Str_8 uri)
 	{
 		ShellExecuteA(nullptr, "open", uri, nullptr, nullptr, SW_SHOW);
 	}

@@ -2,7 +2,7 @@
 
 namespace ehs
 {
-	void BaseSystem::OpenURI(const Str_8& uri)
+	void BaseSystem::OpenURI(Str_8 uri)
 	{
 	}
 
