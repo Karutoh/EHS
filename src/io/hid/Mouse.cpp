@@ -50,19 +50,6 @@ namespace ehs
 		return new Mouse(*this);
 	}
 
-	const Button Mouse::Unknown("Unknown");
-	const Button Mouse::LMB("Left Mouse Button");
-	const Button Mouse::MMB("Middle Mouse Button");
-	const Button Mouse::RMB("Right Mouse Button");
-	const Button Mouse::Four("Mouse Button Four");
-	const Button Mouse::Five("Mouse Button Five");
-	const Button Mouse::ScrollUp("Scroll Up");
-	const Button Mouse::ScrollDown("Scroll Down");
-	const Button Mouse::ScrollLeft("Scroll Left");
-	const Button Mouse::ScrollRight("Scroll Right");
-	const Button Mouse::Back("Back Mouse Button");
-	const Button Mouse::Forward("Forward Mouse Button");
-
 	Button Mouse::TranslateXCB(const UInt_32 code)
 	{
 		switch (code)

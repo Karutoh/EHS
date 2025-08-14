@@ -37,18 +37,18 @@ namespace ehs
 
 		Mouse* Clone() const override;
 
-		static const Button Unknown;
-		static const Button LMB;
-		static const Button MMB;
-		static const Button RMB;
-		static const Button Four;
-		static const Button Five;
-        static const Button ScrollUp;
-        static const Button ScrollDown;
-		static const Button ScrollLeft;
-		static const Button ScrollRight;
-        static const Button Back;
-        static const Button Forward;
+		static inline const Button Unknown = Button("Unknown Button");
+		static inline const Button LMB = Button("Left Mouse Button");
+		static inline const Button MMB = Button("Middle Mouse Button");
+		static inline const Button RMB = Button("Right Mouse Button");
+		static inline const Button Four = Button("Four Button");
+		static inline const Button Five = Button("Five Button");
+        static inline const Button ScrollUp = Button("Scroll Up Button");
+        static inline const Button ScrollDown = Button("Scroll Down Button");
+		static inline const Button ScrollLeft = Button("Scroll Left Button");
+		static inline const Button ScrollRight = Button("Scroll Right Button");
+        static inline const Button Back = Button("Back Button");
+        static inline const Button Forward = Button("Forward Button");
 
 		static Button TranslateXCB(const UInt_32 code);
 	};
