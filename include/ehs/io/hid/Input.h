@@ -10,7 +10,7 @@ namespace ehs
 	{
 	private:
 		Array<InputHandler*> handlers;
-		bool initalized;
+		bool initialized;
 
 	public:
 		~Input();
@@ -31,13 +31,13 @@ namespace ehs
 
 		void Poll();
 
-		bool HasHandler(const UInt_64 hashId) const;
+		bool HasHandler(UInt_64 hashId) const;
 
 		bool HasHandler(const Str_8& id) const;
 
 		bool AddHandler(InputHandler* handler);
 
-		const InputHandler* GetHandler(const UInt_64 hashId) const;
+		const InputHandler* GetHandler(UInt_64 hashId) const;
 
 		const InputHandler* GetHandler(const Str_8& id) const;
 

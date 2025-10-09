@@ -9,18 +9,18 @@ namespace ehs
 	}
 
 	Input::Input()
-		: initalized(false)
+		: initialized(false)
 	{
 	}
 
 	Input::Input(Input&& input) noexcept
-		: handlers((Array<InputHandler*>&&)input.handlers), initalized(input.initalized)
+		: handlers((Array<InputHandler*>&&)input.handlers), initialized(input.initialized)
 	{
-		input.initalized = false;
+		input.initialized = false;
 	}
 
 	Input::Input(const Input& input)
-		: initalized(false)
+		: initialized(false)
 	{
 	}
 
@@ -30,9 +30,9 @@ namespace ehs
 			return *this;
 
 		handlers = (Array<InputHandler*>&&)input.handlers;
-		initalized = input.initalized;
+		initialized = input.initialized;
 
-		input.initalized = false;
+		input.initialized = false;
 
 		return *this;
 	}
@@ -46,14 +46,14 @@ namespace ehs
 			delete handlers;
 
 		handlers = Array<InputHandler*>();
-		initalized = false;
+		initialized = false;
 
 		return *this;
 	}
 
 	void Input::Initialize()
 	{
-		if (initalized)
+		if (initialized)
 			return;
 
 		UInt_64 i = 0;
@@ -72,12 +72,12 @@ namespace ehs
 			i++;
 		}
 
-		initalized = true;
+		initialized = true;
 	}
 
 	void Input::Release()
 	{
-		if (!initalized)
+		if (!initialized)
 			return;
 
 		UInt_64 i = 0;
@@ -96,7 +96,7 @@ namespace ehs
 			i++;
 		}
 
-		initalized = false;
+		initialized = false;
 	}
 
 	void Input::Poll()
@@ -124,7 +124,7 @@ namespace ehs
 		if (HasHandler(handler->GetHashId()))
 			return false;
 
-		if (initalized)
+		if (initialized)
 		{
 			bool hInitialized = handler->Initialize();
 			if (!hInitialized)
@@ -155,6 +155,6 @@ namespace ehs
 
 	bool Input::IsInitialized() const
 	{
-		return initalized;
+		return initialized;
 	}
 }
