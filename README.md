@@ -105,13 +105,13 @@ int main()
 	
 	if (!response.IsNum())
     {
-		ehs::Console::Clear(); // Clear the console's buffer.
-		return main(); // Repeat process if given response is not a number.
+        ehs::Console::Clear(); // Clear the console's buffer.
+        return main(); // Repeat process if given response is not a number.
     }
 	
 	ehs::UInt_8 age = response.ToDecimal<ehs::UInt_8>(); // Converts the string number into a number based primitive.
 	
-	ehs::Console::Write("Your age is " + ehs::Str_8::FromNum(age) + "."); // Write the console with the age converted back to string.
+	ehs::Console::Write_8("Your age is " + ehs::Str_8::FromNum(age) + "."); // Write the console with the age converted back to string.
 
     ehs::Uninitialize();
 

@@ -415,7 +415,7 @@ namespace ehs
 		return hdl != EHS_INVALID_SOCKET;
 	}
 
-	void TCP::Bind_v6(const Str_8& address, UInt_16 port)
+	void TCP::Bind_v6(const Str_8 &address, const UInt_16 &port)
 	{
 		sockaddr_in6 result = {};
 		result.sin6_family = AF_INET6;
@@ -451,7 +451,7 @@ namespace ehs
 		}
 	}
 
-	void TCP::Bind_v4(const Str_8& address, UInt_16 port)
+	void TCP::Bind_v4(const Str_8 &address, const UInt_16 &port)
 	{
 		sockaddr_in result = {};
 		result.sin_family = AF_INET;
