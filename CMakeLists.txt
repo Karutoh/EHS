@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.30.4)
+cmake_minimum_required(VERSION 3.25.1)
 
 set(IS_OS_WINDOWS FALSE)
 set(IS_OS_LINUX FALSE)
